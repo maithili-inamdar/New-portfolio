@@ -31,7 +31,7 @@ function ProjectShowcase({ layout, number, name, category, title, description, t
 
   const visual = (
     <ImageFrame
-      ratio={layout === 'featured' ? '32:9' : '8:5'}
+      ratio={layout === 'featured' ? '32:9' : '8:4'}
       radius="lg"
       fit="cover"
       src={image.src}

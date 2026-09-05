@@ -1,8 +1,10 @@
+import { useEffect, useRef } from 'react'
 import { Section, SectionHeading } from '../../design-system'
 import Reveal from '../Reveal.jsx'
 import './PersonalGallery.css'
 
 const GALLERY_PATH = '/images/gallery'
+const AUTO_SCROLL_SPEED = 40 // px per second
 
 const GALLERY_ITEMS = [
   { src: `${GALLERY_PATH}/Shiva.jpeg`, alt: 'Painting of Shiva' },
@@ -17,6 +19,86 @@ const GALLERY_ITEMS = [
 
 function PersonalGallery() {
   const items = [...GALLERY_ITEMS, ...GALLERY_ITEMS]
+  const viewportRef = useRef(null)
+  const isInteractingRef = useRef(false)
+  const isDraggingRef = useRef(false)
+  const dragStartRef = useRef({ x: 0, scrollLeft: 0 })
+
+  useEffect(() => {
+    const viewport = viewportRef.current
+    if (!viewport) return
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    // The track is doubled, so once we've scrolled past the first set,
+    // jump back by that width for a seamless, endless loop.
+    const loopWidth = viewport.scrollWidth / 2
+
+    let frameId = null
+    let lastTime = null
+
+    function step(time) {
+      if (lastTime === null) lastTime = time
+      const delta = (time - lastTime) / 1000
+      lastTime = time
+
+      if (!isInteractingRef.current && !isDraggingRef.current) {
+        viewport.scrollLeft += AUTO_SCROLL_SPEED * delta
+        if (viewport.scrollLeft >= loopWidth) {
+          viewport.scrollLeft -= loopWidth
+        }
+      }
+
+      frameId = requestAnimationFrame(step)
+    }
+
+    frameId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frameId)
+  }, [])
+
+  function handlePointerEnter() {
+    isInteractingRef.current = true
+  }
+
+  function handlePointerLeave() {
+    isInteractingRef.current = false
+    isDraggingRef.current = false
+  }
+
+  function handleWheel(event) {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    // Let a normal vertical wheel gesture drive horizontal scrolling.
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      event.preventDefault()
+      viewport.scrollLeft += event.deltaY
+    }
+  }
+
+  function handlePointerDown(event) {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    isDraggingRef.current = true
+    dragStartRef.current = { x: event.clientX, scrollLeft: viewport.scrollLeft }
+    viewport.setPointerCapture(event.pointerId)
+  }
+
+  function handlePointerMove(event) {
+    if (!isDraggingRef.current) return
+    const viewport = viewportRef.current
+    if (!viewport) return
+    const delta = event.clientX - dragStartRef.current.x
+    viewport.scrollLeft = dragStartRef.current.scrollLeft - delta
+  }
+
+  function handlePointerUp(event) {
+    isDraggingRef.current = false
+    const viewport = viewportRef.current
+    if (viewport?.hasPointerCapture(event.pointerId)) {
+      viewport.releasePointerCapture(event.pointerId)
+    }
+  }
 
   return (
     <Section spacing="lg" className="personal-gallery">
@@ -27,7 +109,21 @@ function PersonalGallery() {
           className="personal-gallery__heading"
         />
       </Reveal>
-      <div className="personal-gallery__viewport" role="group" aria-label="Photography and painting gallery">
+      <div
+        ref={viewportRef}
+        className="personal-gallery__viewport"
+        role="group"
+        aria-label="Photography and painting gallery"
+        onMouseEnter={handlePointerEnter}
+        onMouseLeave={handlePointerLeave}
+        onFocus={handlePointerEnter}
+        onBlur={handlePointerLeave}
+        onWheel={handleWheel}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+      >
         <div className="personal-gallery__track">
           {items.map((item, index) => (
             <figure
@@ -35,7 +131,7 @@ function PersonalGallery() {
               className="personal-gallery__item"
               aria-hidden={index >= GALLERY_ITEMS.length}
             >
-              <img src={item.src} alt={item.alt} loading="lazy" />
+              <img src={item.src} alt={item.alt} loading="lazy" draggable={false} />
             </figure>
           ))}
         </div>

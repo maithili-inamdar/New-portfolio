@@ -17,7 +17,7 @@ function ScrollBlur() {
         const midStart = (index + 1) * segment
         const midEnd = (index + 2) * segment
         const end = (index + 3) * segment
-        const mask = `linear-gradient(to bottom, transparent ${start}%, black ${midStart}%, black ${midEnd}%, transparent ${end}%)`
+        const mask = `linear-gradient(to bottom, ${index === 0 ? 'black' : 'transparent'} ${start}%, black ${midStart}%, black ${midEnd}%, transparent ${end}%)`
 
         return (
           <div
