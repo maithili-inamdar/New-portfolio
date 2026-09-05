@@ -1,7 +1,7 @@
 // Working copy — may be refined later after visual review.
 // Kept separate from Hero.jsx so content can change without touching layout.
 export const heroContent = {
-  roleLabel: 'PRODUCT DESIGNER',
+  roleLabel: 'UI/UX DESIGNER',
   greeting: "Hi, I'm Maithili.",
   headline: 'I design digital products that make complex workflows easier to understand and use.',
   description:
