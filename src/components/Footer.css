@@ -3,6 +3,25 @@
   overflow: hidden;
 }
 
+.site-footer .ds-container {
+  padding-left: var(--ds-space-16);
+  padding-right: var(--ds-space-16);
+}
+
+@media (min-width: 640px) {
+  .site-footer .ds-container {
+    padding-left: var(--ds-space-32);
+    padding-right: var(--ds-space-32);
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer .ds-container {
+    padding-left: var(--ds-space-48);
+    padding-right: var(--ds-space-48);
+  }
+}
+
 .site-footer__inner {
   position: relative;
 }

@@ -39,9 +39,6 @@ function Navbar() {
             <NavLink to="/" end className="site-navbar__brand ds-text-nav" onClick={closeMenu}>
               Maithili
             </NavLink>
-            <Badge variant="accent" className="site-navbar__status">
-              Open to Work
-            </Badge>
           </div>
 
           <nav className="site-navbar__links" aria-label="Primary">
@@ -59,6 +56,10 @@ function Navbar() {
           </nav>
 
           <div className="site-navbar__actions">
+            <Badge variant="accent" className="site-navbar__status">
+              Open to Work
+            </Badge>
+
             <Button href={RESUME_HREF} download variant="secondary" size="sm" className="site-navbar__resume">
               Download Resume
             </Button>
