@@ -10,8 +10,9 @@ const NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ]
 
-// Placeholder — point at the real resume file/route once it exists.
-const RESUME_HREF = '#'
+// File isn't uploaded yet — link is wired up ahead of time so it works
+// as soon as /public/resume/Maithili-Resume.pdf exists.
+const RESUME_HREF = '/resume/Maithili-Resume.pdf'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -37,7 +38,7 @@ function Navbar() {
       <Container size="wide">
         <div className="site-navbar__bar">
           <NavLink to="/" end className="site-navbar__brand ds-text-nav" onClick={closeMenu}>
-            Your Name
+            Maithili
           </NavLink>
 
           <nav className="site-navbar__links" aria-label="Primary">

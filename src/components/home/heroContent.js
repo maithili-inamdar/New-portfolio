@@ -1,12 +1,10 @@
-// Temporary hero copy — replace every bracketed value before launch.
+// Working copy — may be refined later after visual review.
 // Kept separate from Hero.jsx so content can change without touching layout.
 export const heroContent = {
-  roleLabel: 'Product Designer',
-  greeting: "Hi, I'm [Your Name].",
-  headline: 'I turn complex enterprise workflows into simple, usable products.',
+  roleLabel: 'PRODUCT DESIGNER',
+  headline: 'I design digital products that make complex workflows easier to understand and use.',
   description:
-    "I'm a product designer who blends UX research, interaction design, and product thinking to help SaaS and enterprise teams ship clearer, more usable experiences.",
-  highlights: ['2+ Years Experience', 'SaaS & Enterprise Products', 'UX + UI + Product Thinking'],
+    'Product Designer with 2+ years of experience designing SaaS and enterprise products across UX, UI, and design systems.',
   photo: {
     // Set src and a real, descriptive alt once a personal photo exists.
     src: null,
