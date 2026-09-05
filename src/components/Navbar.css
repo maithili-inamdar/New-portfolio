@@ -51,6 +51,12 @@
   border-radius: var(--ds-radius-sm);
 }
 
+.site-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+}
+
 .site-navbar__toggle {
   display: inline-flex;
 }

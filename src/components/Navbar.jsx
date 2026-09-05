@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Container, Button, IconButton } from '../design-system'
+import { Container, Button, IconButton, ThemeToggle } from '../design-system'
 import './Navbar.css'
 
 // Placeholder labels — swap in real name/routes once page content exists.
@@ -58,15 +58,19 @@ function Navbar() {
             </Button>
           </nav>
 
-          <IconButton
-            icon={menuOpen ? '×' : '≡'}
-            label={menuOpen ? 'Close menu' : 'Open menu'}
-            size="sm"
-            aria-expanded={menuOpen}
-            aria-controls="site-navbar-mobile-panel"
-            onClick={() => setMenuOpen((open) => !open)}
-            className="site-navbar__toggle"
-          />
+          <div className="site-navbar__actions">
+            <ThemeToggle size="sm" />
+
+            <IconButton
+              icon={menuOpen ? '×' : '≡'}
+              label={menuOpen ? 'Close menu' : 'Open menu'}
+              size="sm"
+              aria-expanded={menuOpen}
+              aria-controls="site-navbar-mobile-panel"
+              onClick={() => setMenuOpen((open) => !open)}
+              className="site-navbar__toggle"
+            />
+          </div>
         </div>
 
         {menuOpen && (
