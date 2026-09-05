@@ -1,14 +1,18 @@
+import { useRef } from 'react'
 import { Section, Container, Grid, GridItem, Badge, ImageFrame } from '../../design-system'
 import { heroContent } from './heroContent.js'
+import HeroBirds from './HeroBirds.jsx'
 import './Hero.css'
 
 function Hero() {
   const { roleLabel, greeting, headline, description, visual } = heroContent
+  const cardRef = useRef(null)
 
   return (
     <Section spacing="sm" className="home-hero">
       <Container size="wide">
-        <div className="home-hero__card">
+        <div className="home-hero__card" ref={cardRef}>
+          <HeroBirds containerRef={cardRef} />
           <Grid columns={12} gap="lg" className="home-hero__grid">
             <GridItem span={7} className="home-hero__content">
               <Badge variant="outline">{roleLabel}</Badge>

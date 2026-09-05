@@ -1,11 +1,22 @@
 .home-hero__card {
+  position: relative;
   background-color: var(--ds-color-surface);
   border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
   border-radius: var(--ds-radius-xl);
   padding: var(--ds-space-24);
+  overflow: hidden;
+}
+
+.hero-birds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .home-hero__grid {
+  position: relative;
+  z-index: 2;
   align-items: center;
 }
 
