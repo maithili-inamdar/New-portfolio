@@ -69,7 +69,7 @@ function ProjectThree() {
         </Container>
       </Section>
 
-      <Section spacing="none">
+      <Section spacing="sm">
         <Container size="wide">
           <ImageFrame
             ratio="16:9"
@@ -141,7 +141,7 @@ function ProjectThree() {
                   return cases," and inconsistent sizing standards keep U.S. apparel return rates
                   high across the board.
                 </p>
-                <Grid columns={2} gap="md" className="case-study__image-pair">
+                <div className="case-study__image-pair">
                   <ImageFrame
                     ratio="4:3"
                     fit="contain"
@@ -156,7 +156,7 @@ function ProjectThree() {
                     alt="PowerReviews consumer survey statistics on returns"
                     caption="PowerReviews — consumer survey statistics"
                   />
-                </Grid>
+                </div>
               </section>
 
               <Divider />
@@ -168,7 +168,7 @@ function ProjectThree() {
                   male shopper — grounded the design decisions that followed in real behavior
                   rather than assumptions.
                 </p>
-                <Grid columns={2} gap="md" className="case-study__image-pair">
+                <div className="case-study__image-pair">
                   <ImageFrame
                     ratio="4:5"
                     fit="contain"
@@ -183,8 +183,8 @@ function ProjectThree() {
                     alt="User persona: Pramod, a practical male shopper"
                     caption="Persona — Pramod"
                   />
-                </Grid>
-                <Grid columns={2} gap="md" className="case-study__image-pair">
+                </div>
+                <div className="case-study__image-pair">
                   <ImageFrame
                     ratio="4:5"
                     fit="contain"
@@ -199,7 +199,7 @@ function ProjectThree() {
                     alt="Empathy map for Pramod"
                     caption="Empathy map — Pramod"
                   />
-                </Grid>
+                </div>
 
                 <Card padding="lg" className="case-study__callout case-study__problem">
                   <h4 className="ds-text-label">Problem statement</h4>

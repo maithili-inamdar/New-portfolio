@@ -120,9 +120,9 @@
   --ds-content-max-width-narrow: 760px;
   --ds-content-max-width-wide: 1440px;
 
-  --ds-container-padding-mobile: var(--ds-space-24);
-  --ds-container-padding-tablet: var(--ds-space-48);
-  --ds-container-padding-desktop: var(--ds-space-80);
+  --ds-container-padding-mobile: var(--ds-space-32);
+  --ds-container-padding-tablet: var(--ds-space-64);
+  --ds-container-padding-desktop: var(--ds-space-96);
 
   --ds-content-gap-sm: var(--ds-space-12);
   --ds-content-gap-md: var(--ds-space-24);

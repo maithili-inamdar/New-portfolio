@@ -68,7 +68,21 @@
 }
 
 .case-study__image-pair {
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-16);
+}
+
+@media (min-width: 640px) {
+  .case-study__image-pair {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .case-study__image-pair > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
 
 .case-study__source {
