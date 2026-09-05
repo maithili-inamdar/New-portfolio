@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import PageTransition from './components/PageTransition.jsx'
+import GridBackground from './components/GridBackground.jsx'
 import Home from './pages/Home.jsx'
 import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
@@ -12,6 +13,7 @@ import VirtualTryOn from './projects/ProjectThree.jsx'
 function App() {
   return (
     <BrowserRouter>
+      <GridBackground />
       <Routes>
         {/* Internal-only: component-library review, not linked from the site nav */}
         <Route path="/design-system" element={<DesignSystemPreview />} />
