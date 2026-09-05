@@ -6,7 +6,7 @@ function Hero() {
   const { roleLabel, greeting, headline, description, visual } = heroContent
 
   return (
-    <Section spacing="lg" className="home-hero">
+    <Section spacing="sm" className="home-hero">
       <Container size="wide">
         <div className="home-hero__card">
           <Grid columns={12} gap="lg" className="home-hero__grid">
