@@ -1,7 +1,10 @@
+import Hero from '../components/home/Hero.jsx'
+
 function Home() {
   return (
     <main className="page page-home">
-      {/* TODO: hero section */}
+      <Hero />
+      {/* TODO: Selected Work, About, Experience, Contact sections */}
     </main>
   )
 }
