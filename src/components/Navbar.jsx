@@ -54,7 +54,7 @@ function Navbar() {
               </NavLink>
             ))}
             <Button href={RESUME_HREF} variant="secondary" size="sm">
-              Resume
+              Download Resume
             </Button>
           </nav>
 
