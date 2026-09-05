@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Section, Container, SectionHeading, Button } from '../../design-system'
 import ProjectShowcase from './ProjectShowcase.jsx'
+import Reveal from '../Reveal.jsx'
 import { selectedWorkIntro, projects } from './workContent.js'
 import './SelectedWork.css'
 
@@ -13,7 +14,7 @@ function SelectedWork() {
   const hasMore = projects.length > VISIBLE_COUNT
 
   return (
-    <Section spacing="md" className="home-selected-work">
+    <Section spacing="sm" className="home-selected-work">
       <Container size="wide">
         <SectionHeading
           eyebrow={selectedWorkIntro.eyebrow}
@@ -22,8 +23,10 @@ function SelectedWork() {
           className="home-selected-work__heading"
         />
         <div className="home-selected-work__list">
-          {visibleProjects.map((project) => (
-            <ProjectShowcase key={project.id} {...project} />
+          {visibleProjects.map((project, index) => (
+            <Reveal key={project.id} delay={index * 80}>
+              <ProjectShowcase {...project} />
+            </Reveal>
           ))}
         </div>
         {hasMore && !expanded && (

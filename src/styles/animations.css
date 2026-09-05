@@ -6,3 +6,33 @@
     opacity: 1;
   }
 }
+
+/* Scroll-triggered reveal — see src/components/Reveal.jsx */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--ds-transition-slow) var(--ds-ease-standard),
+    transform var(--ds-transition-slow) var(--ds-ease-standard);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Route-change page transition — see src/components/PageTransition.jsx */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-transition {
+  animation: page-fade-in var(--ds-transition-slow) var(--ds-ease-standard);
+}
