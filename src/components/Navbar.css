@@ -77,6 +77,10 @@
   gap: var(--ds-space-8);
 }
 
+.site-navbar__resume {
+  display: none;
+}
+
 .site-navbar__toggle {
   display: inline-flex;
 }
@@ -118,6 +122,10 @@
 @media (min-width: 640px) {
   .site-navbar__links {
     display: flex;
+  }
+
+  .site-navbar__resume {
+    display: inline-flex;
   }
 
   .site-navbar__toggle {

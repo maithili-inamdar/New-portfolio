@@ -56,12 +56,13 @@ function Navbar() {
                 {link.label}
               </NavLink>
             ))}
-            <Button href={RESUME_HREF} download variant="secondary" size="sm">
-              Download Resume
-            </Button>
           </nav>
 
           <div className="site-navbar__actions">
+            <Button href={RESUME_HREF} download variant="secondary" size="sm" className="site-navbar__resume">
+              Download Resume
+            </Button>
+
             <ThemeToggle size="sm" />
 
             <IconButton

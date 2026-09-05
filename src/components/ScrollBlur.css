@@ -1,0 +1,14 @@
+.scroll-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.scroll-blur__layer {
+  position: absolute;
+  inset: 0;
+}
