@@ -6,6 +6,7 @@ import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import DesignSystemPreview from './design-system/DesignSystemPreview.jsx'
+import VirtualTryOn from './projects/ProjectThree.jsx'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/work" element={<Work />} />
+                <Route path="/work/virtual-try-on" element={<VirtualTryOn />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
               </Routes>

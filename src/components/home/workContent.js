@@ -46,4 +46,21 @@ export const projects = [
       alt: 'ClubCore product preview',
     },
   },
+  {
+    id: 'virtual-try-on',
+    layout: 'compact',
+    number: '03',
+    name: 'VIRTUAL TRY-ON',
+    category: 'UX Case Study · Concept',
+    title: '3D Virtual Try-On for Better Fits',
+    description:
+      'A concept exploring whether AR-style avatars could cut sizing-related returns on fashion e-commerce apps — from user research to a measurement-based virtual try-on flow designed for Nykaa Fashion.',
+    tags: ['UX Research', 'Personas & Empathy Maps', 'Wireframing', 'Visual Design'],
+    ctaLabel: 'View case study →',
+    href: '/work/virtual-try-on',
+    image: {
+      src: '/images/projects/virtual-try-on/13-hifi-screens.png',
+      alt: 'High-fidelity screens from the 3D virtual try-on concept',
+    },
+  },
 ]
