@@ -7,9 +7,9 @@ export const heroContent = {
   description:
     'Product Designer with 2+ years of experience designing SaaS and enterprise products across UX, UI, and design systems.',
   visual: {
-    // Free, no-attribution illustration (unDraw, MIT-licensed) used as a
-    // stand-in personal touch — swap for a real photo whenever ready.
-    src: '/images/profile/hero-illustration.svg',
-    alt: 'Illustration of a person designing on a laptop',
+    // User-provided illustration (cozy workspace / warm color palette).
+    // The whole visual theme is being built around this piece.
+    src: '/images/profile/hero-illustration.jpg',
+    alt: 'Illustration of a person working at a laptop in a warmly lit, plant-filled workspace',
   },
 }

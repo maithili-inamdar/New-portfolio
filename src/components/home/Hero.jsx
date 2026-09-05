@@ -17,8 +17,7 @@ function Hero() {
               <p className="ds-text-body-large home-hero__description">{description}</p>
             </GridItem>
             <GridItem span={5} className="home-hero__visual">
-              {/* Stand-in illustration — swap for a real photo later, see heroContent.js */}
-              <ImageFrame ratio="4:3" radius="xl" fit="contain" src={visual.src} alt={visual.alt} />
+              <ImageFrame ratio="1:1" radius="lg" fit="cover" src={visual.src} alt={visual.alt} />
             </GridItem>
           </Grid>
         </div>
