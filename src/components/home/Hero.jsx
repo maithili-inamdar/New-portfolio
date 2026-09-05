@@ -3,7 +3,7 @@ import { heroContent } from './heroContent.js'
 import './Hero.css'
 
 function Hero() {
-  const { roleLabel, greeting, headline, description, photo } = heroContent
+  const { roleLabel, greeting, headline, description, visual } = heroContent
 
   return (
     <Section spacing="lg" className="home-hero">
@@ -17,8 +17,8 @@ function Hero() {
               <p className="ds-text-body-large home-hero__description">{description}</p>
             </GridItem>
             <GridItem span={5} className="home-hero__visual">
-              {/* Photo placeholder until a real portrait exists — see heroContent.js */}
-              <ImageFrame ratio="4:5" radius="xl" src={photo.src} alt={photo.alt} caption={!photo.src ? 'Personal photo — coming soon' : undefined} />
+              {/* Stand-in illustration — swap for a real photo later, see heroContent.js */}
+              <ImageFrame ratio="4:3" radius="xl" fit="contain" src={visual.src} alt={visual.alt} />
             </GridItem>
           </Grid>
         </div>

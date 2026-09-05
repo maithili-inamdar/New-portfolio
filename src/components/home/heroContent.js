@@ -6,9 +6,10 @@ export const heroContent = {
   headline: 'I design digital products that make complex workflows easier to understand and use.',
   description:
     'Product Designer with 2+ years of experience designing SaaS and enterprise products across UX, UI, and design systems.',
-  photo: {
-    // Set src and a real, descriptive alt once a personal photo exists.
-    src: null,
-    alt: '',
+  visual: {
+    // Free, no-attribution illustration (unDraw, MIT-licensed) used as a
+    // stand-in personal touch — swap for a real photo whenever ready.
+    src: '/images/profile/hero-illustration.svg',
+    alt: 'Illustration of a person designing on a laptop',
   },
 }

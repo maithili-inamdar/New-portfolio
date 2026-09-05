@@ -11,6 +11,9 @@ import './ImageFrame.css'
  *   standard radius for cards/images). 'full' + ratio '1:1' gives a
  *   circular frame, e.g. for a personal photo — either square or
  *   circular treatment is supported, nothing is decided here.
+ * fit: 'cover' (default, fills and crops — right for photos/screens)
+ *   | 'contain' (shows the whole image, letterboxed — right for a
+ *   graphic/illustration where cropping would cut off part of it)
  * When no src is given, renders a neutral placeholder block instead
  * of an image, useful while real visuals aren't ready yet.
  */
@@ -19,6 +22,7 @@ function ImageFrame({
   alt = '',
   ratio = '4:3',
   radius = 'lg',
+  fit = 'cover',
   caption,
   className = '',
   ...rest
@@ -33,7 +37,7 @@ function ImageFrame({
         {...rest}
       >
         {src ? (
-          <img src={src} alt={alt} className="ds-image-frame__img" />
+          <img src={src} alt={alt} className={`ds-image-frame__img ds-image-frame__img--${fit}`} />
         ) : (
           <div className="ds-image-frame__placeholder" role="img" aria-label={alt || 'Image placeholder'} />
         )}
