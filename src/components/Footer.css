@@ -1,42 +1,163 @@
-.site-footer__cta {
+.site-footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.site-footer__inner {
+  position: relative;
+}
+
+/* ---------- Handwritten notes ---------- */
+
+.site-footer__note {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-8);
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--ds-color-text-secondary);
+  pointer-events: none;
+  white-space: pre-line;
+}
+
+.site-footer__note--left {
+  top: 0;
+  left: 0;
+  transform: rotate(-4deg);
+}
+
+.site-footer__note--right {
+  bottom: 0;
+  right: 0;
+  text-align: right;
+  flex-direction: row-reverse;
+  transform: rotate(3deg);
+}
+
+.site-footer__note-icon {
+  flex-shrink: 0;
+  color: var(--ds-color-text-muted);
+  margin-top: var(--ds-space-8);
+}
+
+.site-footer__note--right .site-footer__note-icon {
+  color: var(--ds-color-accent);
+}
+
+@media (max-width: 900px) {
+  .site-footer__note {
+    display: none;
+  }
+}
+
+/* ---------- Heading block ---------- */
+
+.site-footer__heading {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ---------- Contact cards ---------- */
+
+.site-footer__cards {
+  margin-top: var(--ds-space-64);
+}
+
+.site-footer__card {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-16);
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.site-footer__card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-surface-subtle);
+  color: var(--ds-color-accent);
+}
+
+.site-footer__card-body {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--ds-space-16);
-  margin-bottom: var(--ds-space-32);
+  gap: 2px;
+  min-width: 0;
 }
+
+.site-footer__card-value {
+  color: var(--ds-color-text-primary);
+  font-weight: var(--ds-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-footer__card-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--ds-color-text-muted);
+  transition: color var(--ds-transition-fast) var(--ds-ease-standard),
+    transform var(--ds-transition-fast) var(--ds-ease-standard);
+}
+
+.site-footer__card:hover .site-footer__card-arrow {
+  color: var(--ds-color-accent);
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Bottom bar ---------- */
 
 .site-footer__divider {
-  margin-bottom: var(--ds-space-32);
+  margin: var(--ds-space-64) 0 var(--ds-space-24);
 }
 
-.site-footer__meta {
+.site-footer__bottom {
   display: flex;
   flex-direction: column;
-  gap: var(--ds-space-24);
-  margin-bottom: var(--ds-space-48);
-}
-
-.site-footer__socials {
-  display: flex;
   gap: var(--ds-space-16);
+}
+
+.site-footer__brand {
+  color: var(--ds-color-text-primary);
+  text-decoration: none;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.site-footer__tagline {
   margin-top: var(--ds-space-4);
+  color: var(--ds-color-text-secondary);
 }
 
-.site-footer__copyright {
-  color: var(--ds-color-text-muted);
-  text-align: center;
+.site-footer__bottom-links a {
+  color: var(--ds-color-text-secondary);
+  text-decoration: none;
 }
 
-@media (min-width: 640px) {
-  .site-footer__cta {
+.site-footer__bottom-links a:hover {
+  color: var(--ds-color-text-primary);
+}
+
+.site-footer__bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-16);
+}
+
+@media (min-width: 768px) {
+  .site-footer__bottom {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-  }
-
-  .site-footer__meta {
-    flex-direction: row;
     justify-content: space-between;
   }
 }
