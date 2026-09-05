@@ -10,9 +10,7 @@ const NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ]
 
-// File isn't uploaded yet — link is wired up ahead of time so it works
-// as soon as /public/resume/Maithili-Resume.pdf exists.
-const RESUME_HREF = '/resume/Maithili-Resume.pdf'
+const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -53,7 +51,7 @@ function Navbar() {
                 {link.label}
               </NavLink>
             ))}
-            <Button href={RESUME_HREF} variant="secondary" size="sm">
+            <Button href={RESUME_HREF} download variant="secondary" size="sm">
               Download Resume
             </Button>
           </nav>
@@ -87,8 +85,8 @@ function Navbar() {
                 {link.label}
               </NavLink>
             ))}
-            <Button href={RESUME_HREF} variant="secondary" size="sm" onClick={closeMenu}>
-              Resume
+            <Button href={RESUME_HREF} download variant="secondary" size="sm" onClick={closeMenu}>
+              Download Resume
             </Button>
           </nav>
         )}

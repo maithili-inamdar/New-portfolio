@@ -1,0 +1,72 @@
+.project-showcase {
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  border-radius: var(--ds-radius-xl);
+  padding: var(--ds-space-32);
+}
+
+.project-showcase__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-12);
+}
+
+.project-showcase__label {
+  color: var(--ds-color-text-secondary);
+}
+
+.project-showcase__number {
+  color: var(--ds-color-accent);
+  font-weight: var(--ds-weight-semibold);
+}
+
+.project-showcase__title {
+  color: var(--ds-color-text-primary);
+  margin: 0;
+  max-width: 42ch;
+}
+
+.project-showcase__description {
+  color: var(--ds-color-text-secondary);
+  margin: 0;
+  max-width: 60ch;
+}
+
+.project-showcase__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-8);
+  list-style: none;
+  margin: var(--ds-space-4) 0 0;
+  padding: 0;
+}
+
+.project-showcase__cta {
+  margin-top: var(--ds-space-8);
+}
+
+/* Whole project reacts on hover/focus, not just the image itself —
+   the image is the part that visibly moves, kept very subtle. */
+.project-showcase__image img {
+  transition: transform var(--ds-transition-normal) var(--ds-ease-standard);
+}
+
+.project-showcase:hover .project-showcase__image img,
+.project-showcase:focus-within .project-showcase__image img {
+  transform: scale(1.02);
+}
+
+.project-showcase--featured .project-showcase__visual-wrap {
+  margin-top: var(--ds-space-32);
+}
+
+.project-showcase--compact .project-showcase__grid {
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .project-showcase {
+    padding: var(--ds-space-48);
+  }
+}
