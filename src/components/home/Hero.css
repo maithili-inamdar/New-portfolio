@@ -1,3 +1,10 @@
+.home-hero__card {
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  border-radius: var(--ds-radius-xl);
+  padding: var(--ds-space-32);
+}
+
 .home-hero__grid {
   align-items: center;
 }
@@ -8,6 +15,11 @@
   align-items: flex-start;
   gap: var(--ds-space-16);
   animation: fade-in var(--ds-transition-slow) var(--ds-ease-standard);
+}
+
+.home-hero__greeting {
+  color: var(--ds-color-text-secondary);
+  margin: 0;
 }
 
 .home-hero__headline {
@@ -24,4 +36,10 @@
 
 .home-hero__visual {
   animation: fade-in var(--ds-transition-slow) var(--ds-ease-standard);
+}
+
+@media (min-width: 1024px) {
+  .home-hero__card {
+    padding: var(--ds-space-64);
+  }
 }
