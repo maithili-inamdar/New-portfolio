@@ -1,0 +1,58 @@
+.work-item {
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  border-radius: var(--ds-radius-xl);
+  overflow: hidden;
+}
+
+.work-item__grid {
+  align-items: stretch;
+}
+
+.work-item__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-16);
+  padding: var(--ds-space-32);
+}
+
+.work-item__title {
+  color: var(--ds-color-text-primary);
+  margin: 0;
+}
+
+.work-item__description {
+  color: var(--ds-color-text-secondary);
+  margin: 0;
+}
+
+.work-item__cta {
+  margin-top: var(--ds-space-8);
+}
+
+/* Mobile/tablet: image stacks below the text as its own row, so it
+   needs its own aspect ratio rather than trying to match a sibling's
+   height (there's no side-by-side row to match yet). */
+.work-item__image .ds-image-frame__box {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 1024px) {
+  .work-item__content {
+    padding: var(--ds-space-48);
+  }
+
+  /* Desktop: columns sit side by side and stretch to equal height
+     (Grid's default), so the image should fill that height exactly
+     instead of keeping its own fixed ratio. */
+  .work-item__image,
+  .work-item__image .ds-image-frame,
+  .work-item__image .ds-image-frame__box {
+    height: 100%;
+  }
+
+  .work-item__image .ds-image-frame__box {
+    aspect-ratio: unset;
+  }
+}
