@@ -10,6 +10,7 @@ import {
   CaseStudyNav,
   TextLink,
 } from '../design-system'
+import Reveal from '../components/Reveal.jsx'
 import './ProjectThree.css'
 
 const ASSET_PATH = '/images/projects/virtual-try-on'
@@ -71,14 +72,16 @@ function ProjectThree() {
 
       <Section spacing="sm">
         <Container size="wide">
-          <ImageFrame
-            ratio="16:9"
-            radius="lg"
-            fit="cover"
-            src={`${ASSET_PATH}/13-hifi-screens.png`}
-            alt="High-fidelity screens from the 3D virtual try-on concept"
-            className="case-study__cover"
-          />
+          <Reveal>
+            <ImageFrame
+              ratio="16:9"
+              radius="lg"
+              fit="cover"
+              src={`${ASSET_PATH}/13-hifi-screens.png`}
+              alt="High-fidelity screens from the 3D virtual try-on concept"
+              className="case-study__cover"
+            />
+          </Reveal>
         </Container>
       </Section>
 
@@ -90,7 +93,7 @@ function ProjectThree() {
             </GridItem>
 
             <GridItem span={9} className="case-study__content">
-              <section id="overview" className="case-study__section">
+              <Reveal as="section" id="overview" className="case-study__section">
                 <h2 className="ds-text-h3">Overview</h2>
                 <p className="ds-text-body">
                   It started with a dress that looked nothing like it did online. That frustration
@@ -104,11 +107,11 @@ function ProjectThree() {
                     <li key={goal}>{goal}</li>
                   ))}
                 </ul>
-              </section>
+              </Reveal>
 
               <Divider />
 
-              <section id="research" className="case-study__section">
+              <Reveal as="section" id="research" className="case-study__section">
                 <h2 className="ds-text-h3">Research</h2>
 
                 <h3 className="ds-text-h4 case-study__subheading">Primary research</h3>
@@ -117,13 +120,15 @@ function ProjectThree() {
                   respondents, dug into shopping frequency, frustration points, sizing challenges,
                   and how hard it is to visualize a garment before buying.
                 </p>
-                <ImageFrame
-                  ratio="16:9"
-                  fit="contain"
-                  src={`${ASSET_PATH}/02-research.png`}
-                  alt="Research methodology overview"
-                  caption="Research methodology — interviews and survey"
-                />
+                <Reveal>
+                  <ImageFrame
+                    ratio="16:9"
+                    fit="contain"
+                    src={`${ASSET_PATH}/02-research.png`}
+                    alt="Research methodology overview"
+                    caption="Research methodology — interviews and survey"
+                  />
+                </Reveal>
                 <Card padding="lg" className="case-study__callout">
                   <h4 className="ds-text-label">Pain points that came up again and again</h4>
                   <ul className="case-study__list">
@@ -141,7 +146,7 @@ function ProjectThree() {
                   return cases," and inconsistent sizing standards keep U.S. apparel return rates
                   high across the board.
                 </p>
-                <div className="case-study__image-pair">
+                <Reveal className="case-study__image-pair">
                   <ImageFrame
                     ratio="4:3"
                     fit="contain"
@@ -156,19 +161,19 @@ function ProjectThree() {
                     alt="PowerReviews consumer survey statistics on returns"
                     caption="PowerReviews — consumer survey statistics"
                   />
-                </div>
-              </section>
+                </Reveal>
+              </Reveal>
 
               <Divider />
 
-              <section id="personas" className="case-study__section">
+              <Reveal as="section" id="personas" className="case-study__section">
                 <h2 className="ds-text-h3">Personas & empathy maps</h2>
                 <p className="ds-text-body">
                   Two personas — Maya, a fashion-conscious online shopper, and Pramod, a practical
                   male shopper — grounded the design decisions that followed in real behavior
                   rather than assumptions.
                 </p>
-                <div className="case-study__image-pair">
+                <Reveal className="case-study__image-pair">
                   <ImageFrame
                     ratio="4:5"
                     fit="contain"
@@ -183,8 +188,8 @@ function ProjectThree() {
                     alt="User persona: Pramod, a practical male shopper"
                     caption="Persona — Pramod"
                   />
-                </div>
-                <div className="case-study__image-pair">
+                </Reveal>
+                <Reveal className="case-study__image-pair" delay={100}>
                   <ImageFrame
                     ratio="4:5"
                     fit="contain"
@@ -199,7 +204,7 @@ function ProjectThree() {
                     alt="Empathy map for Pramod"
                     caption="Empathy map — Pramod"
                   />
-                </div>
+                </Reveal>
 
                 <Card padding="lg" className="case-study__callout case-study__problem">
                   <h4 className="ds-text-label">Problem statement</h4>
@@ -209,24 +214,26 @@ function ProjectThree() {
                     leading to high return rates and decreased customer satisfaction."
                   </p>
                 </Card>
-              </section>
+              </Reveal>
 
               <Divider />
 
-              <section id="solution" className="case-study__section">
+              <Reveal as="section" id="solution" className="case-study__section">
                 <h2 className="ds-text-h3">Strategy & solution</h2>
                 <p className="ds-text-body">
                   A competitive scan of existing virtual fitting tools found limited avatar
                   customization, inconsistent interfaces, and inconsistent accuracy across the
                   board — room to do better.
                 </p>
-                <ImageFrame
-                  ratio="16:9"
-                  fit="contain"
-                  src={`${ASSET_PATH}/09-competitive-analysis.png`}
-                  alt="Competitive analysis of existing virtual fitting tools"
-                  caption="Competitive analysis"
-                />
+                <Reveal>
+                  <ImageFrame
+                    ratio="16:9"
+                    fit="contain"
+                    src={`${ASSET_PATH}/09-competitive-analysis.png`}
+                    alt="Competitive analysis of existing virtual fitting tools"
+                    caption="Competitive analysis"
+                  />
+                </Reveal>
 
                 <h3 className="ds-text-h4 case-study__subheading">Design approach</h3>
                 <p className="ds-text-body">
@@ -248,50 +255,58 @@ function ProjectThree() {
                     <li key={step}>{step}</li>
                   ))}
                 </ol>
-              </section>
+              </Reveal>
 
               <Divider />
 
-              <section id="design" className="case-study__section">
+              <Reveal as="section" id="design" className="case-study__section">
                 <h2 className="ds-text-h3">Design</h2>
 
-                <ImageFrame
-                  ratio="16:9"
-                  fit="contain"
-                  src={`${ASSET_PATH}/10-user-flow.png`}
-                  alt="User flow through the virtual try-on feature"
-                  caption="User flow"
-                />
-                <ImageFrame
-                  ratio="4:3"
-                  fit="contain"
-                  src={`${ASSET_PATH}/11-wireframes.png`}
-                  alt="Low-fidelity wireframes"
-                  caption="Low-fidelity wireframes"
-                />
+                <Reveal>
+                  <ImageFrame
+                    ratio="16:9"
+                    fit="contain"
+                    src={`${ASSET_PATH}/10-user-flow.png`}
+                    alt="User flow through the virtual try-on feature"
+                    caption="User flow"
+                  />
+                </Reveal>
+                <Reveal delay={80}>
+                  <ImageFrame
+                    ratio="4:3"
+                    fit="contain"
+                    src={`${ASSET_PATH}/11-wireframes.png`}
+                    alt="Low-fidelity wireframes"
+                    caption="Low-fidelity wireframes"
+                  />
+                </Reveal>
                 <p className="ds-text-body">
                   Nykaa Fashion's existing brand identity, color palette, and typography were
                   studied closely so the feature would feel native to the app, not bolted on.
                 </p>
-                <ImageFrame
-                  ratio="16:9"
-                  fit="contain"
-                  src={`${ASSET_PATH}/12-style-guide.png`}
-                  alt="Nykaa Fashion style guide reference"
-                  caption="Style guide reference"
-                />
-                <ImageFrame
-                  ratio="4:5"
-                  fit="contain"
-                  src={`${ASSET_PATH}/13-hifi-screens.png`}
-                  alt="High-fidelity interface screens"
-                  caption="High-fidelity screens"
-                />
-              </section>
+                <Reveal>
+                  <ImageFrame
+                    ratio="16:9"
+                    fit="contain"
+                    src={`${ASSET_PATH}/12-style-guide.png`}
+                    alt="Nykaa Fashion style guide reference"
+                    caption="Style guide reference"
+                  />
+                </Reveal>
+                <Reveal delay={80}>
+                  <ImageFrame
+                    ratio="4:5"
+                    fit="contain"
+                    src={`${ASSET_PATH}/13-hifi-screens.png`}
+                    alt="High-fidelity interface screens"
+                    caption="High-fidelity screens"
+                  />
+                </Reveal>
+              </Reveal>
 
               <Divider />
 
-              <section id="outcome" className="case-study__section">
+              <Reveal as="section" id="outcome" className="case-study__section">
                 <h2 className="ds-text-h3">Outcome</h2>
                 <p className="ds-text-body">
                   Testers responded well to fit accuracy, the personalized avatars, and the size
@@ -311,7 +326,7 @@ function ProjectThree() {
                     3D Virtual Try-On for Better Fits
                   </TextLink>
                 </p>
-              </section>
+              </Reveal>
             </GridItem>
           </Grid>
         </Container>

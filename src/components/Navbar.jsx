@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Container, Button, IconButton, ThemeToggle } from '../design-system'
+import { Container, Button, IconButton, ThemeToggle, Badge } from '../design-system'
 import './Navbar.css'
 
 // Placeholder labels — swap in real name/routes once page content exists.
@@ -35,9 +35,14 @@ function Navbar() {
     <header className="site-navbar">
       <Container size="wide">
         <div className="site-navbar__bar">
-          <NavLink to="/" end className="site-navbar__brand ds-text-nav" onClick={closeMenu}>
-            Maithili
-          </NavLink>
+          <div className="site-navbar__brand-group">
+            <NavLink to="/" end className="site-navbar__brand ds-text-nav" onClick={closeMenu}>
+              Maithili
+            </NavLink>
+            <Badge variant="accent" className="site-navbar__status">
+              Open to Work
+            </Badge>
+          </div>
 
           <nav className="site-navbar__links" aria-label="Primary">
             {NAV_LINKS.map((link) => (

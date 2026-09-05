@@ -12,7 +12,16 @@
   white-space: nowrap;
   transition: background-color var(--ds-transition-fast) var(--ds-ease-standard),
     border-color var(--ds-transition-fast) var(--ds-ease-standard),
-    color var(--ds-transition-fast) var(--ds-ease-standard);
+    color var(--ds-transition-fast) var(--ds-ease-standard),
+    transform var(--ds-transition-fast) var(--ds-ease-standard);
+}
+
+.ds-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ds-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .ds-btn:focus-visible {
