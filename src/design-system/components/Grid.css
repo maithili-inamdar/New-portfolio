@@ -6,7 +6,7 @@
 
 .ds-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--ds-content-gap-md);
 }
 
@@ -20,17 +20,18 @@
 
 .ds-grid-item {
   grid-column: 1 / -1;
+  min-width: 0;
 }
 
 @media (min-width: 640px) {
   .ds-grid {
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .ds-grid {
-    grid-template-columns: repeat(var(--ds-grid-columns, 12), 1fr);
+    grid-template-columns: repeat(var(--ds-grid-columns, 12), minmax(0, 1fr));
   }
 
   .ds-grid-item {

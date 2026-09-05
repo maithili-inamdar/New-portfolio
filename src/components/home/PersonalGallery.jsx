@@ -5,6 +5,7 @@ import './PersonalGallery.css'
 const GALLERY_PATH = '/images/gallery'
 
 const GALLERY_ITEMS = [
+  { src: `${GALLERY_PATH}/Shiva.jpeg`, alt: 'Painting of Shiva' },
   { src: `${GALLERY_PATH}/gallery-01-bougainvillea.jpg`, alt: 'Bougainvillea in bloom, photographed against the sky' },
   { src: `${GALLERY_PATH}/gallery-02-painting-process.jpg`, alt: 'Mid-progress acrylic painting of a colorful hillside town' },
   { src: `${GALLERY_PATH}/gallery-03-cat.jpg`, alt: 'A stray cat stretching in the afternoon sun' },

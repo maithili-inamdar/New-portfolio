@@ -13,7 +13,7 @@ export const selectedWorkIntro = {
 export const projects = [
   {
     id: 'envera',
-    layout: 'featured',
+    layout: 'compact',
     number: '01',
     name: 'ENVERA',
     category: 'Enterprise Product · 0→1',

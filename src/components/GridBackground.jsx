@@ -53,7 +53,14 @@ function GridBackground() {
 
     draw()
     window.addEventListener('resize', draw)
-    return () => window.removeEventListener('resize', draw)
+
+    const observer = new MutationObserver(draw)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+
+    return () => {
+      window.removeEventListener('resize', draw)
+      observer.disconnect()
+    }
   }, [])
 
   return <canvas ref={canvasRef} className="grid-background" aria-hidden="true" />

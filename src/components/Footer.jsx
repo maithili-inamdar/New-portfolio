@@ -1,4 +1,4 @@
-import { Container, Section, SectionHeading, Grid, GridItem, Card, Divider } from '../design-system'
+import { Container, Section, SectionHeading, Card, Divider } from '../design-system'
 import './Footer.css'
 
 const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
@@ -97,53 +97,54 @@ function Footer() {
     <Section as="footer" spacing="lg" background="surface" className="site-footer">
       <Container>
         <div className="site-footer__inner">
-          <span className="site-footer__note site-footer__note--left" aria-hidden="true">
-            <span className="site-footer__note-icon">
-              <ArrowIcon />
+          <div className="site-footer__hero">
+            <span className="site-footer__note site-footer__note--left" aria-hidden="true">
+              <span className="site-footer__note-icon">
+                <ArrowIcon />
+              </span>
+              {'Good design brings\npeople closer'}
             </span>
-            {'Good design brings\npeople closer'}
-          </span>
 
-          <span className="site-footer__note site-footer__note--right" aria-hidden="true">
-            <span className="site-footer__note-icon">
-              <ScribbleIcon />
+            <span className="site-footer__note site-footer__note--right" aria-hidden="true">
+              <span className="site-footer__note-icon">
+                <ScribbleIcon />
+              </span>
+              {"Let's build something\ngood"}
             </span>
-            {"Let's build something\ngood"}
-          </span>
 
-          <SectionHeading
-            className="site-footer__heading"
-            align="center"
-            eyebrow="Let's connect"
-            heading="Have a project in mind or just want to say hello?"
-            description="I'm always open to new opportunities, interesting conversations and collaborating on meaningful products."
-          />
+            <SectionHeading
+              className="site-footer__heading"
+              align="center"
+              eyebrow="Let's connect"
+              heading="Have a project in mind or just want to say hello?"
+              description="I'm always open to new opportunities, interesting conversations and collaborating on meaningful products."
+            />
+          </div>
 
-          <Grid columns={5} gap="md" className="site-footer__cards">
+          <div className="site-footer__cards">
             {CONTACT_LINKS.map((link) => (
-              <GridItem key={link.label} span={1}>
-                <Card
-                  as="a"
-                  href={link.href}
-                  download={link.download || undefined}
-                  target={link.external ? '_blank' : undefined}
-                  rel={link.external ? 'noopener noreferrer' : undefined}
-                  padding="md"
-                  interactive
-                  className="site-footer__card"
-                >
-                  <span className="site-footer__card-icon">{link.icon}</span>
-                  <span className="site-footer__card-body">
-                    <span className="ds-text-label">{link.label}</span>
-                    <span className="ds-text-body site-footer__card-value">{link.value}</span>
-                  </span>
-                  <span className="site-footer__card-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Card>
-              </GridItem>
+              <Card
+                key={link.label}
+                as="a"
+                href={link.href}
+                download={link.download || undefined}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                padding="md"
+                interactive
+                className="site-footer__card"
+              >
+                <span className="site-footer__card-icon">{link.icon}</span>
+                <span className="site-footer__card-body">
+                  <span className="ds-text-label">{link.label}</span>
+                  <span className="ds-text-body site-footer__card-value">{link.value}</span>
+                </span>
+                <span className="site-footer__card-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </Card>
             ))}
-          </Grid>
+          </div>
 
           <Divider className="site-footer__divider" />
 
