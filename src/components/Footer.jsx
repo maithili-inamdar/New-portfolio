@@ -6,8 +6,8 @@ const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
 const CONTACT_LINKS = [
   {
     label: 'Email',
-    value: 'hello@example.com',
-    href: 'mailto:hello@example.com',
+    value: 'maithili.inamdar00@gmail.com',
+    href: 'mailto:maithili.inamdar00@gmail.com',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -17,8 +17,8 @@ const CONTACT_LINKS = [
   },
   {
     label: 'LinkedIn',
-    value: 'linkedin.com/in/maithili',
-    href: '#',
+    value: 'linkedin.com/in/maithiliinamdar',
+    href: 'https://www.linkedin.com/in/maithiliinamdar/',
     external: true,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -28,14 +28,25 @@ const CONTACT_LINKS = [
   },
   {
     label: 'Instagram',
-    value: '@maithilidesigns',
-    href: '#',
+    value: '@the.casualcanvas',
+    href: 'https://www.instagram.com/the.casualcanvas',
     external: true,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Behance',
+    value: 'behance.net/maithiliinamdar',
+    href: 'https://www.behance.net/maithiliinamdar',
+    external: true,
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M4 6.5h5.2c1.9 0 3.1.9 3.1 2.6 0 1.1-.6 1.9-1.6 2.3 1.3.4 2.1 1.4 2.1 2.8 0 2-1.5 3.1-3.6 3.1H4V6.5Zm2.3 4.2h2.5c.9 0 1.5-.5 1.5-1.3s-.6-1.2-1.5-1.2H6.3v2.5Zm0 4.4h2.7c1 0 1.6-.5 1.6-1.4 0-.8-.6-1.3-1.6-1.3H6.3v2.7ZM15.9 8.7h4.3v1.1h-4.3V8.7ZM18 11.4c-2.1 0-3.6 1.5-3.6 3.7 0 2.3 1.4 3.7 3.7 3.7 1.6 0 2.8-.7 3.3-2h-1.9c-.3.5-.8.7-1.4.7-1 0-1.6-.6-1.7-1.6h5.1c.1-2.6-1.3-4.5-3.5-4.5Zm-1.6 3c.2-.9.7-1.4 1.6-1.4.9 0 1.4.5 1.5 1.4h-3.1Z" />
       </svg>
     ),
   },
@@ -108,7 +119,7 @@ function Footer() {
             description="I'm always open to new opportunities, interesting conversations and collaborating on meaningful products."
           />
 
-          <Grid columns={4} gap="md" className="site-footer__cards">
+          <Grid columns={5} gap="md" className="site-footer__cards">
             {CONTACT_LINKS.map((link) => (
               <GridItem key={link.label} span={1}>
                 <Card
