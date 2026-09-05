@@ -1,0 +1,16 @@
+.ds-divider {
+  border: none;
+  background-color: var(--ds-color-border);
+  margin: 0;
+}
+
+.ds-divider--horizontal {
+  width: 100%;
+  height: var(--ds-border-width);
+}
+
+.ds-divider--vertical {
+  width: var(--ds-border-width);
+  height: 100%;
+  align-self: stretch;
+}

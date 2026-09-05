@@ -1,0 +1,43 @@
+.ds-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ds-radius-md);
+  border: var(--ds-border-width) var(--ds-border-style) transparent;
+  background-color: transparent;
+  color: var(--ds-color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--ds-transition-fast) var(--ds-ease-standard),
+    border-color var(--ds-transition-fast) var(--ds-ease-standard);
+}
+
+.ds-icon-btn:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ds-icon-btn--sm {
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+}
+
+.ds-icon-btn--md {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+
+.ds-icon-btn--default:hover:not(:disabled) {
+  background-color: var(--ds-color-surface-subtle);
+  border-color: var(--ds-color-border);
+}
+
+.ds-icon-btn--ghost:hover:not(:disabled) {
+  background-color: var(--ds-color-surface-subtle);
+}

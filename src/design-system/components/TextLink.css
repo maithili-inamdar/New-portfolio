@@ -1,0 +1,25 @@
+.ds-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  color: var(--ds-color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--ds-color-border);
+  transition: text-decoration-color var(--ds-transition-fast) var(--ds-ease-standard),
+    color var(--ds-transition-fast) var(--ds-ease-standard);
+}
+
+.ds-text-link:hover {
+  text-decoration-color: currentColor;
+  color: var(--ds-color-accent-hover);
+}
+
+.ds-text-link:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-text-link__icon {
+  font-size: 0.85em;
+}

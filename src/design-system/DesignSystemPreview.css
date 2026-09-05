@@ -1,0 +1,152 @@
+/*
+  Layout for the internal design-system preview page only.
+  Not part of the portfolio's visual language.
+*/
+
+.dsp-page {
+  background-color: var(--ds-color-background);
+  color: var(--ds-color-text-primary);
+  min-height: 100vh;
+  padding-bottom: var(--ds-space-96);
+}
+
+.dsp-header {
+  padding-top: var(--ds-space-48);
+  padding-bottom: var(--ds-space-24);
+  border-bottom: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  margin-bottom: var(--ds-space-24);
+}
+
+.dsp-header__note {
+  color: var(--ds-color-text-muted);
+  margin-top: var(--ds-space-8);
+}
+
+.dsp-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--ds-space-16);
+}
+
+.dsp-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+.dsp-swatch__color {
+  height: 64px;
+  border-radius: var(--ds-radius-md);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+}
+
+.dsp-type-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-16);
+}
+
+.dsp-type-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+.dsp-type-row__label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dsp-spacing-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-12);
+}
+
+.dsp-spacing-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-16);
+}
+
+.dsp-spacing-row__label {
+  width: 48px;
+  flex-shrink: 0;
+}
+
+.dsp-spacing-row__bar {
+  height: var(--ds-space-16);
+  background-color: var(--ds-color-accent);
+  border-radius: var(--ds-radius-sm);
+}
+
+.dsp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-16);
+  margin-bottom: var(--ds-space-16);
+}
+
+.dsp-row:last-child {
+  margin-bottom: 0;
+}
+
+.dsp-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--ds-space-24);
+}
+
+.dsp-grid-demo-label {
+  margin-top: var(--ds-space-24);
+  margin-bottom: var(--ds-space-8);
+}
+
+.dsp-grid-demo {
+  margin-bottom: var(--ds-space-8);
+}
+
+.dsp-grid-demo__block {
+  background-color: var(--ds-color-surface-subtle);
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  border-radius: var(--ds-radius-sm);
+  padding: var(--ds-space-16);
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-body-small-size);
+  color: var(--ds-color-text-muted);
+  height: 100%;
+}
+
+.dsp-case-demo {
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+.dsp-case-demo__section {
+  min-height: 60vh;
+  padding: var(--ds-space-32) var(--ds-space-24);
+  border-bottom: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-8);
+}
+
+.dsp-case-demo__section:last-child {
+  border-bottom: none;
+}
+
+.dsp-bleed-note {
+  margin-bottom: var(--ds-space-24);
+}
+
+.dsp-container-demo {
+  background-color: var(--ds-color-surface-subtle);
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  padding-top: var(--ds-space-12);
+  padding-bottom: var(--ds-space-12);
+  margin-bottom: var(--ds-space-12);
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-body-small-size);
+  color: var(--ds-color-text-muted);
+}

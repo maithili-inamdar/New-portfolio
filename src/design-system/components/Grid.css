@@ -1,0 +1,39 @@
+/*
+  Mobile-first responsive grid. Column count steps up at each
+  breakpoint; GridItem spans only apply once there's room for them
+  (desktop), so asymmetric layouts never fight a narrow viewport.
+*/
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ds-content-gap-md);
+}
+
+.ds-grid--gap-sm {
+  gap: var(--ds-content-gap-sm);
+}
+
+.ds-grid--gap-lg {
+  gap: var(--ds-content-gap-lg);
+}
+
+.ds-grid-item {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  .ds-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ds-grid {
+    grid-template-columns: repeat(var(--ds-grid-columns, 12), 1fr);
+  }
+
+  .ds-grid-item {
+    grid-column: var(--ds-grid-item-column, auto);
+  }
+}

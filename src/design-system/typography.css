@@ -1,0 +1,125 @@
+/*
+  Typography utility classes built on top of tokens.css.
+  Sizes already scale fluidly via clamp() in the tokens, so no
+  per-breakpoint overrides are needed here.
+*/
+
+.ds-text-display,
+.ds-text-h1,
+.ds-text-h2,
+.ds-text-h3,
+.ds-text-h4,
+.ds-text-body-large,
+.ds-text-body,
+.ds-text-body-small,
+.ds-text-caption,
+.ds-text-label,
+.ds-text-nav {
+  font-family: var(--ds-font-family-base);
+  margin: 0;
+}
+
+.ds-text-display {
+  font-size: var(--ds-display-size);
+  line-height: var(--ds-display-line-height);
+  font-weight: var(--ds-display-weight);
+  letter-spacing: var(--ds-display-letter-spacing);
+}
+
+.ds-text-h1 {
+  font-size: var(--ds-h1-size);
+  line-height: var(--ds-h1-line-height);
+  font-weight: var(--ds-h1-weight);
+  letter-spacing: var(--ds-h1-letter-spacing);
+}
+
+.ds-text-h2 {
+  font-size: var(--ds-h2-size);
+  line-height: var(--ds-h2-line-height);
+  font-weight: var(--ds-h2-weight);
+  letter-spacing: var(--ds-h2-letter-spacing);
+}
+
+.ds-text-h3 {
+  font-size: var(--ds-h3-size);
+  line-height: var(--ds-h3-line-height);
+  font-weight: var(--ds-h3-weight);
+  letter-spacing: var(--ds-h3-letter-spacing);
+}
+
+.ds-text-h4 {
+  font-size: var(--ds-h4-size);
+  line-height: var(--ds-h4-line-height);
+  font-weight: var(--ds-h4-weight);
+  letter-spacing: var(--ds-h4-letter-spacing);
+}
+
+.ds-text-body-large {
+  font-size: var(--ds-body-large-size);
+  line-height: var(--ds-body-large-line-height);
+  font-weight: var(--ds-body-large-weight);
+  letter-spacing: var(--ds-body-large-letter-spacing);
+}
+
+.ds-text-body {
+  font-size: var(--ds-body-size);
+  line-height: var(--ds-body-line-height);
+  font-weight: var(--ds-body-weight);
+  letter-spacing: var(--ds-body-letter-spacing);
+}
+
+.ds-text-body-small {
+  font-size: var(--ds-body-small-size);
+  line-height: var(--ds-body-small-line-height);
+  font-weight: var(--ds-body-small-weight);
+  letter-spacing: var(--ds-body-small-letter-spacing);
+}
+
+.ds-text-caption {
+  font-size: var(--ds-caption-size);
+  line-height: var(--ds-caption-line-height);
+  font-weight: var(--ds-caption-weight);
+  letter-spacing: var(--ds-caption-letter-spacing);
+  color: var(--ds-color-text-muted);
+}
+
+.ds-text-label {
+  font-size: var(--ds-label-size);
+  line-height: var(--ds-label-line-height);
+  font-weight: var(--ds-label-weight);
+  letter-spacing: var(--ds-label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.ds-text-nav {
+  font-size: var(--ds-nav-size);
+  line-height: var(--ds-nav-line-height);
+  font-weight: var(--ds-nav-weight);
+  letter-spacing: var(--ds-nav-letter-spacing);
+}
+
+/* Visually hidden but available to screen readers */
+.ds-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect the OS-level reduced-motion preference everywhere, without
+   every component needing to check for it individually. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

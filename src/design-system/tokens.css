@@ -1,0 +1,161 @@
+/*
+  Design tokens: the single source of truth for color, type, spacing,
+  layout, radius, border, shadow, and motion values.
+  Breakpoints (used in media queries, not exposed as custom properties
+  since CSS can't interpolate vars into @media): 640px, 1024px, 1440px.
+*/
+
+:root {
+  /* ---------- Color (final palette) ---------- */
+  --ds-color-background: #f7f6f2;
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-subtle: #f0efeb;
+
+  --ds-color-text-primary: #171717;
+  --ds-color-text-secondary: #5f5f5f;
+  --ds-color-text-muted: #8a8a8a;
+
+  --ds-color-border: #dedbd8;
+
+  --ds-color-accent: #635bff;
+  --ds-color-accent-hover: #5148e5;
+
+  /* Inverse surface for dark sections: background is the primary text
+     color, text is the inverse white. Keeps a single dark value in
+     the system instead of a second, competing "dark" color. */
+  --ds-color-inverse-background: var(--ds-color-text-primary);
+  --ds-color-inverse-text: #ffffff;
+  --ds-color-inverse-text-muted: rgba(255, 255, 255, 0.7);
+  --ds-color-inverse-border: rgba(255, 255, 255, 0.2);
+
+  /* Focus ring routes through the accent so there's one accent
+     identity in the system, not a second competing color. */
+  --ds-color-focus-ring: var(--ds-color-accent);
+
+  /* ---------- Typography ---------- */
+  /* Single family for display, headings, body, labels, and nav —
+     loaded via Google Fonts link tags in index.html. */
+  --ds-font-family-base: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+  --ds-weight-bold: 700;
+
+  /* Fluid sizes: scale smoothly between mobile and desktop viewports
+     instead of jumping at breakpoints. Kept moderate on purpose —
+     confident hierarchy, not editorial/oversized display type. */
+  --ds-display-size: clamp(2rem, 1.75rem + 1.1vw, 2.75rem);
+  --ds-display-line-height: 1.2;
+  --ds-display-weight: var(--ds-weight-semibold);
+  --ds-display-letter-spacing: -0.015em;
+
+  --ds-h1-size: clamp(1.75rem, 1.55rem + 0.9vw, 2.25rem);
+  --ds-h1-line-height: 1.25;
+  --ds-h1-weight: var(--ds-weight-semibold);
+  --ds-h1-letter-spacing: -0.01em;
+
+  --ds-h2-size: clamp(1.5rem, 1.4rem + 0.5vw, 1.875rem);
+  --ds-h2-line-height: 1.3;
+  --ds-h2-weight: var(--ds-weight-semibold);
+  --ds-h2-letter-spacing: -0.01em;
+
+  --ds-h3-size: clamp(1.25rem, 1.2rem + 0.3vw, 1.5rem);
+  --ds-h3-line-height: 1.35;
+  --ds-h3-weight: var(--ds-weight-medium);
+  --ds-h3-letter-spacing: normal;
+
+  --ds-h4-size: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --ds-h4-line-height: 1.4;
+  --ds-h4-weight: var(--ds-weight-medium);
+  --ds-h4-letter-spacing: normal;
+
+  --ds-body-large-size: 1.125rem;
+  --ds-body-large-line-height: 1.6;
+  --ds-body-large-weight: var(--ds-weight-regular);
+  --ds-body-large-letter-spacing: normal;
+
+  --ds-body-size: 1rem;
+  --ds-body-line-height: 1.6;
+  --ds-body-weight: var(--ds-weight-regular);
+  --ds-body-letter-spacing: normal;
+
+  --ds-body-small-size: 0.875rem;
+  --ds-body-small-line-height: 1.55;
+  --ds-body-small-weight: var(--ds-weight-regular);
+  --ds-body-small-letter-spacing: normal;
+
+  --ds-caption-size: 0.75rem;
+  --ds-caption-line-height: 1.4;
+  --ds-caption-weight: var(--ds-weight-regular);
+  --ds-caption-letter-spacing: 0.01em;
+
+  --ds-label-size: 0.75rem;
+  --ds-label-line-height: 1.2;
+  --ds-label-weight: var(--ds-weight-medium);
+  --ds-label-letter-spacing: 0.06em;
+
+  --ds-nav-size: 0.9375rem;
+  --ds-nav-line-height: 1.2;
+  --ds-nav-weight: var(--ds-weight-medium);
+  --ds-nav-letter-spacing: normal;
+
+  /* ---------- Spacing scale ---------- */
+  --ds-space-4: 4px;
+  --ds-space-8: 8px;
+  --ds-space-12: 12px;
+  --ds-space-16: 16px;
+  --ds-space-24: 24px;
+  --ds-space-32: 32px;
+  --ds-space-48: 48px;
+  --ds-space-64: 64px;
+  --ds-space-80: 80px;
+  --ds-space-96: 96px;
+  --ds-space-120: 120px;
+  --ds-space-160: 160px;
+
+  /* ---------- Layout ---------- */
+  --ds-content-max-width: 1200px;
+  --ds-content-max-width-narrow: 760px;
+  --ds-content-max-width-wide: 1440px;
+
+  --ds-container-padding-mobile: var(--ds-space-16);
+  --ds-container-padding-tablet: var(--ds-space-32);
+  --ds-container-padding-desktop: var(--ds-space-64);
+
+  --ds-content-gap-sm: var(--ds-space-12);
+  --ds-content-gap-md: var(--ds-space-24);
+  --ds-content-gap-lg: var(--ds-space-48);
+
+  /* Generous but disciplined — avoids the very large section gaps
+     of an editorial/marketing layout. */
+  --ds-section-spacing-sm-mobile: var(--ds-space-32);
+  --ds-section-spacing-sm-desktop: var(--ds-space-64);
+  --ds-section-spacing-md-mobile: var(--ds-space-64);
+  --ds-section-spacing-md-desktop: var(--ds-space-96);
+  --ds-section-spacing-lg-mobile: var(--ds-space-80);
+  --ds-section-spacing-lg-desktop: var(--ds-space-120);
+
+  /* ---------- Border radius ---------- */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-xl: 16px;
+  --ds-radius-full: 999px;
+
+  /* ---------- Borders ---------- */
+  --ds-border-width: 1px;
+  --ds-border-width-thick: 2px;
+  --ds-border-style: solid;
+
+  /* ---------- Shadows (minimal, used sparingly) ---------- */
+  --ds-shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.06);
+  --ds-shadow-md: 0 4px 16px rgba(23, 23, 23, 0.08);
+
+  /* ---------- Motion ---------- */
+  --ds-transition-fast: 120ms;
+  --ds-transition-normal: 200ms;
+  --ds-transition-slow: 320ms;
+  --ds-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
