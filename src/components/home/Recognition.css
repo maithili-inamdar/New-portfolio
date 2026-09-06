@@ -1,0 +1,48 @@
+.recognition__grid {
+  align-items: center;
+}
+
+.recognition__image {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.recognition__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-12);
+}
+
+.recognition__eyebrow {
+  color: var(--ds-color-text-secondary);
+}
+
+.recognition__title {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-12);
+  color: var(--ds-color-text-primary);
+  margin: 0;
+}
+
+.recognition__title svg {
+  flex-shrink: 0;
+  color: var(--ds-color-accent);
+}
+
+.recognition__meta {
+  color: var(--ds-color-text-muted);
+}
+
+.recognition__description {
+  color: var(--ds-color-text-secondary);
+  margin: 0;
+  max-width: 60ch;
+}
+
+@media (max-width: 1023px) {
+  .recognition__image {
+    margin-bottom: var(--ds-space-24);
+  }
+}

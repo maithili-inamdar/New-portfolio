@@ -30,6 +30,9 @@ const ITEMS = [
   },
 ]
 
+const HALF = Math.ceil(ITEMS.length / 2)
+const COLUMNS = [ITEMS.slice(0, HALF), ITEMS.slice(HALF)]
+
 function BehindTheScreens() {
   const [openIndex, setOpenIndex] = useState(0)
 
@@ -38,8 +41,8 @@ function BehindTheScreens() {
   }
 
   return (
-    <Section spacing="lg" className="behind-the-screens">
-      <Container size="narrow">
+    <Section spacing="lg" background="surface" className="behind-the-screens">
+      <Container>
         <Reveal>
           <SectionHeading
             eyebrow="How I think"
@@ -48,45 +51,55 @@ function BehindTheScreens() {
           />
         </Reveal>
 
-        <ul className="behind-the-screens__list" role="list">
-          {ITEMS.map((item, index) => {
-            const isOpen = openIndex === index
-            const panelId = `behind-the-screens-panel-${index}`
-            const buttonId = `behind-the-screens-trigger-${index}`
+        <div className="behind-the-screens__columns">
+          {COLUMNS.map((column, columnIndex) => (
+            <ul className="behind-the-screens__list" role="list" key={columnIndex}>
+              {column.map((item, itemIndex) => {
+                const index = columnIndex * HALF + itemIndex
+                const isOpen = openIndex === index
+                const panelId = `behind-the-screens-panel-${index}`
+                const buttonId = `behind-the-screens-trigger-${index}`
 
-            return (
-              <Reveal as="li" key={item.title} delay={index * 60} className="behind-the-screens__item">
-                <button
-                  type="button"
-                  id={buttonId}
-                  className="behind-the-screens__trigger"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => toggle(index)}
-                >
-                  <span className="behind-the-screens__index ds-text-label">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="behind-the-screens__title ds-text-h3">{item.title}</span>
-                  <span className="behind-the-screens__icon" aria-hidden="true">
-                    <span />
-                    <span />
-                  </span>
-                </button>
+                return (
+                  <Reveal
+                    as="li"
+                    key={item.title}
+                    delay={index * 60}
+                    className="behind-the-screens__item"
+                  >
+                    <button
+                      type="button"
+                      id={buttonId}
+                      className="behind-the-screens__trigger"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggle(index)}
+                    >
+                      <span className="behind-the-screens__index ds-text-label">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="behind-the-screens__title ds-text-h3">{item.title}</span>
+                      <span className="behind-the-screens__icon" aria-hidden="true">
+                        <span />
+                        <span />
+                      </span>
+                    </button>
 
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className="behind-the-screens__panel"
-                  style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
-                >
-                  <p className="behind-the-screens__body ds-text-body-large">{item.body}</p>
-                </div>
-              </Reveal>
-            )
-          })}
-        </ul>
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      className="behind-the-screens__panel"
+                      style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
+                    >
+                      <p className="behind-the-screens__body ds-text-body-large">{item.body}</p>
+                    </div>
+                  </Reveal>
+                )
+              })}
+            </ul>
+          ))}
+        </div>
       </Container>
     </Section>
   )
