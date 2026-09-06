@@ -117,8 +117,8 @@ function Footer() {
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
                 aria-label={link.label}
-                title={link.label}
-                className="site-footer__icon-link"
+                data-tooltip={link.label}
+                className="site-footer__icon-link ds-tooltip"
               >
                 {link.icon}
               </a>

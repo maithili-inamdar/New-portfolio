@@ -23,8 +23,8 @@ function IconButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      title={label}
-      className={`ds-icon-btn ds-icon-btn--${variant} ds-icon-btn--${size} ${className}`}
+      data-tooltip={label}
+      className={`ds-icon-btn ds-icon-btn--${variant} ds-icon-btn--${size} ds-tooltip ${className}`}
       {...rest}
     >
       {icon}

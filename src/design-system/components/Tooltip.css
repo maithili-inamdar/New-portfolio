@@ -1,0 +1,57 @@
+/*
+  Lightweight, dependency-free tooltip. Add `ds-tooltip` plus a
+  `data-tooltip="label"` attribute to any element — no wrapper markup
+  needed. The label still belongs on an aria-label/accessible name;
+  this is a purely visual hint, hidden from assistive tech.
+*/
+
+.ds-tooltip {
+  position: relative;
+}
+
+.ds-tooltip::before,
+.ds-tooltip::after {
+  position: absolute;
+  bottom: calc(100% + var(--ds-space-8));
+  left: 50%;
+  transform: translate(-50%, 4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ds-transition-fast) var(--ds-ease-standard),
+    transform var(--ds-transition-fast) var(--ds-ease-standard);
+  transition-delay: 0s;
+}
+
+.ds-tooltip::after {
+  content: attr(data-tooltip);
+  z-index: 40;
+  white-space: nowrap;
+  background-color: var(--ds-color-inverse-background);
+  color: var(--ds-color-inverse-text);
+  font-size: var(--ds-caption-size);
+  font-weight: var(--ds-weight-medium);
+  line-height: 1;
+  padding: var(--ds-space-8) var(--ds-space-12);
+  border-radius: var(--ds-radius-sm);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-tooltip::before {
+  content: '';
+  z-index: 40;
+  bottom: 100%;
+  width: 6px;
+  height: 6px;
+  margin-bottom: 3px;
+  background-color: var(--ds-color-inverse-background);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.ds-tooltip:hover::before,
+.ds-tooltip:hover::after,
+.ds-tooltip:focus-visible::before,
+.ds-tooltip:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 200ms;
+}

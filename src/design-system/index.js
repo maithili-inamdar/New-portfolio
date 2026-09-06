@@ -3,6 +3,7 @@
 // utility classes, since the components rely on them.
 import './tokens.css'
 import './typography.css'
+import './components/Tooltip.css'
 
 export { default as Container } from './components/Container.jsx'
 export { default as Section } from './components/Section.jsx'
