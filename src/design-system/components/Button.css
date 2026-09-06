@@ -64,12 +64,13 @@
 }
 
 .ds-btn--secondary {
-  background-color: transparent;
+  background-color: var(--ds-color-surface-subtle);
   color: var(--ds-color-text-primary);
   border-color: var(--ds-color-border);
 }
 
 .ds-btn--secondary:hover:not(:disabled) {
+  background-color: var(--ds-color-surface);
   border-color: var(--ds-color-accent);
 }
 
