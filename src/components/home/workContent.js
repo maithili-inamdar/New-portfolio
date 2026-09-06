@@ -22,7 +22,7 @@ export const projects = [
       'An enterprise platform bringing scheduling, checkout, group bookings, customer management, and operations into one connected system.',
     tags: ['0→1 Product Design', 'Complex Workflows', 'Information Architecture', 'Design Systems'],
     ctaLabel: 'View case study →',
-    href: '#',
+    href: '/work/envera',
     image: {
       // No Envera visual asset exists yet — drop the real one at
       // /public/images/projects/envera/cover.jpg and set src below.
@@ -40,7 +40,7 @@ export const projects = [
     description: '[Add a 1–2 sentence description of ClubCore — problem, role, outcome.]',
     tags: ['[Tag 1]', '[Tag 2]', '[Tag 3]'],
     ctaLabel: 'View case study →',
-    href: '#',
+    href: '/work/clubcore',
     image: {
       src: null,
       alt: 'ClubCore product preview',

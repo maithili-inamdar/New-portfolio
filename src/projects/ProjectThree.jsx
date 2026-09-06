@@ -11,7 +11,7 @@ import {
   TextLink,
 } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
-import './ProjectThree.css'
+import './CaseStudy.css'
 
 const ASSET_PATH = '/images/projects/virtual-try-on'
 const SOURCE_URL =

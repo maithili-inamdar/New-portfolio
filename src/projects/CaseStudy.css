@@ -1,0 +1,151 @@
+.case-study__eyebrow {
+  color: var(--ds-color-accent);
+  margin-bottom: var(--ds-space-16);
+}
+
+.case-study__title {
+  margin-bottom: var(--ds-space-24);
+}
+
+.case-study__intro {
+  color: var(--ds-color-text-secondary);
+  max-width: 60ch;
+  margin-bottom: var(--ds-space-32);
+}
+
+.case-study__cover {
+  margin-bottom: 0;
+}
+
+.case-study__nav-col {
+  position: relative;
+}
+
+.case-study__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-48);
+}
+
+.case-study__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-24);
+}
+
+.case-study__subheading {
+  margin-top: var(--ds-space-8);
+}
+
+.case-study__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-8);
+  padding-left: var(--ds-space-24);
+  color: var(--ds-color-text-secondary);
+}
+
+.case-study__list li {
+  font-size: var(--ds-body-size);
+  line-height: var(--ds-body-line-height);
+}
+
+.case-study__list--numbered {
+  list-style: decimal;
+}
+
+.case-study__callout {
+  background-color: var(--ds-color-surface-subtle);
+}
+
+.case-study__callout h4 {
+  margin-bottom: var(--ds-space-16);
+}
+
+.case-study__problem p {
+  margin: 0;
+  font-style: italic;
+}
+
+.case-study__image-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-16);
+}
+
+@media (min-width: 640px) {
+  .case-study__image-pair {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .case-study__image-pair > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.case-study__source {
+  color: var(--ds-color-text-muted);
+}
+
+/* Two-column "before / after" comparison, e.g. what existed before a
+   project vs. what was built. Stacks on mobile, splits with a divider
+   on desktop. */
+.case-study__compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .case-study__compare {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .case-study__compare-col + .case-study__compare-col {
+    border-left: var(--ds-border-width) solid var(--ds-color-border);
+  }
+}
+
+.case-study__compare-col + .case-study__compare-col {
+  border-top: var(--ds-border-width) solid var(--ds-color-border);
+}
+
+@media (min-width: 640px) {
+  .case-study__compare-col + .case-study__compare-col {
+    border-top: none;
+  }
+}
+
+.case-study__compare-col {
+  padding: var(--ds-space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-12);
+}
+
+.case-study__compare-label {
+  color: var(--ds-color-text-muted);
+}
+
+/* Row of key metrics/outcomes, e.g. time saved, effort reduced. */
+.case-study__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--ds-space-24);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  padding: var(--ds-space-24);
+}
+
+.case-study__stat-label {
+  color: var(--ds-color-text-muted);
+  margin-bottom: var(--ds-space-8);
+}
+
+.case-study__stat-value {
+  color: var(--ds-color-accent);
+}
