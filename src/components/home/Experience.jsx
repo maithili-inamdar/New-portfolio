@@ -32,7 +32,11 @@ function Experience() {
 
           <div className="experience__card">
             <div className="experience__header">
-              <span className="experience__avatar" aria-hidden="true">T</span>
+              <img
+                src="/images/profile/thinkitive logo.jpg"
+                alt="Thinkitive Technologies logo"
+                className="experience__avatar"
+              />
               <div className="experience__role">
                 <h3 className="ds-text-h4 experience__title">UX/UI Designer</h3>
                 <p className="ds-text-body-small experience__company">Thinkitive Technologies &middot; Full-time</p>
@@ -47,14 +51,22 @@ function Experience() {
             </ul>
 
             <div className="experience__recognition">
-              <ImageFrame
-                ratio="1:1"
-                radius="md"
-                fit="cover"
-                src="/images/gallery/Award.jpeg"
-                alt="Star Performer of the Year award"
-                className="experience__recognition-image"
-              />
+              <div className="experience__recognition-image-wrap">
+                <ImageFrame
+                  ratio="1:1"
+                  radius="md"
+                  fit="cover"
+                  src="/images/gallery/Award.jpeg"
+                  alt="Star Performer of the Year award"
+                  className="experience__recognition-image"
+                />
+                <img
+                  src="/images/gallery/Award.jpeg"
+                  alt=""
+                  aria-hidden="true"
+                  className="experience__recognition-preview"
+                />
+              </div>
               <p className="ds-text-body-small experience__recognition-text">
                 <StarIcon />
                 <span>

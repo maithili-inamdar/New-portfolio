@@ -16,17 +16,12 @@
 }
 
 .experience__avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
   width: 48px;
   height: 48px;
   border-radius: var(--ds-radius-md);
-  background-color: var(--ds-color-accent);
-  color: var(--ds-color-inverse-text);
-  font-weight: var(--ds-weight-semibold);
-  font-size: var(--ds-body-large-size);
+  object-fit: cover;
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
 }
 
 .experience__title {
@@ -66,6 +61,11 @@
   border-top: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
 }
 
+.experience__recognition-image-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
 .experience__recognition-image {
   width: 56px;
   flex-shrink: 0;
@@ -73,6 +73,34 @@
 
 .experience__recognition-image .ds-image-frame__box {
   width: 56px;
+}
+
+.experience__recognition-preview {
+  position: absolute;
+  bottom: calc(100% + var(--ds-space-8));
+  left: 0;
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--ds-radius-lg);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  box-shadow: var(--ds-shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.92) translateY(6px);
+  transform-origin: bottom left;
+  transition: opacity var(--ds-transition-fast) var(--ds-ease-standard),
+    transform var(--ds-transition-fast) var(--ds-ease-standard),
+    visibility var(--ds-transition-fast) var(--ds-ease-standard);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.experience__recognition-image-wrap:hover .experience__recognition-preview,
+.experience__recognition-image-wrap:focus-within .experience__recognition-preview {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) translateY(0);
 }
 
 .experience__recognition-text {
