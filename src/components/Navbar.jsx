@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { Container, Button, IconButton, ThemeToggle, Badge } from '../design-system'
 import './Navbar.css'
 
-// Placeholder labels — swap in real name/routes once page content exists.
+// Placeholder labels - swap in real name/routes once page content exists.
 const NAV_LINKS = [
   { to: '/work', label: 'Work' },
   { to: '/about', label: 'About' },

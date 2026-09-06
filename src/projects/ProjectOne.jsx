@@ -54,7 +54,7 @@ function ProjectOne() {
               fit="cover"
               src={null}
               alt="Envera enterprise operations platform preview"
-              caption="Envera visual — coming soon"
+              caption="Envera visual - coming soon"
               className="case-study__cover"
             />
           </Reveal>
@@ -98,7 +98,7 @@ function ProjectOne() {
               <Reveal as="section" id="problem" className="case-study__section">
                 <h2 className="ds-text-h3">The problem</h2>
                 <p className="ds-text-body">
-                  [Describe the core workflow complexity — e.g. the range of user roles,
+                  [Describe the core workflow complexity - e.g. the range of user roles,
                   competing priorities, or scale that made this a hard information-architecture
                   problem, not just a UI problem.]
                 </p>
@@ -149,7 +149,7 @@ function ProjectOne() {
                     fit="contain"
                     src={null}
                     alt="Envera information architecture / flows"
-                    caption="Information architecture — coming soon"
+                    caption="Information architecture - coming soon"
                   />
                 </Reveal>
                 <Reveal delay={80}>
@@ -158,7 +158,7 @@ function ProjectOne() {
                     fit="contain"
                     src={null}
                     alt="Envera high-fidelity screens"
-                    caption="High-fidelity screens — coming soon"
+                    caption="High-fidelity screens - coming soon"
                   />
                 </Reveal>
               </Reveal>
@@ -168,7 +168,7 @@ function ProjectOne() {
               <Reveal as="section" id="outcome" className="case-study__section">
                 <h2 className="ds-text-h3">Outcome</h2>
                 <p className="ds-text-body">
-                  [Summarize the result — adoption, efficiency gained, or feedback from the
+                  [Summarize the result - adoption, efficiency gained, or feedback from the
                   teams who now run operations through the platform.]
                 </p>
               </Reveal>

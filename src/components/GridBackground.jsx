@@ -4,7 +4,7 @@ import './GridBackground.css'
 const SPACING = 48
 
 /**
- * Full-viewport decorative grid rendered behind all page content. Static —
+ * Full-viewport decorative grid rendered behind all page content. Static -
  * base line color reads --ds-color-border at runtime so it adapts
  * automatically between light/dark themes.
  */

@@ -28,7 +28,7 @@ function ProjectTwo() {
           <p className="ds-text-label case-study__eyebrow">[Add ClubCore category]</p>
           <h1 className="ds-text-h1 case-study__title">[Add ClubCore project title]</h1>
           <p className="ds-text-body-large case-study__intro">
-            [Add a 1–2 sentence project intro — problem, role, outcome.]
+            [Add a 1-2 sentence project intro - problem, role, outcome.]
           </p>
           <MetaRow
             className="case-study__meta"
@@ -51,7 +51,7 @@ function ProjectTwo() {
               fit="cover"
               src={null}
               alt="ClubCore product preview"
-              caption="ClubCore visual — coming soon"
+              caption="ClubCore visual - coming soon"
               className="case-study__cover"
             />
           </Reveal>
@@ -134,7 +134,7 @@ function ProjectTwo() {
                     fit="contain"
                     src={null}
                     alt="ClubCore flows"
-                    caption="Flows — coming soon"
+                    caption="Flows - coming soon"
                   />
                 </Reveal>
                 <Reveal delay={80}>
@@ -143,7 +143,7 @@ function ProjectTwo() {
                     fit="contain"
                     src={null}
                     alt="ClubCore high-fidelity screens"
-                    caption="High-fidelity screens — coming soon"
+                    caption="High-fidelity screens - coming soon"
                   />
                 </Reveal>
               </Reveal>
@@ -153,7 +153,7 @@ function ProjectTwo() {
               <Reveal as="section" id="outcome" className="case-study__section">
                 <h2 className="ds-text-h3">Outcome</h2>
                 <p className="ds-text-body">
-                  [Summarize the result — impact, feedback, or what shipped.]
+                  [Summarize the result - impact, feedback, or what shipped.]
                 </p>
               </Reveal>
             </GridItem>

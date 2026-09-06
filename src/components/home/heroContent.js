@@ -1,4 +1,4 @@
-// Working copy — may be refined later after visual review.
+// Working copy - may be refined later after visual review.
 // Kept separate from Hero.jsx so content can change without touching layout.
 export const heroContent = {
   roleLabel: 'UI/UX DESIGNER',

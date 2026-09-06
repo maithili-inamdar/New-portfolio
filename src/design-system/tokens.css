@@ -33,7 +33,7 @@
   --ds-color-focus-ring: var(--ds-color-accent);
 
   /* ---------- Typography ---------- */
-  /* Single family for display, headings, body, labels, and nav —
+  /* Single family for display, headings, body, labels, and nav -
      loaded via Google Fonts link tags in index.html. */
   --ds-font-family-base: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, Helvetica, Arial, sans-serif;
@@ -44,7 +44,7 @@
   --ds-weight-bold: 700;
 
   /* Fluid sizes: scale smoothly between mobile and desktop viewports
-     instead of jumping at breakpoints. Kept moderate on purpose —
+     instead of jumping at breakpoints. Kept moderate on purpose -
      confident hierarchy, not editorial/oversized display type. */
   --ds-display-size: clamp(2rem, 1.75rem + 1.1vw, 2.75rem);
   --ds-display-line-height: 1.2;
@@ -128,7 +128,7 @@
   --ds-content-gap-md: var(--ds-space-24);
   --ds-content-gap-lg: var(--ds-space-48);
 
-  /* Generous but disciplined — avoids the very large section gaps
+  /* Generous but disciplined - avoids the very large section gaps
      of an editorial/marketing layout. */
   --ds-section-spacing-sm-mobile: var(--ds-space-32);
   --ds-section-spacing-sm-desktop: var(--ds-space-64);
@@ -161,7 +161,7 @@
 }
 
 /*
-  Dark theme — same tokens, dark-mode values. Applied via [data-theme]
+  Dark theme - same tokens, dark-mode values. Applied via [data-theme]
   on <html>, set by the theme toggle (see design-system/useTheme.js).
   Site defaults to dark on first visit; a returning visitor's choice
   is restored from localStorage before paint (see index.html).

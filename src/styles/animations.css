@@ -7,7 +7,7 @@
   }
 }
 
-/* Scroll-triggered reveal — see src/components/Reveal.jsx */
+/* Scroll-triggered reveal - see src/components/Reveal.jsx */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -21,7 +21,7 @@
   transform: none;
 }
 
-/* Route-change page transition — see src/components/PageTransition.jsx */
+/* Route-change page transition - see src/components/PageTransition.jsx */
 @keyframes page-fade-in {
   from {
     opacity: 0;

@@ -1,6 +1,6 @@
 /*
   Lightweight, dependency-free tooltip. Add `ds-tooltip` plus a
-  `data-tooltip="label"` attribute to any element — no wrapper markup
+  `data-tooltip="label"` attribute to any element - no wrapper markup
   needed. The label still belongs on an aria-label/accessible name;
   this is a purely visual hint, hidden from assistive tech.
 */

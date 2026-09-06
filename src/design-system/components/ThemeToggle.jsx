@@ -2,7 +2,7 @@ import IconButton from './IconButton.jsx'
 import useTheme from '../useTheme.js'
 
 /**
- * Light/dark mode switch. A thin wrapper around IconButton — no new
+ * Light/dark mode switch. A thin wrapper around IconButton - no new
  * button styling, just the theme-reading/writing behavior.
  */
 function ThemeToggle({ className = '', ...rest }) {

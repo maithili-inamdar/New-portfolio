@@ -22,7 +22,7 @@ function useTheme() {
     try {
       window.localStorage.setItem(STORAGE_KEY, theme)
     } catch {
-      // Storage unavailable (e.g. private browsing) — theme still works for this session.
+      // Storage unavailable (e.g. private browsing) - theme still works for this session.
     }
   }, [theme])
 

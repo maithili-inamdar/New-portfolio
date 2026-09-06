@@ -56,7 +56,7 @@
   margin-top: var(--ds-space-8);
 }
 
-/* Whole project reacts on hover/focus, not just the image itself —
+/* Whole project reacts on hover/focus, not just the image itself -
    the image is the part that visibly moves, kept very subtle. */
 .project-showcase__image img {
   transition: transform var(--ds-transition-normal) var(--ds-ease-standard);

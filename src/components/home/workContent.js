@@ -1,7 +1,7 @@
-// Selected Work content. Envera copy below is as provided — treat as
+// Selected Work content. Envera copy below is as provided - treat as
 // final unless told otherwise. ClubCore fields are placeholders: no
 // existing ClubCore content or asset was found anywhere in the repo,
-// so nothing about it has been invented — replace the bracketed
+// so nothing about it has been invented - replace the bracketed
 // fields with the real category/title/description/tags/asset.
 export const selectedWorkIntro = {
   eyebrow: 'SELECTED WORK',
@@ -24,7 +24,7 @@ export const projects = [
     ctaLabel: 'View case study →',
     href: '/work/envera',
     image: {
-      // No Envera visual asset exists yet — drop the real one at
+      // No Envera visual asset exists yet - drop the real one at
       // /public/images/projects/envera/cover.jpg and set src below.
       src: null,
       alt: 'Envera enterprise operations platform preview',
@@ -37,7 +37,7 @@ export const projects = [
     name: 'CLUBCORE',
     category: '[Add ClubCore category]',
     title: '[Add ClubCore project title]',
-    description: '[Add a 1–2 sentence description of ClubCore — problem, role, outcome.]',
+    description: '[Add a 1-2 sentence description of ClubCore - problem, role, outcome.]',
     tags: ['[Tag 1]', '[Tag 2]', '[Tag 3]'],
     ctaLabel: 'View case study →',
     href: '/work/clubcore',
@@ -54,7 +54,7 @@ export const projects = [
     category: 'UX Case Study · Concept',
     title: '3D Virtual Try-On for Better Fits',
     description:
-      'A concept exploring whether AR-style avatars could cut sizing-related returns on fashion e-commerce apps — from user research to a measurement-based virtual try-on flow designed for Nykaa Fashion.',
+      'A concept exploring whether AR-style avatars could cut sizing-related returns on fashion e-commerce apps - from user research to a measurement-based virtual try-on flow designed for Nykaa Fashion.',
     tags: ['UX Research', 'Personas & Empathy Maps', 'Wireframing', 'Visual Design'],
     ctaLabel: 'View case study →',
     href: '/work/virtual-try-on',

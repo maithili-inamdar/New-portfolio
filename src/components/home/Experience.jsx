@@ -11,7 +11,7 @@ function StarIcon() {
 }
 
 const HIGHLIGHTS = [
-  'Designed enterprise SaaS and healthcare products across web and mobile — EHR, mental health, HR management, and field service management tools.',
+  'Designed enterprise SaaS and healthcare products across web and mobile - EHR, mental health, HR management, and field service management tools.',
   'Partnered with product managers, engineers, and QA to turn business requirements into scalable user experiences.',
   'Led user flows, information architecture, wireframes, and high-fidelity prototypes from discovery through implementation.',
   'Built and evolved reusable design system components to improve product consistency and development speed.',
@@ -40,7 +40,7 @@ function Experience() {
               <div className="experience__role">
                 <h3 className="ds-text-h4 experience__title">UX/UI Designer</h3>
                 <p className="ds-text-body-small experience__company">Thinkitive Technologies &middot; Full-time</p>
-                <p className="ds-text-caption experience__meta">August 2024 &ndash; November 2026 &middot; On-site</p>
+                <p className="ds-text-caption experience__meta">August 2024 - November 2026 &middot; On-site</p>
               </div>
             </div>
 
@@ -70,7 +70,7 @@ function Experience() {
               <p className="ds-text-body-small experience__recognition-text">
                 <StarIcon />
                 <span>
-                  <strong>Star Performer of the Year</strong> &mdash; recognised in 2025 for the work and products
+                  <strong>Star Performer of the Year</strong> - recognised in 2025 for the work and products
                   I contributed to.
                 </span>
               </p>

@@ -3,7 +3,7 @@ import './ProjectShowcase.css'
 
 /**
  * One project entry in Selected Work.
- * layout: 'featured' (full-width info, large visual underneath — for
+ * layout: 'featured' (full-width info, large visual underneath - for
  *   the project that should read as the most substantial) | 'compact'
  *   (side-by-side split, smaller footprint)
  */
@@ -36,7 +36,7 @@ function ProjectShowcase({ layout, number, name, category, title, description, t
       fit="cover"
       src={image.src}
       alt={image.alt}
-      caption={!image.src ? `${name} visual — coming soon` : undefined}
+      caption={!image.src ? `${name} visual - coming soon` : undefined}
       className="project-showcase__image"
     />
   )

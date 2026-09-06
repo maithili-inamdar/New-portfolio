@@ -191,14 +191,14 @@ function DesignSystemPreview() {
         <Section spacing="sm" as="div">
           <SectionHeading
             heading="Image frames"
-            description="Different content calls for different ratios — a wide dashboard, a tall mobile screen, a contained UI shot. Radius and framing stay consistent; the ratio doesn't have to."
+            description="Different content calls for different ratios - a wide dashboard, a tall mobile screen, a contained UI shot. Radius and framing stay consistent; the ratio doesn't have to."
           />
           <div className="dsp-card-grid">
-            <ImageFrame ratio="16:9" radius="md" caption="16:9 — wide dashboard" />
-            <ImageFrame ratio="9:16" radius="md" caption="9:16 — tall mobile screen" />
-            <ImageFrame ratio="4:3" radius="md" caption="4:3 — contained UI screen" />
-            <ImageFrame ratio="1:1" radius="full" caption="1:1 + full radius — e.g. a circular personal photo" />
-            <ImageFrame ratio="1:1" radius="lg" caption="1:1 + large radius — the square alternative, undecided" />
+            <ImageFrame ratio="16:9" radius="md" caption="16:9 - wide dashboard" />
+            <ImageFrame ratio="9:16" radius="md" caption="9:16 - tall mobile screen" />
+            <ImageFrame ratio="4:3" radius="md" caption="4:3 - contained UI screen" />
+            <ImageFrame ratio="1:1" radius="full" caption="1:1 + full radius - e.g. a circular personal photo" />
+            <ImageFrame ratio="1:1" radius="lg" caption="1:1 + large radius - the square alternative, undecided" />
           </div>
         </Section>
 
@@ -228,7 +228,7 @@ function DesignSystemPreview() {
             wide
           </Container>
           <Container size="full" className="dsp-container-demo">
-            full — no max-width, no padding
+            full - no max-width, no padding
           </Container>
         </Section>
 
@@ -237,7 +237,7 @@ function DesignSystemPreview() {
         {/* Grid: two-column, text + visual, and asymmetric compositions */}
         <Section spacing="sm" as="div">
           <SectionHeading
-            heading="Grid — structured, non-uniform composition"
+            heading="Grid - structured, non-uniform composition"
             description="The same primitive produces an even split, a text + visual pairing, or an asymmetric layout. Everything stacks to one column on mobile."
           />
 
@@ -255,7 +255,7 @@ function DesignSystemPreview() {
           <Grid columns={12} className="dsp-grid-demo">
             <GridItem span={5}>
               <div className="dsp-grid-demo__block">
-                Narrative text column — a shorter, reading-width block of copy sitting
+                Narrative text column - a shorter, reading-width block of copy sitting
                 beside a larger visual.
               </div>
             </GridItem>
@@ -297,7 +297,7 @@ function DesignSystemPreview() {
         <Section spacing="sm" as="div">
           <SectionHeading
             heading="Case study nav"
-            description="Scroll the preview list on the right — the active section highlights automatically."
+            description="Scroll the preview list on the right - the active section highlights automatically."
           />
           <Grid columns={12} className="dsp-grid-demo">
             <GridItem span={3}>
@@ -335,13 +335,13 @@ function DesignSystemPreview() {
 
       {/* Full-bleed: Section has no horizontal padding of its own, so a
           visual placed directly inside it (outside any Container) runs
-          edge-to-edge — no bleed math needed, just placement. */}
+          edge-to-edge - no bleed math needed, just placement. */}
       <Section spacing="sm" as="div" background="surface">
         <Container size="narrow" className="dsp-bleed-note">
           <SectionHeading
             eyebrow="Full-bleed section"
             heading="A visual placed outside Container spans edge-to-edge"
-            description="No special prop — this is the default behavior of Section. Nest a Container only where content needs to be constrained."
+            description="No special prop - this is the default behavior of Section. Nest a Container only where content needs to be constrained."
           />
         </Container>
         <ImageFrame ratio="21:9" radius="none" />

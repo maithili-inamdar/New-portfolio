@@ -41,7 +41,7 @@ const PROJECT_GOALS = [
 
 const WORKFLOW_STEPS = [
   'User inputs measurements (height, weight, chest, waist, hip) and selects a body type',
-  'Avatar customization — mannequin or facial scan, with hair preferences',
+  'Avatar customization - mannequin or facial scan, with hair preferences',
   '3D avatar is generated, with rotation and zoom to inspect it',
   'User selects a garment from the catalog',
   'Virtual visualization shows fit on the avatar with a personalized size recommendation',
@@ -55,7 +55,7 @@ function ProjectThree() {
           <p className="ds-text-label case-study__eyebrow">Case Study · Concept</p>
           <h1 className="ds-text-h1 case-study__title">3D Virtual Try-On for Better Fits</h1>
           <p className="ds-text-body-large case-study__intro">
-            A concept born from a bad online clothing order — exploring whether the same AR
+            A concept born from a bad online clothing order - exploring whether the same AR
             technology behind virtual eyewear and makeup try-ons could help shoppers trust how a
             garment will actually fit before they buy it.
           </p>
@@ -98,7 +98,7 @@ function ProjectThree() {
                 <p className="ds-text-body">
                   It started with a dress that looked nothing like it did online. That frustration
                   raised a question: augmented reality already lets shoppers "try on" glasses and
-                  makeup — why not clothing? This project follows a human-centered process, in five
+                  makeup - why not clothing? This project follows a human-centered process, in five
                   phases, to explore a 3D virtual try-on feature for a fashion e-commerce app.
                 </p>
                 <h3 className="ds-text-h4 case-study__subheading">Project goals</h3>
@@ -126,7 +126,7 @@ function ProjectThree() {
                     fit="contain"
                     src={`${ASSET_PATH}/02-research.png`}
                     alt="Research methodology overview"
-                    caption="Research methodology — interviews and survey"
+                    caption="Research methodology - interviews and survey"
                   />
                 </Reveal>
                 <Card padding="lg" className="case-study__callout">
@@ -152,14 +152,14 @@ function ProjectThree() {
                     fit="contain"
                     src={`${ASSET_PATH}/03-return-stats.png`}
                     alt="Coresight Research data on apparel return rates"
-                    caption="Coresight Research — apparel return rates"
+                    caption="Coresight Research - apparel return rates"
                   />
                   <ImageFrame
                     ratio="4:3"
                     fit="contain"
                     src={`${ASSET_PATH}/04-survey-stats.png`}
                     alt="PowerReviews consumer survey statistics on returns"
-                    caption="PowerReviews — consumer survey statistics"
+                    caption="PowerReviews - consumer survey statistics"
                   />
                 </Reveal>
               </Reveal>
@@ -169,8 +169,8 @@ function ProjectThree() {
               <Reveal as="section" id="personas" className="case-study__section">
                 <h2 className="ds-text-h3">Personas & empathy maps</h2>
                 <p className="ds-text-body">
-                  Two personas — Maya, a fashion-conscious online shopper, and Pramod, a practical
-                  male shopper — grounded the design decisions that followed in real behavior
+                  Two personas - Maya, a fashion-conscious online shopper, and Pramod, a practical
+                  male shopper - grounded the design decisions that followed in real behavior
                   rather than assumptions.
                 </p>
                 <Reveal className="case-study__image-pair">
@@ -179,14 +179,14 @@ function ProjectThree() {
                     fit="contain"
                     src={`${ASSET_PATH}/05-persona-maya.png`}
                     alt="User persona: Maya, a fashion-conscious online shopper"
-                    caption="Persona — Maya"
+                    caption="Persona - Maya"
                   />
                   <ImageFrame
                     ratio="4:5"
                     fit="contain"
                     src={`${ASSET_PATH}/06-persona-pramod.png`}
                     alt="User persona: Pramod, a practical male shopper"
-                    caption="Persona — Pramod"
+                    caption="Persona - Pramod"
                   />
                 </Reveal>
                 <Reveal className="case-study__image-pair" delay={100}>
@@ -195,14 +195,14 @@ function ProjectThree() {
                     fit="contain"
                     src={`${ASSET_PATH}/07-empathy-maya.png`}
                     alt="Empathy map for Maya"
-                    caption="Empathy map — Maya"
+                    caption="Empathy map - Maya"
                   />
                   <ImageFrame
                     ratio="4:5"
                     fit="contain"
                     src={`${ASSET_PATH}/08-empathy-pramod.png`}
                     alt="Empathy map for Pramod"
-                    caption="Empathy map — Pramod"
+                    caption="Empathy map - Pramod"
                   />
                 </Reveal>
 
@@ -210,7 +210,7 @@ function ProjectThree() {
                   <h4 className="ds-text-label">Problem statement</h4>
                   <p className="ds-text-body-large">
                     "Customers frequently abandon their carts on our fashion e-commerce site due to
-                    uncertainty about how clothes will fit and look on their unique body shapes —
+                    uncertainty about how clothes will fit and look on their unique body shapes -
                     leading to high return rates and decreased customer satisfaction."
                   </p>
                 </Card>
@@ -223,7 +223,7 @@ function ProjectThree() {
                 <p className="ds-text-body">
                   A competitive scan of existing virtual fitting tools found limited avatar
                   customization, inconsistent interfaces, and inconsistent accuracy across the
-                  board — room to do better.
+                  board - room to do better.
                 </p>
                 <Reveal>
                   <ImageFrame
@@ -237,7 +237,7 @@ function ProjectThree() {
 
                 <h3 className="ds-text-h4 case-study__subheading">Design approach</h3>
                 <p className="ds-text-body">
-                  Two ways to build the avatar were on the table — photo-based, or
+                  Two ways to build the avatar were on the table - photo-based, or
                   measurement-based. Measurement-based won out: it's more precise and more
                   reliable for visualizing actual fit.
                 </p>
@@ -245,7 +245,7 @@ function ProjectThree() {
                 <h3 className="ds-text-h4 case-study__subheading">Platform</h3>
                 <p className="ds-text-body">
                   The concept was designed for the Nykaa Fashion app, chosen over Ajio, Myntra,
-                  Amazon, and Flipkart for its already-intuitive design and seamless experience —
+                  Amazon, and Flipkart for its already-intuitive design and seamless experience -
                   a strong base to extend with a try-on feature.
                 </p>
 
@@ -312,12 +312,12 @@ function ProjectThree() {
                   Testers responded well to fit accuracy, the personalized avatars, and the size
                   recommendations. The friction points were real too: entering precise
                   measurements is a chore, and facial scanning is a barrier for anyone without a
-                  measuring tape on hand — feedback that pointed toward offering pre-built avatars
+                  measuring tape on hand - feedback that pointed toward offering pre-built avatars
                   across a range of body types as a lighter-weight starting option.
                 </p>
                 <p className="ds-text-body">
-                  Working through the research end-to-end — from the initial frustration to a
-                  tested concept — reinforced how much a clear problem statement and real user
+                  Working through the research end-to-end - from the initial frustration to a
+                  tested concept - reinforced how much a clear problem statement and real user
                   feedback shape a stronger design outcome.
                 </p>
                 <p className="ds-text-body-small case-study__source">

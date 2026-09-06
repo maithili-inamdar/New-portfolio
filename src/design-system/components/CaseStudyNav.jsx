@@ -4,9 +4,9 @@ import './CaseStudyNav.css'
 /**
  * Sticky in-page section nav for long-form case studies, e.g.
  * Overview / Solution / Outcome. Highlights the section currently in
- * view using IntersectionObserver (read-only — actual scrolling is
+ * view using IntersectionObserver (read-only - actual scrolling is
  * native anchor-jump behavior, smoothed by the site's base CSS).
- * sections: [{ id: string, label: string }] — each id must match an
+ * sections: [{ id: string, label: string }] - each id must match an
  *   element already present in the page (e.g. <section id="overview">)
  * backHref: optional "back to work" link shown above the section list
  */
