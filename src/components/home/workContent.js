@@ -1,5 +1,4 @@
-// Selected Work content. Envera copy below is as provided - treat as
-// final unless told otherwise. ClubCore fields are placeholders: no
+// Selected Work content. ClubCore fields are placeholders: no
 // existing ClubCore content or asset was found anywhere in the repo,
 // so nothing about it has been invented - replace the bracketed
 // fields with the real category/title/description/tags/asset.
@@ -15,19 +14,17 @@ export const projects = [
     id: 'envera',
     layout: 'compact',
     number: '01',
-    name: 'ENVERA',
-    category: 'Enterprise Product · 0→1',
-    title: 'Designing an enterprise operations platform from the ground up.',
+    name: 'ENVERA HEALTH',
+    category: 'Behavioral-Health EHR · 0→1',
+    title: 'Designing a behavioral-health EHR from the ground up.',
     description:
-      'An enterprise platform bringing scheduling, checkout, group bookings, customer management, and operations into one connected system.',
-    tags: ['0→1 Product Design', 'Complex Workflows', 'Information Architecture', 'Design Systems'],
+      'A 0→1 EHR and care platform for individual and couples therapy, spanning admin, provider (WellQor Compass), and patient experiences on one connected system.',
+    tags: ['0→1 Product Design', 'Complex Clinical Workflows', 'Information Architecture', 'Multi-Role Systems'],
     ctaLabel: 'View case study →',
     href: '/work/envera',
     image: {
-      // No Envera visual asset exists yet - drop the real one at
-      // /public/images/projects/envera/cover.jpg and set src below.
-      src: null,
-      alt: 'Envera enterprise operations platform preview',
+      src: '/images/projects/envera-health/03-provider-dashboard.png',
+      alt: 'WellQor Compass provider dashboard preview',
     },
   },
   {
