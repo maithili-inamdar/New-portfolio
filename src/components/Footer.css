@@ -84,64 +84,53 @@
   margin: 0 auto;
 }
 
-/* ---------- Contact cards ---------- */
+/* ---------- Contact links ---------- */
 
 .site-footer__cards {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: var(--ds-space-16);
   margin-top: var(--ds-space-64);
 }
 
-.site-footer__card {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-16);
-  flex: 1 1 220px;
-  max-width: 280px;
-  text-decoration: none;
-  color: inherit;
-}
-
-.site-footer__card-icon {
+.site-footer__icon-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   border-radius: var(--ds-radius-md);
-  background-color: var(--ds-color-surface-subtle);
-  color: var(--ds-color-accent);
-}
-
-.site-footer__card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.site-footer__card-value {
+  background-color: var(--ds-color-surface);
   color: var(--ds-color-text-primary);
-  font-weight: var(--ds-weight-medium);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.site-footer__card-arrow {
-  margin-left: auto;
-  flex-shrink: 0;
-  color: var(--ds-color-text-muted);
   transition: color var(--ds-transition-fast) var(--ds-ease-standard),
     transform var(--ds-transition-fast) var(--ds-ease-standard);
 }
 
-.site-footer__card:hover .site-footer__card-arrow {
+.site-footer__icon-link:hover {
   color: var(--ds-color-accent);
-  transform: translate(2px, -2px);
+  transform: translateY(-2px);
+}
+
+.site-footer__resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  height: 56px;
+  padding: 0 var(--ds-space-24);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-surface);
+  color: var(--ds-color-text-primary);
+  font-weight: var(--ds-weight-medium);
+  text-decoration: none;
+  transition: color var(--ds-transition-fast) var(--ds-ease-standard),
+    transform var(--ds-transition-fast) var(--ds-ease-standard);
+}
+
+.site-footer__resume-link:hover {
+  color: var(--ds-color-accent);
+  transform: translateY(-2px);
 }
 
 /* ---------- Bottom bar ---------- */

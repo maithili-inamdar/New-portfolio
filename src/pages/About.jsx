@@ -1,7 +1,10 @@
+import BehindTheScreens from '../components/about/BehindTheScreens.jsx'
+
 function About() {
   return (
     <main className="page page-about">
-      {/* TODO: about content */}
+      <BehindTheScreens />
+      {/* TODO: rest of about content */}
     </main>
   )
 }

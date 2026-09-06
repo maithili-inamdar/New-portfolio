@@ -1,0 +1,104 @@
+.behind-the-screens__list {
+  list-style: none;
+  margin-top: var(--ds-space-64);
+  border-top: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+}
+
+.behind-the-screens__item {
+  border-bottom: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+}
+
+.behind-the-screens__trigger {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--ds-space-16);
+  width: 100%;
+  padding: var(--ds-space-24) 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--ds-color-text-primary);
+  transition: color var(--ds-transition-normal) var(--ds-ease-standard);
+}
+
+.behind-the-screens__trigger:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 4px;
+}
+
+.behind-the-screens__index {
+  color: var(--ds-color-text-muted);
+  transition: color var(--ds-transition-normal) var(--ds-ease-standard);
+}
+
+.behind-the-screens__title {
+  transition: transform var(--ds-transition-normal) var(--ds-ease-standard),
+    color var(--ds-transition-normal) var(--ds-ease-standard);
+}
+
+.behind-the-screens__trigger:hover .behind-the-screens__title {
+  transform: translateX(6px);
+}
+
+.behind-the-screens__trigger:hover .behind-the-screens__index {
+  color: var(--ds-color-accent);
+}
+
+.behind-the-screens__trigger[aria-expanded='true'] .behind-the-screens__index {
+  color: var(--ds-color-accent);
+}
+
+.behind-the-screens__icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.behind-the-screens__icon span {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 14px;
+  height: 1.5px;
+  background-color: currentColor;
+  border-radius: var(--ds-radius-full);
+  transition: transform var(--ds-transition-normal) var(--ds-ease-standard),
+    opacity var(--ds-transition-normal) var(--ds-ease-standard);
+}
+
+.behind-the-screens__icon span:last-child {
+  transform: rotate(90deg);
+}
+
+.behind-the-screens__trigger[aria-expanded='true'] .behind-the-screens__icon span:last-child {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.behind-the-screens__panel {
+  display: grid;
+  transition: grid-template-rows var(--ds-transition-slow) var(--ds-ease-standard);
+}
+
+.behind-the-screens__body {
+  overflow: hidden;
+  min-height: 0;
+  max-width: 56ch;
+  color: var(--ds-color-text-secondary);
+  padding-bottom: var(--ds-space-24);
+}
+
+@media (max-width: 639px) {
+  .behind-the-screens__trigger {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--ds-space-12);
+  }
+
+  .behind-the-screens__title {
+    font-size: var(--ds-h4-size);
+  }
+}
