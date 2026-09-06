@@ -15,32 +15,34 @@ function Recognition() {
     <Section spacing="lg" className="recognition">
       <Container>
         <Reveal>
-          <Grid columns={12} gap="lg" className="recognition__grid">
-            <GridItem span={5}>
-              <ImageFrame
-                ratio="4:5"
-                radius="lg"
-                fit="cover"
-                src="/images/gallery/Award.jpeg"
-                alt="Star Performer of the Year award"
-                className="recognition__image"
-              />
-            </GridItem>
-            <GridItem span={7}>
-              <div className="recognition__content">
-                <span className="ds-text-label recognition__eyebrow">Recognition</span>
-                <h2 className="ds-text-h2 recognition__title">
-                  <StarIcon />
-                  Star Performer of the Year
-                </h2>
-                <p className="ds-text-body-small recognition__meta">2025 &middot; Thinkitive Technologies</p>
-                <p className="ds-text-body-large recognition__description">
-                  A pretty special one — being recognised for the work I put in and the products I got to be
-                  part of.
-                </p>
-              </div>
-            </GridItem>
-          </Grid>
+          <div className="recognition__card">
+            <Grid columns={12} gap="lg" className="recognition__grid">
+              <GridItem span={4}>
+                <ImageFrame
+                  ratio="4:5"
+                  radius="lg"
+                  fit="cover"
+                  src="/images/gallery/Award.jpeg"
+                  alt="Star Performer of the Year award"
+                  className="recognition__image"
+                />
+              </GridItem>
+              <GridItem span={8}>
+                <div className="recognition__content">
+                  <span className="ds-text-label recognition__eyebrow">Recognition</span>
+                  <h2 className="ds-text-h2 recognition__title">
+                    <StarIcon />
+                    Star Performer of the Year
+                  </h2>
+                  <p className="ds-text-body-small recognition__meta">2025 &middot; Thinkitive Technologies</p>
+                  <p className="ds-text-body-large recognition__description">
+                    A pretty special one — being recognised for the work I put in and the products I got to be
+                    part of.
+                  </p>
+                </div>
+              </GridItem>
+            </Grid>
+          </div>
         </Reveal>
       </Container>
     </Section>

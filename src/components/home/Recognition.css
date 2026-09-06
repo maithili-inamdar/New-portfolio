@@ -1,9 +1,16 @@
+.recognition__card {
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  border-radius: var(--ds-radius-xl);
+  padding: var(--ds-space-24);
+}
+
 .recognition__grid {
   align-items: center;
 }
 
 .recognition__image {
-  max-width: 360px;
+  max-width: 220px;
   margin: 0 auto;
 }
 
@@ -44,5 +51,11 @@
 @media (max-width: 1023px) {
   .recognition__image {
     margin-bottom: var(--ds-space-24);
+  }
+}
+
+@media (min-width: 1024px) {
+  .recognition__card {
+    padding: var(--ds-space-48);
   }
 }
