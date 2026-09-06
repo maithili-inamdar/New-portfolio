@@ -59,8 +59,8 @@ export const projects = [
     ctaLabel: 'View case study →',
     href: '/work/virtual-try-on',
     image: {
-      src: '/images/projects/virtual-try-on/13-hifi-screens.png',
-      alt: 'High-fidelity screens from the 3D virtual try-on concept',
+      src: '/images/projects/virtual-try-on/01-hero.webp',
+      alt: '3D virtual try-on concept cover for the Nykaa Fashion app',
     },
   },
 ]
