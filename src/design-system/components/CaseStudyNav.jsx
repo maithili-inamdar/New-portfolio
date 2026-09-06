@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import './CaseStudyNav.css'
 
 /**
@@ -33,9 +34,9 @@ function CaseStudyNav({ sections, backHref, backLabel = 'Back', className = '', 
   return (
     <nav className={`ds-case-nav ${className}`} aria-label="Case study sections" {...rest}>
       {backHref && (
-        <a href={backHref} className="ds-case-nav__back ds-text-body-small">
+        <Link to={backHref} className="ds-case-nav__back ds-text-body-small">
           ← {backLabel}
-        </a>
+        </Link>
       )}
       <ul className="ds-case-nav__list">
         {sections.map((section) => {
