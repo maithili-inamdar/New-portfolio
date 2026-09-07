@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Section, Container, SectionHeading } from '../../design-system'
+import { Section, Container, SectionHeading, Card } from '../../design-system'
 import Reveal from '../Reveal.jsx'
 import './BehindTheScreens.css'
 
@@ -30,16 +29,7 @@ const ITEMS = [
   },
 ]
 
-const HALF = Math.ceil(ITEMS.length / 2)
-const COLUMNS = [ITEMS.slice(0, HALF), ITEMS.slice(HALF)]
-
 function BehindTheScreens() {
-  const [openIndex, setOpenIndex] = useState(0)
-
-  function toggle(index) {
-    setOpenIndex((current) => (current === index ? -1 : index))
-  }
-
   return (
     <Section spacing="lg" background="surface" className="behind-the-screens">
       <Container>
@@ -51,53 +41,17 @@ function BehindTheScreens() {
           />
         </Reveal>
 
-        <div className="behind-the-screens__columns">
-          {COLUMNS.map((column, columnIndex) => (
-            <ul className="behind-the-screens__list" role="list" key={columnIndex}>
-              {column.map((item, itemIndex) => {
-                const index = columnIndex * HALF + itemIndex
-                const isOpen = openIndex === index
-                const panelId = `behind-the-screens-panel-${index}`
-                const buttonId = `behind-the-screens-trigger-${index}`
-
-                return (
-                  <Reveal
-                    as="li"
-                    key={item.title}
-                    delay={index * 60}
-                    className="behind-the-screens__item"
-                  >
-                    <button
-                      type="button"
-                      id={buttonId}
-                      className="behind-the-screens__trigger"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => toggle(index)}
-                    >
-                      <span className="behind-the-screens__index ds-text-label">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="behind-the-screens__title ds-text-h3">{item.title}</span>
-                      <span className="behind-the-screens__icon" aria-hidden="true">
-                        <span />
-                        <span />
-                      </span>
-                    </button>
-
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      className="behind-the-screens__panel"
-                      style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
-                    >
-                      <p className="behind-the-screens__body ds-text-body-large">{item.body}</p>
-                    </div>
-                  </Reveal>
-                )
-              })}
-            </ul>
+        <div className="behind-the-screens__grid">
+          {ITEMS.map((item, index) => (
+            <Reveal as="div" key={item.title} delay={index * 60} className="behind-the-screens__item">
+              <Card padding="lg" className="behind-the-screens__card">
+                <span className="behind-the-screens__index ds-text-label">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="ds-text-h3 behind-the-screens__title">{item.title}</h3>
+                <p className="ds-text-body behind-the-screens__body">{item.body}</p>
+              </Card>
+            </Reveal>
           ))}
         </div>
       </Container>

@@ -32,8 +32,14 @@ function PersonalGallery() {
     if (prefersReducedMotion) return
 
     // The track is doubled, so once we've scrolled past the first set,
-    // jump back by that width for a seamless, endless loop.
-    const loopWidth = viewport.scrollWidth / 2
+    // jump back by that width for a seamless, endless loop. Images load
+    // in asynchronously and change the track's width, so this is kept
+    // live via ResizeObserver rather than measured once on mount.
+    let loopWidth = viewport.scrollWidth / 2
+    const resizeObserver = new ResizeObserver(() => {
+      loopWidth = viewport.scrollWidth / 2
+    })
+    resizeObserver.observe(viewport)
 
     let frameId = null
     let lastTime = null
@@ -45,7 +51,7 @@ function PersonalGallery() {
 
       if (!isInteractingRef.current && !isDraggingRef.current) {
         viewport.scrollLeft += AUTO_SCROLL_SPEED * delta
-        if (viewport.scrollLeft >= loopWidth) {
+        if (loopWidth > 0 && viewport.scrollLeft >= loopWidth) {
           viewport.scrollLeft -= loopWidth
         }
       }
@@ -54,7 +60,10 @@ function PersonalGallery() {
     }
 
     frameId = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frameId)
+    return () => {
+      cancelAnimationFrame(frameId)
+      resizeObserver.disconnect()
+    }
   }, [])
 
   function handlePointerEnter() {
@@ -131,7 +140,7 @@ function PersonalGallery() {
               className="personal-gallery__item"
               aria-hidden={index >= GALLERY_ITEMS.length}
             >
-              <img src={item.src} alt={item.alt} loading="lazy" draggable={false} />
+              <img src={item.src} alt={item.alt} draggable={false} />
             </figure>
           ))}
         </div>
