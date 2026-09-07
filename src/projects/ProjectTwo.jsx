@@ -24,37 +24,38 @@ function ProjectTwo() {
   return (
     <article className="project-detail project-two case-study">
       <Section spacing="lg" className="case-study__hero">
-        <Container size="default">
-          <p className="ds-text-label case-study__eyebrow">[Add ClubCore category]</p>
-          <h1 className="ds-text-h1 case-study__title">[Add ClubCore project title]</h1>
-          <p className="ds-text-body-large case-study__intro">
-            [Add a 1-2 sentence project intro - problem, role, outcome.]
-          </p>
-          <MetaRow
-            className="case-study__meta"
-            items={[
-              { label: 'Role', value: '[Add role]' },
-              { label: 'Timeline', value: '[Add timeline]' },
-              { label: 'Team', value: '[Add team composition]' },
-              { label: 'Tools', value: ['[Add tool 1]', '[Add tool 2]'] },
-            ]}
-          />
-        </Container>
-      </Section>
-
-      <Section spacing="sm">
         <Container size="wide">
-          <Reveal>
-            <ImageFrame
-              ratio="16:9"
-              radius="lg"
-              fit="cover"
-              src={null}
-              alt="ClubCore product preview"
-              caption="ClubCore visual - coming soon"
-              className="case-study__cover"
-            />
-          </Reveal>
+          <Grid columns={12} gap="lg" className="case-study__hero-grid">
+            <GridItem span={6} className="case-study__hero-text">
+              <p className="ds-text-label case-study__eyebrow">[Add ClubCore category]</p>
+              <h1 className="ds-text-h1 case-study__title">[Add ClubCore project title]</h1>
+              <p className="ds-text-body-large case-study__intro">
+                [Add a 1-2 sentence project intro - problem, role, outcome.]
+              </p>
+              <MetaRow
+                className="case-study__meta"
+                items={[
+                  { label: 'Role', value: '[Add role]' },
+                  { label: 'Timeline', value: '[Add timeline]' },
+                  { label: 'Team', value: '[Add team composition]' },
+                  { label: 'Tools', value: ['[Add tool 1]', '[Add tool 2]'] },
+                ]}
+              />
+            </GridItem>
+            <GridItem span={6} className="case-study__hero-image">
+              <Reveal>
+                <ImageFrame
+                  ratio="4:3"
+                  radius="lg"
+                  fit="cover"
+                  src={null}
+                  alt="ClubCore product preview"
+                  caption="ClubCore visual - coming soon"
+                  className="case-study__cover"
+                />
+              </Reveal>
+            </GridItem>
+          </Grid>
         </Container>
       </Section>
 

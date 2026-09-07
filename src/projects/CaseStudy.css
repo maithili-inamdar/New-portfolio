@@ -17,6 +17,22 @@
   margin-bottom: 0;
 }
 
+/* Two-column hero: project details on one side, cover visual on the
+   other. Stacks on mobile (image below text), sits side by side with
+   vertical centering on desktop. */
+.case-study__hero-grid {
+  align-items: center;
+}
+
+.case-study__hero-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-study__hero-image {
+  width: 100%;
+}
+
 .case-study__nav-col {
   position: relative;
 }

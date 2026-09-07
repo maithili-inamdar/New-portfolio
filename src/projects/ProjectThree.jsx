@@ -51,40 +51,43 @@ function ProjectThree() {
   return (
     <article className="project-detail project-three case-study">
       <Section spacing="lg" className="case-study__hero">
-        <Container size="default">
-          <p className="ds-text-label case-study__eyebrow">Case Study · Nykaa Fashion (Concept)</p>
-          <h1 className="ds-text-h1 case-study__title">
-            Integrating 3D virtual fitting to reduce returns on Nykaa Fashion
-          </h1>
-          <p className="ds-text-body-large case-study__intro">
-            A concept born from a bad online clothing order — exploring whether the same AR
-            technology behind virtual eyewear and makeup try-ons could help shoppers trust how a
-            garment will actually fit before they buy it.
-          </p>
-          <MetaRow
-            className="case-study__meta"
-            items={[
-              { label: 'Role', value: 'UX Research & Design (end-to-end)' },
-              { label: 'Duration', value: '4 weeks · 2024' },
-              { label: 'Platform', value: 'Nykaa Fashion app (concept)' },
-              { label: 'Tools', value: ['Figma', 'Illustrator'] },
-            ]}
-          />
-        </Container>
-      </Section>
-
-      <Section spacing="sm">
         <Container size="wide">
-          <Reveal>
-            <ImageFrame
-              ratio="16:9"
-              radius="lg"
-              fit="cover"
-              src={`${ASSET_PATH}/01-hero.webp`}
-              alt="3D virtual try-on concept cover — avatar creation and try-on screens on the Nykaa Fashion app"
-              className="case-study__cover"
-            />
-          </Reveal>
+          <Grid columns={12} gap="lg" className="case-study__hero-grid">
+            <GridItem span={6} className="case-study__hero-text">
+              <p className="ds-text-label case-study__eyebrow">
+                Case Study · Nykaa Fashion (Concept)
+              </p>
+              <h1 className="ds-text-h1 case-study__title">
+                Integrating 3D virtual fitting to reduce returns on Nykaa Fashion
+              </h1>
+              <p className="ds-text-body-large case-study__intro">
+                A concept born from a bad online clothing order — exploring whether the same AR
+                technology behind virtual eyewear and makeup try-ons could help shoppers trust
+                how a garment will actually fit before they buy it.
+              </p>
+              <MetaRow
+                className="case-study__meta"
+                items={[
+                  { label: 'Role', value: 'UX Research & Design (end-to-end)' },
+                  { label: 'Duration', value: '4 weeks · 2024' },
+                  { label: 'Platform', value: 'Nykaa Fashion app (concept)' },
+                  { label: 'Tools', value: ['Figma', 'Illustrator'] },
+                ]}
+              />
+            </GridItem>
+            <GridItem span={6} className="case-study__hero-image">
+              <Reveal>
+                <ImageFrame
+                  ratio="4:3"
+                  radius="lg"
+                  fit="cover"
+                  src={`${ASSET_PATH}/01-hero.webp`}
+                  alt="3D virtual try-on concept cover — avatar creation and try-on screens on the Nykaa Fashion app"
+                  className="case-study__cover"
+                />
+              </Reveal>
+            </GridItem>
+          </Grid>
         </Container>
       </Section>
 

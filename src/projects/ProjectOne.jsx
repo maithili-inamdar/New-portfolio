@@ -84,41 +84,42 @@ function ProjectOne() {
   return (
     <article className="project-detail project-one case-study">
       <Section spacing="lg" className="case-study__hero">
-        <Container size="default">
-          <p className="ds-text-label case-study__eyebrow">Behavioral-Health EHR · 0→1</p>
-          <h1 className="ds-text-h1 case-study__title">
-            Designing a behavioral-health EHR from the ground up.
-          </h1>
-          <p className="ds-text-body-large case-study__intro">
-            Envera Health is a behavioral-health EHR and care platform built to support therapy
-            for individuals and couples. It isn't a single-role app — the ecosystem spans admin
-            operations, provider clinical work in WellQor Compass, and a patient-facing care
-            experience across web and mobile.
-          </p>
-          <MetaRow
-            className="case-study__meta"
-            items={[
-              { label: 'Role', value: 'UX/UI Designer' },
-              { label: 'Project type', value: '0→1, scratch-to-finish' },
-              { label: 'Experiences', value: 'Admin, Provider (WellQor Compass), Patient' },
-              { label: 'Care model', value: 'Individual and couples therapy' },
-            ]}
-          />
-        </Container>
-      </Section>
-
-      <Section spacing="sm">
         <Container size="wide">
-          <Reveal>
-            <ImageFrame
-              ratio="21:9"
-              radius="lg"
-              fit="cover"
-              src={`${ASSET_PATH}/03-provider-dashboard.png`}
-              alt="WellQor Compass provider dashboard showing schedule, sessions and billable hours, and priority clinical alerts"
-              className="case-study__cover"
-            />
-          </Reveal>
+          <Grid columns={12} gap="lg" className="case-study__hero-grid">
+            <GridItem span={6} className="case-study__hero-text">
+              <p className="ds-text-label case-study__eyebrow">Behavioral-Health EHR · 0→1</p>
+              <h1 className="ds-text-h1 case-study__title">
+                Designing a behavioral-health EHR from the ground up.
+              </h1>
+              <p className="ds-text-body-large case-study__intro">
+                Envera Health is a behavioral-health EHR and care platform built to support
+                therapy for individuals and couples. It isn't a single-role app — the ecosystem
+                spans admin operations, provider clinical work in WellQor Compass, and a
+                patient-facing care experience across web and mobile.
+              </p>
+              <MetaRow
+                className="case-study__meta"
+                items={[
+                  { label: 'Role', value: 'UX/UI Designer' },
+                  { label: 'Project type', value: '0→1, scratch-to-finish' },
+                  { label: 'Experiences', value: 'Admin, Provider (WellQor Compass), Patient' },
+                  { label: 'Care model', value: 'Individual and couples therapy' },
+                ]}
+              />
+            </GridItem>
+            <GridItem span={6} className="case-study__hero-image">
+              <Reveal>
+                <ImageFrame
+                  ratio="4:3"
+                  radius="lg"
+                  fit="cover"
+                  src={`${ASSET_PATH}/03-provider-dashboard.png`}
+                  alt="WellQor Compass provider dashboard showing schedule, sessions and billable hours, and priority clinical alerts"
+                  className="case-study__cover"
+                />
+              </Reveal>
+            </GridItem>
+          </Grid>
         </Container>
       </Section>
 
