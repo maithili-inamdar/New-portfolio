@@ -126,6 +126,12 @@
   }
 }
 
+@media (min-width: 640px) {
+  .case-study__compare--three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .case-study__compare-col + .case-study__compare-col {
   border-top: var(--ds-border-width) solid var(--ds-color-border);
 }

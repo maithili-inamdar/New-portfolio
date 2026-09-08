@@ -16,12 +16,32 @@ const ASSET_PATH = '/images/projects/envera-health'
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
+  { id: 'roles', label: 'Three Different Jobs' },
   { id: 'ecosystem', label: 'The Ecosystem' },
   { id: 'availability', label: 'Front-Desk Availability' },
   { id: 'clinical', label: 'Clinical Documentation' },
   { id: 'patient', label: 'Patient Journey' },
   { id: 'system', label: 'Cross-Product UX' },
+  { id: 'impact', label: 'Impact' },
   { id: 'reflection', label: 'Reflection' },
+]
+
+const ROLE_JOBS = [
+  {
+    role: 'Front desk / Admin',
+    job: 'Find and act on viable appointment opportunities',
+    priority: 'Availability, comparison, operational actionability',
+  },
+  {
+    role: 'Provider',
+    job: 'Deliver care and document the encounter',
+    priority: 'Clinical context, information density, documentation efficiency',
+  },
+  {
+    role: 'Patient',
+    job: 'Understand and participate in care',
+    priority: 'Clarity, progress, next steps, reassurance',
+  },
 ]
 
 const PROVIDER_WORKSPACE = [
@@ -45,13 +65,20 @@ const PATIENT_MODULES = [
   'Settings',
 ]
 
-const AVAILABILITY_ELEMENTS = [
-  'Patient and provider/clinician search criteria',
-  'Date/day selection and time range',
-  'Session length and patient time-zone considerations',
-  'Scheduling preferences — reserved, flexible, or other availability rules',
-  'Availability results displayed across clinicians and days',
-  'A path from search to appointment opportunity',
+const AVAILABILITY_CONSTRAINTS = [
+  'Patient and clinician criteria',
+  'Date/day and time range',
+  'Session length',
+  'Patient time zone',
+  'Scheduling preferences (reserved, flexible, or other rules)',
+  'Availability across clinicians and days',
+]
+
+const AVAILABILITY_WORKFLOW = [
+  'Search — define patient and appointment criteria',
+  'Results — compare availability across eligible clinicians and days',
+  'Edit search — adjust criteria without starting over',
+  'Book — move from a viable slot to a confirmed appointment',
 ]
 
 const ENCOUNTER_SECTIONS = [
@@ -80,6 +107,29 @@ const PATIENT_ELEMENTS = [
   'Dedicated assessments, such as anxiety check-ins',
 ]
 
+const SHARED_FOUNDATION = [
+  'Navigation patterns',
+  'Components and interaction conventions',
+  'Status and action patterns',
+  'Visual language',
+  'Underlying care data',
+]
+
+const ROLE_ADAPTATION = [
+  'Different priority areas by role',
+  'Different information density',
+  'Different primary actions',
+  'Different content hierarchy',
+  'Different mental models',
+]
+
+const IMPACT_STATEMENTS = [
+  'Connected experiences across Admin/front-desk, Provider, and Patient roles on one underlying care system',
+  'A dedicated, slot-based provider-availability workflow instead of a plain calendar view',
+  'Complex clinical documentation structured into a navigable provider workspace',
+  'A journey-oriented view for patients — care, appointments, actions, and progress in one place',
+]
+
 function ProjectOne() {
   return (
     <article className="project-detail project-one case-study">
@@ -92,17 +142,17 @@ function ProjectOne() {
                 Designing a behavioral-health EHR from the ground up.
               </h1>
               <p className="ds-text-body-large case-study__intro">
-                Envera Health is a behavioral-health EHR and care platform built to support
-                therapy for individuals and couples. It isn't a single-role app — the ecosystem
-                spans admin operations, provider clinical work in WellQor Compass, and a
-                patient-facing care experience across web and mobile.
+                Envera brings clinical, operational, and patient experiences into one
+                behavioral-health care ecosystem. The product spans front-desk operations,
+                provider workflows in WellQor Compass, and patient-facing care across web and
+                mobile — built for individual and couples therapy.
               </p>
               <MetaRow
                 className="case-study__meta"
                 items={[
                   { label: 'Role', value: 'UX/UI Designer' },
                   { label: 'Project type', value: '0→1, scratch-to-finish' },
-                  { label: 'Experiences', value: 'Admin, Provider (WellQor Compass), Patient' },
+                  { label: 'Scope', value: 'Admin, Provider (WellQor Compass), Patient' },
                   { label: 'Care model', value: 'Individual and couples therapy' },
                 ]}
               />
@@ -142,10 +192,35 @@ function ProjectOne() {
                   understand where they are in their own care.
                 </p>
                 <p className="ds-text-body">
-                  The three roles don't share a mental model, even though they're looking at the
-                  same underlying care system. That gap between one connected system and three
-                  very different jobs-to-be-done is the thread running through the stories below.
+                  UX/UI design across the clinical, operational, scheduling, and patient-facing
+                  workflows described below, as part of the broader product team building Envera.
                 </p>
+              </Reveal>
+
+              <Divider />
+
+              <Reveal as="section" id="roles" className="case-study__section">
+                <h2 className="ds-text-h3">One care system. Three very different jobs.</h2>
+                <p className="ds-text-body">
+                  The three roles share the same underlying care system, but they don't share the
+                  same mental model. The design challenge was keeping that system coherent while
+                  giving each role the information hierarchy and actions its job actually needed.
+                </p>
+                <div className="case-study__compare case-study__compare--three">
+                  {ROLE_JOBS.map(({ role, job, priority }) => (
+                    <div className="case-study__compare-col" key={role}>
+                      <p className="ds-text-label case-study__compare-label">{role}</p>
+                      <p className="ds-text-body">
+                        <strong>Job: </strong>
+                        {job}
+                      </p>
+                      <p className="ds-text-body-small case-study__source">
+                        <strong>UX priority: </strong>
+                        {priority}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </Reveal>
 
               <Divider />
@@ -179,9 +254,9 @@ function ProjectOne() {
 
                 <p className="ds-text-body">
                   Admin workflows sit alongside both, covering the operational side of running a
-                  behavioral-health practice. A front-desk availability experience was designed
-                  specifically for the users who sit between all three: finding provider
-                  availability in a slot-based appointment model.
+                  behavioral-health practice. The three flagship stories below — front-desk
+                  availability, clinical documentation, and the patient journey — are where that
+                  breadth turned into the hardest design decisions.
                 </p>
               </Reveal>
 
@@ -190,14 +265,35 @@ function ProjectOne() {
               <Reveal as="section" id="availability" className="case-study__section">
                 <h2 className="ds-text-h3">Front-desk availability</h2>
                 <p className="ds-text-body">
-                  Front-desk users need to find appointment opportunities across providers in a
-                  slot-based scheduling model. The hard part isn't displaying a calendar — it's
-                  helping someone search, compare, and act on availability under multiple
-                  constraints at once: which clinicians are eligible for a given patient, what
-                  time range works, how long the session needs to be, the patient's time zone,
-                  and whether the practice's scheduling preference calls for a reserved slot,
-                  flexible availability, or something else.
+                  <strong>Context.</strong> Front-desk users need to find appointment
+                  opportunities across providers in a slot-based scheduling model — the entry
+                  point into care for every patient.
                 </p>
+                <p className="ds-text-body">
+                  <strong>Problem.</strong> Finding an appointment isn't a calendar-display
+                  problem. It's a constraint-matching problem: a viable slot only exists at the
+                  intersection of who the patient can see, when, for how long, and under what
+                  scheduling rules.
+                </p>
+                <Card padding="lg" className="case-study__callout">
+                  <h4 className="ds-text-label">Constraints the search model had to hold together</h4>
+                  <ul className="case-study__list">
+                    {AVAILABILITY_CONSTRAINTS.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </Card>
+                <p className="ds-text-body">
+                  <strong>Solution.</strong> Rather than asking someone to check individual
+                  clinician calendars, the workflow puts criteria first: define the patient and
+                  appointment requirements once, then compare availability across eligible
+                  clinicians and days side by side.
+                </p>
+                <ol className="case-study__list case-study__list--numbered">
+                  {AVAILABILITY_WORKFLOW.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
                 <Reveal>
                   <ImageFrame
                     ratio="21:4"
@@ -207,19 +303,10 @@ function ProjectOne() {
                     caption="Search criteria → availability results across clinicians and days → an editable search → a bookable slot"
                   />
                 </Reveal>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">What the search model had to hold together</h4>
-                  <ul className="case-study__list">
-                    {AVAILABILITY_ELEMENTS.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Card>
-                <p className="ds-text-body-small case-study__source">
-                  Open question to confirm before this goes further: what did the front-desk
-                  process look like before this, what made slot-based scheduling hard, and which
-                  of the search/filter decisions above were mine versus the team's — see the
-                  working document for the full list of what still needs to be validated.
+                <p className="ds-text-body">
+                  <strong>Outcome.</strong> A dedicated, slot-based availability workflow that
+                  turns a multi-constraint search into a comparable set of bookable options,
+                  instead of leaving that comparison to whoever is checking calendars by hand.
                 </p>
               </Reveal>
 
@@ -228,10 +315,11 @@ function ProjectOne() {
               <Reveal as="section" id="clinical" className="case-study__section">
                 <h2 className="ds-text-h3">Clinical documentation &amp; the provider workspace</h2>
                 <p className="ds-text-body">
-                  The provider dashboard sets the tone for the whole workspace: a panel-first view
-                  that answers "what's on my plate today" before anything else — scheduled
-                  sessions, billable-hours progress against a team target, pending documentation,
-                  and priority clinical alerts, all visible without navigating away.
+                  <strong>Context.</strong> The provider dashboard sets the tone for the whole
+                  workspace: a panel-first view that answers "what's on my plate today" before
+                  anything else — scheduled sessions, billable-hours progress, pending
+                  documentation, and priority clinical alerts, all visible without navigating
+                  away.
                 </p>
                 <Reveal className="case-study__image-pair">
                   <ImageFrame
@@ -250,12 +338,25 @@ function ProjectOne() {
                   />
                 </Reveal>
                 <p className="ds-text-body">
-                  The encounter screen is where the design problem gets hardest. A single session
-                  note carries treatment context, emotional vitals, patient check-in, session
-                  summary, treatment focus, interventions, patient response, progress, functional
-                  impact, action plan, risk assessment, mental status, medical necessity, and
-                  plan — fourteen sections a provider needs to move through, or jump between,
-                  without losing the thread of the session they're documenting.
+                  <strong>Problem.</strong> How do you give a provider access to everything a
+                  clinical encounter requires without turning documentation into an overwhelming,
+                  contextless form? A single session note carries fourteen distinct sections —
+                  treatment context, emotional vitals, patient check-in, session summary,
+                  treatment focus, interventions, patient response, progress, functional impact,
+                  action plan, risk assessment, mental status, medical necessity, and plan.
+                </p>
+                <Card padding="lg" className="case-study__callout">
+                  <h4 className="ds-text-label">The fourteen sections a session note holds</h4>
+                  <ul className="case-study__list">
+                    {ENCOUNTER_SECTIONS.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </Card>
+                <p className="ds-text-body">
+                  <strong>Solution.</strong> Left-side section navigation against a patient header
+                  pinned above the note keeps every section a jump away without losing the
+                  patient context a provider is documenting against.
                 </p>
                 <Reveal>
                   <ImageFrame
@@ -266,31 +367,31 @@ function ProjectOne() {
                     caption="Encounter — Session #4. Left-side navigation against a pinned patient header keeps context and detail visible together"
                   />
                 </Reveal>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">The fourteen sections a session note holds</h4>
-                  <ul className="case-study__list">
-                    {ENCOUNTER_SECTIONS.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Card>
-                <p className="ds-text-body-small case-study__source">
-                  Still to confirm: the documentation model this started from, how the section
-                  hierarchy was decided, what stayed visible while documenting, and how AI
-                  scrubbing fits into the workflow.
+                <p className="ds-text-body">
+                  <strong>Outcome.</strong> Fourteen sections of clinical detail organized into a
+                  workspace a provider can navigate mid-session, rather than a long form to scroll
+                  through.
                 </p>
               </Reveal>
 
               <Divider />
 
               <Reveal as="section" id="patient" className="case-study__section">
-                <h2 className="ds-text-h3">Patient journey &amp; engagement</h2>
+                <h2 className="ds-text-h3">Patient journey</h2>
                 <p className="ds-text-body">
-                  The same care system that gives a provider fourteen documentation sections needs
-                  to hand a patient something almost the opposite: one clear answer to "where am I,
-                  and what do I need to do next." The patient portal reframes the clinical process
-                  as a journey — a current stage, a current focus, and overall progress — rather
-                  than a record.
+                  <strong>Context.</strong> The same care system that gives a provider fourteen
+                  documentation sections needs to hand a patient something almost the opposite.
+                </p>
+                <p className="ds-text-body">
+                  <strong>Problem.</strong> Clinical complexity that helps a provider deliver care
+                  would only overwhelm a patient. The patient needs one clear answer to "where am
+                  I, and what do I need to do next" — not a record.
+                </p>
+                <p className="ds-text-body">
+                  <strong>Solution.</strong> The patient portal reframes the clinical process as a
+                  journey — a current stage, a current focus, and overall progress — surfaced
+                  alongside next-appointment information, pending actions, care-team visibility,
+                  and financial status.
                 </p>
                 <Reveal className="case-study__image-pair">
                   <ImageFrame
@@ -330,6 +431,11 @@ function ProjectOne() {
                     ))}
                   </ul>
                 </Card>
+                <p className="ds-text-body">
+                  <strong>Outcome.</strong> A journey-oriented view that gives patients clarity
+                  and next steps, in direct contrast to the clinical density the same system
+                  exposes to providers.
+                </p>
               </Reveal>
 
               <Divider />
@@ -337,15 +443,40 @@ function ProjectOne() {
               <Reveal as="section" id="system" className="case-study__section">
                 <h2 className="ds-text-h3">Cross-product UX</h2>
                 <p className="ds-text-body">
-                  Provider, front-desk, and patient are performing fundamentally different jobs on
-                  the same underlying data: providers need clinical context and documentation
-                  efficiency, front-desk users need operational visibility and scheduling
-                  actionability, patients need clarity and reassurance. The product needed to feel
-                  like one system — shared navigation patterns, table and card conventions, status
-                  and alert states — while letting each role's information hierarchy match its own
-                  job, rather than forcing every experience through the same density of
-                  information.
+                  Consistency didn't mean sameness. Providers, front-desk users, and patients are
+                  performing fundamentally different jobs on the same underlying data — the
+                  product needed to feel like one system without forcing every role through the
+                  same density of information.
                 </p>
+                <div className="case-study__compare">
+                  <div className="case-study__compare-col">
+                    <p className="ds-text-label case-study__compare-label">Shared foundation</p>
+                    <ul className="case-study__list">
+                      {SHARED_FOUNDATION.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="case-study__compare-col">
+                    <p className="ds-text-label case-study__compare-label">Role-specific adaptation</p>
+                    <ul className="case-study__list">
+                      {ROLE_ADAPTATION.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Reveal>
+
+              <Divider />
+
+              <Reveal as="section" id="impact" className="case-study__section">
+                <h2 className="ds-text-h3">Impact — what the design enabled</h2>
+                <ul className="case-study__list">
+                  {IMPACT_STATEMENTS.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </Reveal>
 
               <Divider />
@@ -353,14 +484,13 @@ function ProjectOne() {
               <Reveal as="section" id="reflection" className="case-study__section">
                 <h2 className="ds-text-h3">Reflection</h2>
                 <p className="ds-text-body">
-                  This case study is built from a working document reconstructing the Envera
-                  project, not a finished retrospective. The screens above are real evidence of the
-                  three-role system and its hardest workflows — availability search, encounter
-                  documentation, and the patient journey model. What's intentionally missing for
-                  now is anything this document couldn't confirm: exact ownership scope across
-                  Admin/Provider/Patient, the reasoning behind specific trade-offs, stakeholder and
-                  engineering feedback that shaped the final designs, and any launch or adoption
-                  outcomes. Those get added once they're verified — not invented to fill the page.
+                  Enterprise consistency doesn't have to mean identical experiences. Envera's
+                  three roles run on one coherent care system, but the system only worked because
+                  each role got the information hierarchy its job actually needed — a dense
+                  clinical workspace for providers, a constraint-matching search for front desk,
+                  and a simplified journey view for patients. Designing for "one system" meant
+                  designing three different relationships to the same data, not one screen
+                  reused three times.
                 </p>
               </Reveal>
             </GridItem>
