@@ -1,4 +1,4 @@
-import { Section, Container, SectionHeading, Card } from '../../design-system'
+import { Section, Container, SectionHeading } from '../../design-system'
 import Reveal from '../Reveal.jsx'
 import './BehindTheScreens.css'
 
@@ -41,16 +41,16 @@ function BehindTheScreens() {
           />
         </Reveal>
 
-        <div className="behind-the-screens__grid">
+        <div className="behind-the-screens__list">
           {ITEMS.map((item, index) => (
             <Reveal as="div" key={item.title} delay={index * 60} className="behind-the-screens__item">
-              <Card padding="lg" className="behind-the-screens__card">
-                <span className="behind-the-screens__index ds-text-label">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+              <span className="behind-the-screens__index ds-text-h2" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div className="behind-the-screens__content">
                 <h3 className="ds-text-h3 behind-the-screens__title">{item.title}</h3>
                 <p className="ds-text-body behind-the-screens__body">{item.body}</p>
-              </Card>
+              </div>
             </Reveal>
           ))}
         </div>
