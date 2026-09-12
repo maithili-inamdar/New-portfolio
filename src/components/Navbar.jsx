@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Container, Button, IconButton, ThemeToggle, Badge, useSpotlight } from '../design-system'
+import { Container, Button, IconButton, ThemeToggle, Badge } from '../design-system'
 import './Navbar.css'
 
 // Placeholder labels - swap in real name/routes once page content exists.
@@ -10,21 +10,6 @@ const NAV_LINKS = [
 ]
 
 const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
-
-function SpotlightNavLink({ className, children, ...rest }) {
-  const spotlight = useSpotlight()
-
-  return (
-    <NavLink
-      ref={spotlight.ref}
-      onMouseMove={spotlight.onMouseMove}
-      className={(state) => `ds-spotlight ${typeof className === 'function' ? className(state) : className}`}
-      {...rest}
-    >
-      <span className="ds-spotlight__content">{children}</span>
-    </NavLink>
-  )
-}
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -50,14 +35,14 @@ function Navbar() {
       <Container size="wide">
         <div className="site-navbar__bar">
           <div className="site-navbar__brand-group">
-            <SpotlightNavLink to="/" end className="site-navbar__brand ds-text-nav" onClick={closeMenu}>
+            <NavLink to="/" end className="site-navbar__brand ds-text-nav" onClick={closeMenu}>
               Maithili
-            </SpotlightNavLink>
+            </NavLink>
           </div>
 
           <nav className="site-navbar__links" aria-label="Primary">
             {NAV_LINKS.map((link) => (
-              <SpotlightNavLink
+              <NavLink
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
@@ -65,7 +50,7 @@ function Navbar() {
                 }
               >
                 {link.label}
-              </SpotlightNavLink>
+              </NavLink>
             ))}
           </nav>
 
@@ -95,7 +80,7 @@ function Navbar() {
         {menuOpen && (
           <nav id="site-navbar-mobile-panel" className="site-navbar__mobile-panel" aria-label="Primary">
             {NAV_LINKS.map((link) => (
-              <SpotlightNavLink
+              <NavLink
                 key={link.to}
                 to={link.to}
                 onClick={closeMenu}
@@ -104,7 +89,7 @@ function Navbar() {
                 }
               >
                 {link.label}
-              </SpotlightNavLink>
+              </NavLink>
             ))}
             <Button href={RESUME_HREF} download variant="secondary" size="sm" onClick={closeMenu}>
               Download Resume

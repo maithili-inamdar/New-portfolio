@@ -144,9 +144,9 @@ function Footer() {
 
           <div className="site-footer__bottom">
             <div>
-              <SpotlightLink href="/" className="site-footer__brand">
+              <a href="/" className="site-footer__brand">
                 Maithili
-              </SpotlightLink>
+              </a>
               <p className="ds-text-body-small site-footer__tagline">
                 Product Designer &middot; Building better digital experiences
               </p>
@@ -154,9 +154,9 @@ function Footer() {
 
             <nav className="site-footer__bottom-links" aria-label="Footer">
               {FOOTER_NAV_LINKS.map((link) => (
-                <SpotlightLink key={link.to} href={link.to} className="ds-text-body-small">
+                <a key={link.to} href={link.to} className="ds-text-body-small">
                   {link.label}
-                </SpotlightLink>
+                </a>
               ))}
             </nav>
 
