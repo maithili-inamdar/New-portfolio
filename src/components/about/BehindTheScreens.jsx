@@ -31,7 +31,7 @@ const ITEMS = [
 
 function BehindTheScreens() {
   return (
-    <Section spacing="lg" background="surface" className="behind-the-screens">
+    <Section spacing="lg" className="behind-the-screens">
       <Container>
         <Reveal>
           <SectionHeading
