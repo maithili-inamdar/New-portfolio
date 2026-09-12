@@ -5,6 +5,7 @@ import './Navbar.css'
 
 // Placeholder labels - swap in real name/routes once page content exists.
 const NAV_LINKS = [
+  { to: '/', label: 'Home', end: true },
   { to: '/resume', label: 'Resume' },
   { to: '/about', label: 'About' },
 ]
@@ -40,40 +41,43 @@ function Navbar() {
             </NavLink>
           </div>
 
-          <nav className="site-navbar__links" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) =>
-                  `site-navbar__link ds-text-nav ${isActive ? 'site-navbar__link--active' : ''}`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
+          <div className="site-navbar__right">
+            <nav className="site-navbar__links" aria-label="Primary">
+              {NAV_LINKS.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.end}
+                  className={({ isActive }) =>
+                    `site-navbar__link ds-text-nav ${isActive ? 'site-navbar__link--active' : ''}`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              ))}
+            </nav>
 
-          <div className="site-navbar__actions">
-            <Badge variant="accent" className="site-navbar__status">
-              Open to Work
-            </Badge>
+            <div className="site-navbar__actions">
+              <Badge variant="accent" className="site-navbar__status">
+                Open to Work
+              </Badge>
 
-            <Button href={RESUME_HREF} download variant="secondary" size="sm" className="site-navbar__resume">
-              Download Resume
-            </Button>
+              <Button href={RESUME_HREF} download variant="secondary" size="sm" className="site-navbar__resume">
+                Download Resume
+              </Button>
 
-            <ThemeToggle size="sm" />
+              <ThemeToggle size="sm" />
 
-            <IconButton
-              icon={menuOpen ? '×' : '≡'}
-              label={menuOpen ? 'Close menu' : 'Open menu'}
-              size="sm"
-              aria-expanded={menuOpen}
-              aria-controls="site-navbar-mobile-panel"
-              onClick={() => setMenuOpen((open) => !open)}
-              className="site-navbar__toggle"
-            />
+              <IconButton
+                icon={menuOpen ? '×' : '≡'}
+                label={menuOpen ? 'Close menu' : 'Open menu'}
+                size="sm"
+                aria-expanded={menuOpen}
+                aria-controls="site-navbar-mobile-panel"
+                onClick={() => setMenuOpen((open) => !open)}
+                className="site-navbar__toggle"
+              />
+            </div>
           </div>
         </div>
 
@@ -83,6 +87,7 @@ function Navbar() {
               <NavLink
                 key={link.to}
                 to={link.to}
+                end={link.end}
                 onClick={closeMenu}
                 className={({ isActive }) =>
                   `site-navbar__mobile-link ds-text-nav ${isActive ? 'site-navbar__mobile-link--active' : ''}`

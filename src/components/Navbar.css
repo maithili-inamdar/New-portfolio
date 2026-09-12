@@ -43,6 +43,13 @@
   }
 }
 
+.site-navbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-24);
+  margin-left: auto;
+}
+
 .site-navbar__links {
   display: none;
   align-items: center;
