@@ -12,9 +12,10 @@ export const selectedWorkIntro = {
 export const projects = [
   {
     id: 'envera',
-    heading: 'Envera Health',
-    category: 'Behavioral-Health EHR · 0→1',
-    description: 'Designing a behavioral-health EHR from the ground up.',
+    heading: 'Behavioral Health EHR',
+    category: 'Healthcare',
+    description:
+      'A 0→1 EHR and care platform for individual and couples therapy, spanning admin, provider (WellQor Compass), and patient experiences on one connected system.',
     href: '/work/envera',
     image: {
       src: '/images/projects/envera-health/03-provider-dashboard.png',
