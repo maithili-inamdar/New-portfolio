@@ -41,7 +41,7 @@ const PROJECT_GOALS = [
 
 const WORKFLOW_STEPS = [
   'User inputs measurements (height, weight, chest, waist, hip) and selects a body type',
-  'Avatar customization — mannequin or face scan, with hair and feature preferences',
+  'Avatar customization - mannequin or face scan, with hair and feature preferences',
   'A lifelike 3D avatar is generated, with rotation and zoom to inspect it from every angle',
   'User selects a garment to try on virtually',
   'Visualization shows the garment on the avatar alongside a personalized size recommendation',
@@ -61,7 +61,7 @@ function ProjectThree() {
                 Integrating 3D virtual fitting to reduce returns on Nykaa Fashion
               </h1>
               <p className="ds-text-body-large case-study__intro">
-                A concept born from a bad online clothing order — exploring whether the same AR
+                A concept born from a bad online clothing order - exploring whether the same AR
                 technology behind virtual eyewear and makeup try-ons could help shoppers trust
                 how a garment will actually fit before they buy it.
               </p>
@@ -82,7 +82,7 @@ function ProjectThree() {
                   radius="lg"
                   fit="cover"
                   src={`${ASSET_PATH}/01-hero.webp`}
-                  alt="3D virtual try-on concept cover — avatar creation and try-on screens on the Nykaa Fashion app"
+                  alt="3D virtual try-on concept cover - avatar creation and try-on screens on the Nykaa Fashion app"
                   className="case-study__cover"
                 />
               </Reveal>
@@ -104,7 +104,7 @@ function ProjectThree() {
                 <p className="ds-text-body">
                   It started with a dress that looked nothing like it did online. That frustration
                   raised a question: augmented reality already lets shoppers "try on" glasses and
-                  makeup — why not clothing? This project follows the design thinking process to
+                  makeup - why not clothing? This project follows the design thinking process to
                   explore a 3D virtual try-on feature for a fashion e-commerce app.
                 </p>
                 <Reveal>
@@ -113,7 +113,7 @@ function ProjectThree() {
                     fit="contain"
                     src={`${ASSET_PATH}/02-design-process.webp`}
                     alt="Design thinking process: Empathize, Define, Ideate, Design, Test"
-                    caption="Design thinking process — Empathize, Define, Ideate, Design, Test"
+                    caption="Design thinking process - Empathize, Define, Ideate, Design, Test"
                   />
                 </Reveal>
                 <h3 className="ds-text-h4 case-study__subheading">Project goals</h3>
@@ -147,7 +147,7 @@ function ProjectThree() {
                 <h3 className="ds-text-h4 case-study__subheading">Secondary research</h3>
                 <p className="ds-text-body">
                   Coresight Research (Sept. 2022) put the average online apparel return rate at
-                  24.4%, with sizing the single biggest driver — a separate consumer survey found
+                  24.4%, with sizing the single biggest driver - a separate consumer survey found
                   70% of returns come down to "the item doesn't fit," and inconsistent sizing
                   standards keep return rates high across the board.
                 </p>
@@ -157,14 +157,14 @@ function ProjectThree() {
                     fit="contain"
                     src={`${ASSET_PATH}/03-return-rate-stats.webp`}
                     alt="Coresight Research infographic on U.S. online apparel return rates"
-                    caption="Coresight Research — U.S. online apparel return rates"
+                    caption="Coresight Research - U.S. online apparel return rates"
                   />
                   <ImageFrame
                     ratio="4:3"
                     fit="contain"
                     src={`${ASSET_PATH}/04-fit-survey-stats.webp`}
                     alt="Consumer survey on reasons for returning online purchases"
-                    caption="Consumer survey — top reasons for returning online purchases"
+                    caption="Consumer survey - top reasons for returning online purchases"
                   />
                 </Reveal>
               </Reveal>
@@ -174,8 +174,8 @@ function ProjectThree() {
               <Reveal as="section" id="personas" className="case-study__section">
                 <h2 className="ds-text-h3">Personas & empathy maps</h2>
                 <p className="ds-text-body">
-                  Two personas — Maya, a fashion-conscious online shopper, and Pramod, a practical
-                  male shopper — grounded the design decisions that followed in real behavior
+                  Two personas - Maya, a fashion-conscious online shopper, and Pramod, a practical
+                  male shopper - grounded the design decisions that followed in real behavior
                   rather than assumptions.
                 </p>
                 <Reveal className="case-study__image-pair">
@@ -184,14 +184,14 @@ function ProjectThree() {
                     fit="contain"
                     src={`${ASSET_PATH}/05-persona-maya.webp`}
                     alt="User persona: Maya, a 28-year-old marketing manager in Mumbai"
-                    caption="Persona — Maya"
+                    caption="Persona - Maya"
                   />
                   <ImageFrame
                     ratio="16:10"
                     fit="contain"
                     src={`${ASSET_PATH}/06-persona-pramod.webp`}
                     alt="User persona: Pramod, a 40-year-old architect in Mumbai"
-                    caption="Persona — Pramod"
+                    caption="Persona - Pramod"
                   />
                 </Reveal>
                 <Reveal className="case-study__image-pair" delay={100}>
@@ -199,15 +199,15 @@ function ProjectThree() {
                     ratio="16:10"
                     fit="contain"
                     src={`${ASSET_PATH}/07-empathy-map-maya.webp`}
-                    alt="Empathy map for Maya — what she thinks, does, says, and feels"
-                    caption="Empathy map — Maya"
+                    alt="Empathy map for Maya - what she thinks, does, says, and feels"
+                    caption="Empathy map - Maya"
                   />
                   <ImageFrame
                     ratio="16:10"
                     fit="contain"
                     src={`${ASSET_PATH}/08-empathy-map-pramod.webp`}
-                    alt="Empathy map for Pramod — what he thinks, does, says, and feels"
-                    caption="Empathy map — Pramod"
+                    alt="Empathy map for Pramod - what he thinks, does, says, and feels"
+                    caption="Empathy map - Pramod"
                   />
                 </Reveal>
 
@@ -215,7 +215,7 @@ function ProjectThree() {
                   <h4 className="ds-text-label">Problem statement</h4>
                   <p className="ds-text-body-large">
                     "Customers frequently abandon their carts on our fashion e-commerce site due to
-                    uncertainty about how clothes will fit and look on their unique body shapes —
+                    uncertainty about how clothes will fit and look on their unique body shapes -
                     leading to high return rates and decreased customer satisfaction."
                   </p>
                 </Card>
@@ -226,9 +226,9 @@ function ProjectThree() {
               <Reveal as="section" id="solution" className="case-study__section">
                 <h2 className="ds-text-h3">Strategy & solution</h2>
                 <p className="ds-text-body">
-                  A competitive scan of existing virtual fitting tools — VIUIBOX, YourFit by
-                  3DLOOK.ai, and Styleme.ai — found limited avatar customization, inconsistent
-                  interfaces, and inconsistent accuracy across the board — room to do better.
+                  A competitive scan of existing virtual fitting tools - VIUIBOX, YourFit by
+                  3DLOOK.ai, and Styleme.ai - found limited avatar customization, inconsistent
+                  interfaces, and inconsistent accuracy across the board - room to do better.
                 </p>
                 <Reveal>
                   <ImageFrame
@@ -236,20 +236,20 @@ function ProjectThree() {
                     fit="contain"
                     src={`${ASSET_PATH}/09-competitive-analysis.webp`}
                     alt="Competitive analysis of VIUIBOX, YourFit by 3DLOOK.ai, and Styleme.ai"
-                    caption="Competitive analysis — VIUIBOX, YourFit by 3DLOOK.ai, Styleme.ai"
+                    caption="Competitive analysis - VIUIBOX, YourFit by 3DLOOK.ai, Styleme.ai"
                   />
                 </Reveal>
 
                 <h3 className="ds-text-h4 case-study__subheading">Design approach</h3>
                 <p className="ds-text-body">
-                  Two ways to build the avatar were on the table — photo-based, or
+                  Two ways to build the avatar were on the table - photo-based, or
                   measurement-based. Measurement-based won out: it's more precise and more
                   reliable for visualizing actual fit.
                 </p>
 
                 <h3 className="ds-text-h4 case-study__subheading">Platform</h3>
                 <p className="ds-text-body">
-                  The concept was designed for the Nykaa Fashion app — chosen for its already
+                  The concept was designed for the Nykaa Fashion app - chosen for its already
                   intuitive design, which lets shoppers move through the experience without much
                   frustration, and a strong base to extend with a try-on feature.
                 </p>
@@ -294,8 +294,8 @@ function ProjectThree() {
                     ratio="21:9"
                     fit="contain"
                     src={`${ASSET_PATH}/12-style-guide.webp`}
-                    alt="Style guide — Nykaa Pink, black, and white"
-                    caption="Style guide — Nykaa Pink, black, white"
+                    alt="Style guide - Nykaa Pink, black, and white"
+                    caption="Style guide - Nykaa Pink, black, white"
                   />
                 </Reveal>
                 <Reveal delay={80}>
@@ -303,8 +303,8 @@ function ProjectThree() {
                     ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/13-hifi-screens.webp`}
-                    alt="High-fidelity screens — try-on entry point, avatar personalization, face scan, and wishlist try-on"
-                    caption="High-fidelity screens — from product page to a personalized avatar and wishlist try-on"
+                    alt="High-fidelity screens - try-on entry point, avatar personalization, face scan, and wishlist try-on"
+                    caption="High-fidelity screens - from product page to a personalized avatar and wishlist try-on"
                   />
                 </Reveal>
               </Reveal>
@@ -317,12 +317,12 @@ function ProjectThree() {
                   Testers responded well to fit accuracy, the personalized avatars, and the size
                   recommendations. The friction points were real too: entering precise
                   measurements is a chore, and facial scanning is a barrier for anyone without a
-                  measuring tape on hand — feedback that pointed toward offering pre-built avatars
+                  measuring tape on hand - feedback that pointed toward offering pre-built avatars
                   across a range of body types as a lighter-weight starting option.
                 </p>
                 <p className="ds-text-body">
-                  Working through the research end-to-end — from the initial frustration to a
-                  tested concept — reinforced how much a clear problem statement and real user
+                  Working through the research end-to-end - from the initial frustration to a
+                  tested concept - reinforced how much a clear problem statement and real user
                   feedback shape a stronger design outcome.
                 </p>
                 <p className="ds-text-body-small case-study__source">

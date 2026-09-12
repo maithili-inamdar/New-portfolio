@@ -75,10 +75,10 @@ const AVAILABILITY_CONSTRAINTS = [
 ]
 
 const AVAILABILITY_WORKFLOW = [
-  'Search — define patient and appointment criteria',
-  'Results — compare availability across eligible clinicians and days',
-  'Edit search — adjust criteria without starting over',
-  'Book — move from a viable slot to a confirmed appointment',
+  'Search - define patient and appointment criteria',
+  'Results - compare availability across eligible clinicians and days',
+  'Edit search - adjust criteria without starting over',
+  'Book - move from a viable slot to a confirmed appointment',
 ]
 
 const ENCOUNTER_SECTIONS = [
@@ -127,7 +127,7 @@ const IMPACT_STATEMENTS = [
   'Connected experiences across Admin/front-desk, Provider, and Patient roles on one underlying care system',
   'A dedicated, slot-based provider-availability workflow instead of a plain calendar view',
   'Complex clinical documentation structured into a navigable provider workspace',
-  'A journey-oriented view for patients — care, appointments, actions, and progress in one place',
+  'A journey-oriented view for patients - care, appointments, actions, and progress in one place',
 ]
 
 function ProjectOne() {
@@ -145,7 +145,7 @@ function ProjectOne() {
                 Envera brings clinical, operational, and patient experiences into one
                 behavioral-health care ecosystem. The product spans front-desk operations,
                 provider workflows in WellQor Compass, and patient-facing care across web and
-                mobile — built for individual and couples therapy.
+                mobile - built for individual and couples therapy.
               </p>
               <MetaRow
                 className="case-study__meta"
@@ -184,7 +184,7 @@ function ProjectOne() {
               <Reveal as="section" id="overview" className="case-study__section">
                 <h2 className="ds-text-h3">Overview</h2>
                 <p className="ds-text-body">
-                  Behavioral health runs on relationships — between a patient and a therapist,
+                  Behavioral health runs on relationships - between a patient and a therapist,
                   and often between two people in a relationship being treated together. Envera
                   needed a system that could hold that clinical reality alongside the operational
                   reality of running a practice: front-desk staff finding appointment slots,
@@ -235,7 +235,7 @@ function ProjectOne() {
 
                 <div className="case-study__compare">
                   <div className="case-study__compare-col">
-                    <p className="ds-text-label case-study__compare-label">Provider — WellQor Compass</p>
+                    <p className="ds-text-label case-study__compare-label">Provider - WellQor Compass</p>
                     <ul className="case-study__list">
                       {PROVIDER_WORKSPACE.map((item) => (
                         <li key={item}>{item}</li>
@@ -254,8 +254,8 @@ function ProjectOne() {
 
                 <p className="ds-text-body">
                   Admin workflows sit alongside both, covering the operational side of running a
-                  behavioral-health practice. The three flagship stories below — front-desk
-                  availability, clinical documentation, and the patient journey — are where that
+                  behavioral-health practice. The three flagship stories below - front-desk
+                  availability, clinical documentation, and the patient journey - are where that
                   breadth turned into the hardest design decisions.
                 </p>
               </Reveal>
@@ -266,7 +266,7 @@ function ProjectOne() {
                 <h2 className="ds-text-h3">Front-desk availability</h2>
                 <p className="ds-text-body">
                   <strong>Context.</strong> Front-desk users need to find appointment
-                  opportunities across providers in a slot-based scheduling model — the entry
+                  opportunities across providers in a slot-based scheduling model - the entry
                   point into care for every patient.
                 </p>
                 <p className="ds-text-body">
@@ -317,7 +317,7 @@ function ProjectOne() {
                 <p className="ds-text-body">
                   <strong>Context.</strong> The provider dashboard sets the tone for the whole
                   workspace: a panel-first view that answers "what's on my plate today" before
-                  anything else — scheduled sessions, billable-hours progress, pending
+                  anything else - scheduled sessions, billable-hours progress, pending
                   documentation, and priority clinical alerts, all visible without navigating
                   away.
                 </p>
@@ -327,20 +327,20 @@ function ProjectOne() {
                     fit="contain"
                     src={`${ASSET_PATH}/02-patient-listing.png`}
                     alt="Provider patient listing showing 199 rows of patients with MRN, insurance, assigned provider, and clinical status"
-                    caption="Patient listing — the scale of a single provider workspace"
+                    caption="Patient listing - the scale of a single provider workspace"
                   />
                   <ImageFrame
                     ratio="4:3"
                     fit="contain"
                     src={`${ASSET_PATH}/04-task-management.png`}
                     alt="Provider task management view with open, due-today, overdue, and completed task counts, filterable by priority"
-                    caption="Task management — operational work, prioritized"
+                    caption="Task management - operational work, prioritized"
                   />
                 </Reveal>
                 <p className="ds-text-body">
                   <strong>Problem.</strong> How do you give a provider access to everything a
                   clinical encounter requires without turning documentation into an overwhelming,
-                  contextless form? A single session note carries fourteen distinct sections —
+                  contextless form? A single session note carries fourteen distinct sections -
                   treatment context, emotional vitals, patient check-in, session summary,
                   treatment focus, interventions, patient response, progress, functional impact,
                   action plan, risk assessment, mental status, medical necessity, and plan.
@@ -364,7 +364,7 @@ function ProjectOne() {
                     fit="contain"
                     src={`${ASSET_PATH}/05-encounter-documentation.png`}
                     alt="Encounter documentation screen with left-side section navigation and patient header pinned above the note"
-                    caption="Encounter — Session #4. Left-side navigation against a pinned patient header keeps context and detail visible together"
+                    caption="Encounter - Session #4. Left-side navigation against a pinned patient header keeps context and detail visible together"
                   />
                 </Reveal>
                 <p className="ds-text-body">
@@ -385,11 +385,11 @@ function ProjectOne() {
                 <p className="ds-text-body">
                   <strong>Problem.</strong> Clinical complexity that helps a provider deliver care
                   would only overwhelm a patient. The patient needs one clear answer to "where am
-                  I, and what do I need to do next" — not a record.
+                  I, and what do I need to do next" - not a record.
                 </p>
                 <p className="ds-text-body">
                   <strong>Solution.</strong> The patient portal reframes the clinical process as a
-                  journey — a current stage, a current focus, and overall progress — surfaced
+                  journey - a current stage, a current focus, and overall progress - surfaced
                   alongside next-appointment information, pending actions, care-team visibility,
                   and financial status.
                 </p>
@@ -399,7 +399,7 @@ function ProjectOne() {
                     fit="contain"
                     src={`${ASSET_PATH}/07-patient-journey.png`}
                     alt="Patient journey dashboard showing the Compass Journey stage tracker, next appointment, financials, pending actions, and care team"
-                    caption="My Journey — stage tracker, next appointment, financials, pending actions, and care team in one view"
+                    caption="My Journey - stage tracker, next appointment, financials, pending actions, and care team in one view"
                   />
                   <ImageFrame
                     ratio="16:10"
@@ -415,12 +415,12 @@ function ProjectOne() {
                     fit="contain"
                     src={`${ASSET_PATH}/08-patient-appointments.png`}
                     alt="Patient appointments screen with the next session highlighted, upcoming sessions, and past sessions"
-                    caption="Appointments — the next session gets its own moment before the list"
+                    caption="Appointments - the next session gets its own moment before the list"
                   />
                 </Reveal>
                 <p className="ds-text-body">
                   My Journey sits alongside a separate Relational Journey, reflecting Envera's
-                  individual and couples care models — a distinction the patient experience
+                  individual and couples care models - a distinction the patient experience
                   surfaces directly in its navigation rather than folding into one generic view.
                 </p>
                 <Card padding="lg" className="case-study__callout">
@@ -444,7 +444,7 @@ function ProjectOne() {
                 <h2 className="ds-text-h3">Cross-product UX</h2>
                 <p className="ds-text-body">
                   Consistency didn't mean sameness. Providers, front-desk users, and patients are
-                  performing fundamentally different jobs on the same underlying data — the
+                  performing fundamentally different jobs on the same underlying data - the
                   product needed to feel like one system without forcing every role through the
                   same density of information.
                 </p>
@@ -471,7 +471,7 @@ function ProjectOne() {
               <Divider />
 
               <Reveal as="section" id="impact" className="case-study__section">
-                <h2 className="ds-text-h3">Impact — what the design enabled</h2>
+                <h2 className="ds-text-h3">Impact - what the design enabled</h2>
                 <ul className="case-study__list">
                   {IMPACT_STATEMENTS.map((item) => (
                     <li key={item}>{item}</li>
@@ -486,7 +486,7 @@ function ProjectOne() {
                 <p className="ds-text-body">
                   Enterprise consistency doesn't have to mean identical experiences. Envera's
                   three roles run on one coherent care system, but the system only worked because
-                  each role got the information hierarchy its job actually needed — a dense
+                  each role got the information hierarchy its job actually needed - a dense
                   clinical workspace for providers, a constraint-matching search for front desk,
                   and a simplified journey view for patients. Designing for "one system" meant
                   designing three different relationships to the same data, not one screen
