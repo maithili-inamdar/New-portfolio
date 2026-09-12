@@ -11,8 +11,9 @@
 .project-showcase:hover,
 .project-showcase:focus-within {
   transform: translateY(-4px);
-  box-shadow: var(--ds-shadow-md);
-  border-color: var(--ds-color-text-muted);
+  border-color: var(--ds-color-accent);
+  box-shadow: var(--ds-shadow-md), 0 0 0 1px var(--ds-color-accent),
+    0 20px 40px -16px color-mix(in srgb, var(--ds-color-accent) 45%, transparent);
 }
 
 .project-showcase__info {

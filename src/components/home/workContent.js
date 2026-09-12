@@ -12,7 +12,7 @@ export const selectedWorkIntro = {
 export const projects = [
   {
     id: 'envera',
-    layout: 'compact',
+    layout: 'featured',
     number: '01',
     name: 'ENVERA HEALTH',
     category: 'Behavioral-Health EHR · 0→1',
@@ -29,7 +29,7 @@ export const projects = [
   },
   {
     id: 'clubcore',
-    layout: 'compact',
+    layout: 'featured',
     number: '02',
     name: 'CLUBCORE',
     category: '[Add ClubCore category]',
@@ -45,7 +45,7 @@ export const projects = [
   },
   {
     id: 'virtual-try-on',
-    layout: 'compact',
+    layout: 'featured',
     number: '03',
     name: 'VIRTUAL TRY-ON',
     category: 'UX Case Study · Concept',
