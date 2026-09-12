@@ -7,8 +7,6 @@ import {
   Divider,
   MetaRow,
   Button,
-  Grid,
-  GridItem,
 } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
 import './Resume.css'
@@ -21,7 +19,7 @@ const CONTACT_ITEMS = [
   { label: 'Location', value: 'Pune, Maharashtra' },
 ]
 
-const EXPERIENCE = [
+const EXPERIENCE_GROUPS = [
   {
     title: 'Product Design',
     points: [
@@ -111,20 +109,19 @@ const CERTIFICATIONS = [
 function Resume() {
   return (
     <main className="page page-resume">
-      <Section spacing="lg">
-        <Container>
+      <Section spacing="sm" className="resume-hero">
+        <Container size="wide">
           <Reveal>
-            <div className="resume-header">
-              <div className="resume-header__intro">
-                <Badge variant="accent">UX/UI Designer</Badge>
-                <h1 className="ds-text-h1 resume-header__name">Maithili Inamdar</h1>
-                <p className="ds-text-body-large resume-header__summary">
-                  UX/UI Designer with 2 years of experience designing enterprise SaaS products
-                  across healthcare, field service management, HR systems, fleet management,
-                  IoT, compliance, POS, and AI-driven applications.
-                </p>
-              </div>
-              <div className="resume-header__actions">
+            <div className="resume-hero__card">
+              <Badge variant="outline">UX/UI Designer</Badge>
+              <h1 className="ds-text-display resume-hero__name">Maithili Inamdar</h1>
+              <p className="ds-text-body-large resume-hero__summary">
+                UX/UI Designer with 2 years of experience designing enterprise SaaS products
+                across healthcare, field service management, HR systems, fleet management,
+                IoT, compliance, POS, and AI-driven applications.
+              </p>
+
+              <div className="resume-hero__actions">
                 <Button href={RESUME_HREF} download variant="primary" size="md">
                   Download PDF
                 </Button>
@@ -132,94 +129,102 @@ function Resume() {
                   Open in New Tab
                 </Button>
               </div>
-            </div>
 
-            <MetaRow items={CONTACT_ITEMS} className="resume-header__meta" />
+              <Divider className="resume-hero__divider" />
+
+              <MetaRow items={CONTACT_ITEMS} />
+            </div>
           </Reveal>
         </Container>
       </Section>
 
-      <Divider />
-
       <Section spacing="lg" background="surface">
         <Container>
-          <Grid columns={12} gap="lg">
-            <GridItem span={8}>
-              <Reveal>
-                <SectionHeading eyebrow="Experience" heading="Work Experience" />
-              </Reveal>
+          <Reveal>
+            <SectionHeading eyebrow="Experience" heading="Work Experience" className="resume-section-heading" />
+          </Reveal>
 
-              <Reveal delay={60}>
-                <Card padding="lg" className="resume-role-card">
-                  <div className="resume-role-card__head">
-                    <div>
-                      <h3 className="ds-text-h3 resume-role-card__title">UI/UX Designer</h3>
-                      <p className="ds-text-body-small resume-role-card__company">
-                        Thinkitive Technologies &middot; Pune, Maharashtra
-                      </p>
-                    </div>
-                    <span className="ds-text-label resume-role-card__timeline">Aug 2024 - Current</span>
+          <Reveal delay={60}>
+            <div className="resume-experience-card">
+              <div className="resume-experience-card__header">
+                <div>
+                  <h3 className="ds-text-h4 resume-experience-card__title">UI/UX Designer</h3>
+                  <p className="ds-text-body-small resume-experience-card__company">
+                    Thinkitive Technologies &middot; Pune, Maharashtra
+                  </p>
+                </div>
+                <span className="ds-text-caption resume-experience-card__timeline">Aug 2024 - Current</span>
+              </div>
+
+              <div className="resume-experience-card__groups">
+                {EXPERIENCE_GROUPS.map((group) => (
+                  <div key={group.title} className="resume-experience-card__group">
+                    <h4 className="ds-text-label resume-experience-card__group-title">{group.title}</h4>
+                    <ul className="resume-experience-card__list ds-text-body">
+                      {group.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
                   </div>
-
-                  <div className="resume-role-card__groups">
-                    {EXPERIENCE.map((group) => (
-                      <div key={group.title} className="resume-role-card__group">
-                        <h4 className="ds-text-label resume-role-card__group-title">{group.title}</h4>
-                        <ul className="resume-role-card__list ds-text-body">
-                          {group.points.map((point) => (
-                            <li key={point}>{point}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </Card>
-              </Reveal>
-            </GridItem>
-
-            <GridItem span={4}>
-              <Reveal delay={100} className="resume-sidebar">
-                <Card padding="lg" className="resume-sidebar__card">
-                  <h4 className="ds-text-label">Education</h4>
-                  <p className="ds-text-body resume-sidebar__strong">{EDUCATION.degree}</p>
-                  <p className="ds-text-body-small resume-sidebar__muted">{EDUCATION.school}</p>
-                  <p className="ds-text-body-small resume-sidebar__muted">{EDUCATION.timeline}</p>
-                </Card>
-
-                <Card padding="lg" className="resume-sidebar__card">
-                  <h4 className="ds-text-label">Certifications</h4>
-                  <ul className="resume-sidebar__cert-list">
-                    {CERTIFICATIONS.map((cert) => (
-                      <li key={cert.title}>
-                        <p className="ds-text-body resume-sidebar__strong">{cert.title}</p>
-                        <p className="ds-text-body-small resume-sidebar__muted">{cert.issuer}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </Reveal>
-            </GridItem>
-          </Grid>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </Container>
       </Section>
 
       <Section spacing="lg">
         <Container>
           <Reveal>
-            <SectionHeading eyebrow="Skills" heading="Skills & Tools" />
+            <SectionHeading eyebrow="Background" heading="Education & Certifications" className="resume-section-heading" />
           </Reveal>
 
-          <div className="resume-skills">
-            {SKILL_GROUPS.map((group, index) => (
-              <Reveal as="div" key={group.label} delay={index * 60} className="resume-skills__group">
-                <h4 className="ds-text-label resume-skills__label">{group.label}</h4>
-                <div className="resume-skills__badges">
-                  {group.skills.map((skill) => (
-                    <Badge key={skill} variant="outline">
-                      {skill}
-                    </Badge>
+          <div className="resume-info-grid">
+            <Reveal delay={60} as="div">
+              <Card padding="lg" className="resume-info-card">
+                <h4 className="ds-text-label resume-info-card__label">Education</h4>
+                <p className="ds-text-body resume-info-card__primary">{EDUCATION.degree}</p>
+                <p className="ds-text-body-small resume-info-card__muted">{EDUCATION.school}</p>
+                <p className="ds-text-body-small resume-info-card__muted">{EDUCATION.timeline}</p>
+              </Card>
+            </Reveal>
+
+            <Reveal delay={120} as="div">
+              <Card padding="lg" className="resume-info-card">
+                <h4 className="ds-text-label resume-info-card__label">Certifications</h4>
+                <ul className="resume-info-card__cert-list">
+                  {CERTIFICATIONS.map((cert) => (
+                    <li key={cert.title}>
+                      <p className="ds-text-body resume-info-card__primary">{cert.title}</p>
+                      <p className="ds-text-body-small resume-info-card__muted">{cert.issuer}</p>
+                    </li>
                   ))}
-                </div>
+                </ul>
+              </Card>
+            </Reveal>
+          </div>
+        </Container>
+      </Section>
+
+      <Section spacing="lg" background="surface">
+        <Container>
+          <Reveal>
+            <SectionHeading eyebrow="Skills" heading="Skills & Tools" className="resume-section-heading" />
+          </Reveal>
+
+          <div className="resume-skills-grid">
+            {SKILL_GROUPS.map((group, index) => (
+              <Reveal as="div" key={group.label} delay={index * 60}>
+                <Card padding="lg" className="resume-skills-card">
+                  <h4 className="ds-text-label resume-skills-card__label">{group.label}</h4>
+                  <div className="resume-skills-card__badges">
+                    {group.skills.map((skill) => (
+                      <Badge key={skill} variant="default">
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                </Card>
               </Reveal>
             ))}
           </div>
