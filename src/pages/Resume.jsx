@@ -74,7 +74,6 @@ const CERTIFICATIONS = [
   { title: 'Graphics + UI/UX', issuer: 'Creative Concept, Kothrud.' },
   { title: 'UI Kickstart Workshop', issuer: 'Growth School' },
   { title: 'Generative AI Workshop', issuer: 'Growth School' },
-  { title: 'Product Design', issuer: 'Growth School' },
 ]
 
 const DESIGN_SKILLS = [
