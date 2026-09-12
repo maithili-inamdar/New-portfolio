@@ -25,12 +25,13 @@ export const projects = [
   {
     id: 'clubcore',
     heading: 'ClubCore',
-    category: '[Add ClubCore category]',
-    description: '[Add a one-line description of ClubCore - problem, role, outcome.]',
+    category: 'Enterprise Golf Management Platform',
+    description:
+      'A product-wide UX/UI redesign focused on modernising an enterprise desktop application for golf clubs while preserving familiar daily workflows.',
     href: '/work/clubcore',
     image: {
-      src: null,
-      alt: 'ClubCore product preview',
+      src: '/images/projects/clubcore/07-event-calendar.png',
+      alt: 'ClubCore event calendar preview',
     },
   },
   {
