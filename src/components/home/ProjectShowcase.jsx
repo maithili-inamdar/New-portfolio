@@ -1,7 +1,11 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ImageFrame } from '../../design-system'
 import './ProjectShowcase.css'
+
+// How quickly the glow catches up to the cursor each frame - lower is
+// laggier/smoother, higher snaps closer to instant tracking.
+const EASE = 0.15
 
 /**
  * One project entry in Selected Work. The whole card is a link to the
@@ -10,17 +14,56 @@ import './ProjectShowcase.css'
  */
 function ProjectShowcase({ heading, category, description, href, image }) {
   const cardRef = useRef(null)
+  const target = useRef({ x: 0, y: 0 })
+  const current = useRef({ x: 0, y: 0 })
+  const rafId = useRef(null)
 
-  function handleMouseMove(event) {
+  useEffect(() => () => {
+    if (rafId.current) cancelAnimationFrame(rafId.current)
+  }, [])
+
+  function tick() {
     const card = cardRef.current
     if (!card) return
-    const rect = card.getBoundingClientRect()
-    card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
-    card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
+    current.current.x += (target.current.x - current.current.x) * EASE
+    current.current.y += (target.current.y - current.current.y) * EASE
+    card.style.setProperty('--spot-x', `${current.current.x}px`)
+    card.style.setProperty('--spot-y', `${current.current.y}px`)
+    rafId.current = requestAnimationFrame(tick)
+  }
+
+  function pointFromEvent(event) {
+    const rect = cardRef.current.getBoundingClientRect()
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top }
+  }
+
+  function handleMouseEnter(event) {
+    const point = pointFromEvent(event)
+    target.current = point
+    current.current = point
+    if (!rafId.current) rafId.current = requestAnimationFrame(tick)
+  }
+
+  function handleMouseMove(event) {
+    target.current = pointFromEvent(event)
+  }
+
+  function handleMouseLeave() {
+    if (rafId.current) {
+      cancelAnimationFrame(rafId.current)
+      rafId.current = null
+    }
   }
 
   return (
-    <Link ref={cardRef} onMouseMove={handleMouseMove} to={href} className="project-showcase">
+    <Link
+      ref={cardRef}
+      onMouseEnter={handleMouseEnter}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      to={href}
+      className="project-showcase"
+    >
       <div className="project-showcase__visual-wrap">
         <ImageFrame
           ratio="4:3"

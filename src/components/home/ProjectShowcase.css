@@ -99,9 +99,11 @@
   margin: 0;
 }
 
-/* The image is the part that visibly moves on hover, kept subtle. */
+/* The image is the part that visibly moves on hover, kept subtle. A
+   slower, gentler easing than the rest of the card's UI motion so the
+   zoom itself reads as smooth rather than snappy. */
 .project-showcase__image img {
-  transition: transform var(--ds-transition-normal) var(--ds-ease-standard);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-showcase:hover .project-showcase__image img,
