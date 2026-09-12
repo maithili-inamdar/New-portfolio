@@ -6,8 +6,8 @@ import './Navbar.css'
 // Placeholder labels - swap in real name/routes once page content exists.
 const NAV_LINKS = [
   { to: '/work', label: 'Work' },
-  { to: '/about', label: 'About' },
   { to: '/resume', label: 'Resume' },
+  { to: '/about', label: 'About' },
 ]
 
 const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
