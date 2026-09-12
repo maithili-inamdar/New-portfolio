@@ -8,6 +8,7 @@ import Home from './pages/Home.jsx'
 import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
+import Resume from './pages/Resume.jsx'
 import DesignSystemPreview from './design-system/DesignSystemPreview.jsx'
 import Envera from './projects/ProjectOne.jsx'
 import ClubCore from './projects/ProjectTwo.jsx'
@@ -35,6 +36,7 @@ function App() {
                   <Route path="/work/virtual-try-on" element={<VirtualTryOn />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/contact" element={<Contact />} />
+                  <Route path="/resume" element={<Resume />} />
                 </Routes>
               </PageTransition>
               <Footer />

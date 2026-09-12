@@ -1,0 +1,138 @@
+.resume-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-24);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.resume-header__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-12);
+  max-width: 60ch;
+}
+
+.resume-header__name {
+  color: var(--ds-color-text-primary);
+  margin: 0;
+}
+
+.resume-header__summary {
+  color: var(--ds-color-text-secondary);
+  margin: 0;
+}
+
+.resume-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-12);
+}
+
+.resume-header__meta {
+  margin-top: var(--ds-space-32);
+}
+
+.resume-role-card {
+  margin-top: var(--ds-space-32);
+}
+
+.resume-role-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-12);
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: var(--ds-space-16);
+  border-bottom: 1px solid var(--ds-color-border);
+}
+
+.resume-role-card__title {
+  color: var(--ds-color-text-primary);
+  margin: 0;
+}
+
+.resume-role-card__company {
+  color: var(--ds-color-text-secondary);
+  margin: var(--ds-space-4) 0 0;
+}
+
+.resume-role-card__timeline {
+  color: var(--ds-color-accent);
+}
+
+.resume-role-card__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-24);
+  margin-top: var(--ds-space-24);
+}
+
+.resume-role-card__group-title {
+  color: var(--ds-color-accent);
+  margin-bottom: var(--ds-space-8);
+}
+
+.resume-role-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-8);
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--ds-color-text-secondary);
+}
+
+.resume-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-24);
+}
+
+.resume-sidebar__card h4 {
+  margin-bottom: var(--ds-space-12);
+  color: var(--ds-color-accent);
+}
+
+.resume-sidebar__cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-sidebar__strong {
+  color: var(--ds-color-text-primary);
+  margin: 0;
+}
+
+.resume-sidebar__muted {
+  color: var(--ds-color-text-muted);
+  margin: var(--ds-space-4) 0 0;
+}
+
+.resume-skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-24);
+  margin-top: var(--ds-space-32);
+}
+
+.resume-skills__label {
+  color: var(--ds-color-accent);
+  margin-bottom: var(--ds-space-12);
+}
+
+.resume-skills__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-8);
+}
+
+@media (min-width: 640px) {
+  .resume-header {
+    flex-direction: row;
+    align-items: center;
+  }
+}
