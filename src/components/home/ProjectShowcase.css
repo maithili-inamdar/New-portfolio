@@ -1,19 +1,44 @@
 .project-showcase {
+  position: relative;
   background-color: var(--ds-color-surface);
   border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
   border-radius: var(--ds-radius-xl);
   padding: var(--ds-space-32);
   transition: transform var(--ds-transition-normal) var(--ds-ease-standard),
-    box-shadow var(--ds-transition-normal) var(--ds-ease-standard),
-    border-color var(--ds-transition-normal) var(--ds-ease-standard);
+    box-shadow var(--ds-transition-normal) var(--ds-ease-standard);
 }
 
 .project-showcase:hover,
 .project-showcase:focus-within {
   transform: translateY(-4px);
-  border-color: var(--ds-color-accent);
-  box-shadow: var(--ds-shadow-md), 0 0 0 1px var(--ds-color-accent),
-    0 20px 40px -16px color-mix(in srgb, var(--ds-color-accent) 45%, transparent);
+  box-shadow: var(--ds-shadow-md),
+    0 24px 48px -20px color-mix(in srgb, var(--ds-color-accent) 35%, transparent);
+}
+
+/* Gradient ring that follows the cursor, painted only along the
+   border (via mask-composite) rather than as a flat outline. */
+.project-showcase::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--ds-border-width-thick);
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--ds-color-accent),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--ds-transition-normal) var(--ds-ease-standard);
+  pointer-events: none;
+}
+
+.project-showcase:hover::before,
+.project-showcase:focus-within::before {
+  opacity: 1;
 }
 
 .project-showcase__info {

@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Grid, GridItem, ImageFrame, TextLink, Badge } from '../../design-system'
 import './ProjectShowcase.css'
 
@@ -8,6 +9,16 @@ import './ProjectShowcase.css'
  *   (side-by-side split, smaller footprint)
  */
 function ProjectShowcase({ layout, number, name, category, title, description, tags, ctaLabel, href, image }) {
+  const cardRef = useRef(null)
+
+  function handleMouseMove(event) {
+    const card = cardRef.current
+    if (!card) return
+    const rect = card.getBoundingClientRect()
+    card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
+    card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
+  }
+
   const info = (
     <div className="project-showcase__info">
       <p className="ds-text-label project-showcase__label">
@@ -43,7 +54,7 @@ function ProjectShowcase({ layout, number, name, category, title, description, t
 
   if (layout === 'compact') {
     return (
-      <article className="project-showcase project-showcase--compact">
+      <article ref={cardRef} onMouseMove={handleMouseMove} className="project-showcase project-showcase--compact">
         <Grid columns={12} gap="lg" className="project-showcase__grid">
           <GridItem span={6}>{info}</GridItem>
           <GridItem span={6}>{visual}</GridItem>
@@ -53,7 +64,7 @@ function ProjectShowcase({ layout, number, name, category, title, description, t
   }
 
   return (
-    <article className="project-showcase project-showcase--featured">
+    <article ref={cardRef} onMouseMove={handleMouseMove} className="project-showcase project-showcase--featured">
       {info}
       <div className="project-showcase__visual-wrap">{visual}</div>
     </article>
