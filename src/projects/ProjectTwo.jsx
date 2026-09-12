@@ -340,23 +340,20 @@ function ProjectTwo() {
                     caption="Before — UX audit of the Point of Sale interface, six usability issues identified"
                   />
                 </Reveal>
-                <div className="case-study__compare case-study__compare--three">
-                  {POS_ISSUES.map(({ label, friction, title, body, principle }) => (
-                    <div className="case-study__compare-col" key={title}>
-                      <p className="ds-text-label case-study__compare-label">
-                        {label} — {friction}
-                      </p>
-                      <p className="ds-text-body">
-                        <strong>{title}. </strong>
+                <Card padding="lg" className="case-study__callout">
+                  <ul className="case-study__list">
+                    {POS_ISSUES.map(({ label, friction, title, body, principle }) => (
+                      <li key={title}>
+                        <strong>
+                          {label} — {title} ({friction}).
+                        </strong>{' '}
                         {body}
-                      </p>
-                      <p className="ds-text-body-small case-study__source">
-                        <strong>UX principle: </strong>
-                        {principle}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                        <br />
+                        <span className="case-study__source">UX principle: {principle}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
 
                 <h3 className="ds-text-label case-study__compare-label">
                   Design decisions — six changes, zero workflow disruption
@@ -373,7 +370,9 @@ function ProjectTwo() {
                         <strong>
                           {tag} — {title}.
                         </strong>{' '}
-                        {why} <em>{benefit}</em>
+                        {why}
+                        <br />
+                        <span className="case-study__source">{benefit}</span>
                       </li>
                     ))}
                   </ul>
@@ -515,14 +514,14 @@ function ProjectTwo() {
                 <h3 className="ds-text-label case-study__compare-label">
                   Design principles — four ideas that guided every decision
                 </h3>
-                <div className="case-study__stats">
+                <ol className="case-study__list case-study__list--numbered">
                   {DESIGN_PRINCIPLES.map(({ title, body }) => (
-                    <div key={title}>
-                      <p className="ds-text-label case-study__stat-label">{title}</p>
-                      <p className="ds-text-body">{body}</p>
-                    </div>
+                    <li key={title}>
+                      <strong>{title}. </strong>
+                      {body}
+                    </li>
                   ))}
-                </div>
+                </ol>
               </Reveal>
 
               <Divider />
