@@ -163,8 +163,8 @@ function ProjectOne() {
                   ratio="4:3"
                   radius="lg"
                   fit="cover"
-                  src={`${ASSET_PATH}/03-provider-dashboard.png`}
-                  alt="WellQor Compass provider dashboard showing schedule, sessions and billable hours, and priority clinical alerts"
+                  src={`${ASSET_PATH}/envera.png`}
+                  alt="Envera banner"
                   className="case-study__cover"
                 />
               </Reveal>
