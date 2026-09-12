@@ -5,7 +5,6 @@ import './Navbar.css'
 
 // Placeholder labels - swap in real name/routes once page content exists.
 const NAV_LINKS = [
-  { to: '/work', label: 'Work' },
   { to: '/resume', label: 'Resume' },
   { to: '/about', label: 'About' },
 ]
