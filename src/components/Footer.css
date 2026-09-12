@@ -39,9 +39,10 @@
   display: flex;
   align-items: flex-start;
   gap: var(--ds-space-8);
-  font-family: 'Great Vibes', cursive;
-  font-size: 1.5rem;
-  line-height: 1.2;
+  font-family: 'Caveat', cursive;
+  font-size: 1.75rem;
+  font-weight: var(--ds-weight-medium);
+  line-height: 1.25;
   color: var(--ds-color-text-secondary);
   pointer-events: none;
   white-space: pre-line;
