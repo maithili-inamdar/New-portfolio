@@ -125,7 +125,7 @@ function Footer() {
             ))}
 
             <a href={RESUME_HREF} download className="site-footer__resume-link">
-              Resume
+              Download Resume
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
