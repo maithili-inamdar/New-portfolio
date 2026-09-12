@@ -1,9 +1,12 @@
 .project-showcase {
   position: relative;
+  display: block;
   background-color: var(--ds-color-surface);
   border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
-  border-radius: var(--ds-radius-xl);
-  padding: var(--ds-space-32);
+  border-radius: var(--ds-radius-lg);
+  padding: var(--ds-space-16);
+  text-decoration: none;
+  overflow: hidden;
   transition: transform var(--ds-transition-normal) var(--ds-ease-standard),
     box-shadow var(--ds-transition-normal) var(--ds-ease-standard);
 }
@@ -14,49 +17,89 @@
   box-shadow: var(--ds-shadow-md);
 }
 
+/* Cursor-tracking glow across the whole card: a soft interior blob
+   plus a matching ring painted only along the border. */
+.project-showcase::before,
+.project-showcase::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ds-transition-normal) var(--ds-ease-standard);
+}
+
+.project-showcase::before {
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--ds-color-accent) 45%, transparent),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+.project-showcase::after {
+  border-radius: inherit;
+  padding: var(--ds-border-width-thick);
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--ds-color-accent),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 1;
+}
+
+.project-showcase:hover::before,
+.project-showcase:focus-within::before,
+.project-showcase:hover::after,
+.project-showcase:focus-within::after {
+  opacity: 1;
+}
+
+.project-showcase__visual-wrap {
+  position: relative;
+  z-index: 2;
+  border-radius: var(--ds-radius-md);
+  overflow: hidden;
+}
+
 .project-showcase__info {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--ds-space-12);
+  gap: var(--ds-space-8);
+  margin-top: var(--ds-space-16);
 }
 
-.project-showcase__label {
-  color: var(--ds-color-text-secondary);
-}
-
-.project-showcase__number {
-  color: var(--ds-color-accent);
-  font-weight: var(--ds-weight-semibold);
+.project-showcase__header-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-8) var(--ds-space-16);
+  align-items: baseline;
+  justify-content: space-between;
 }
 
 .project-showcase__title {
   color: var(--ds-color-text-primary);
   margin: 0;
-  max-width: 42ch;
+}
+
+.project-showcase__category {
+  color: var(--ds-color-text-muted);
+  white-space: nowrap;
 }
 
 .project-showcase__description {
   color: var(--ds-color-text-secondary);
   margin: 0;
-  max-width: 60ch;
 }
 
-.project-showcase__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ds-space-8);
-  list-style: none;
-  margin: var(--ds-space-4) 0 0;
-  padding: 0;
-}
-
-.project-showcase__cta {
-  margin-top: var(--ds-space-8);
-}
-
-/* Whole project reacts on hover/focus, not just the image itself -
-   the image is the part that visibly moves, kept very subtle. */
+/* The image is the part that visibly moves on hover, kept subtle. */
 .project-showcase__image img {
   transition: transform var(--ds-transition-normal) var(--ds-ease-standard);
 }
@@ -66,63 +109,8 @@
   transform: scale(1.05);
 }
 
-.project-showcase__cta {
-  transition: transform var(--ds-transition-fast) var(--ds-ease-standard);
-}
-
-.project-showcase:hover .project-showcase__cta,
-.project-showcase:focus-within .project-showcase__cta {
-  transform: translateX(4px);
-}
-
-.project-showcase--featured .project-showcase__visual-wrap {
-  margin-top: var(--ds-space-32);
-}
-
-.project-showcase__visual-wrap {
-  position: relative;
-  border-radius: var(--ds-radius-lg);
-  overflow: hidden;
-}
-
-/* Cursor-tracking spotlight over the image, plus a fade at the
-   bottom so the image blends into the card's own background. */
-.project-showcase__visual-wrap::before,
-.project-showcase__visual-wrap::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.project-showcase__visual-wrap::before {
-  background: radial-gradient(
-    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in srgb, var(--ds-color-accent) 55%, transparent),
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-  opacity: 0;
-  transition: opacity var(--ds-transition-normal) var(--ds-ease-standard);
-  z-index: 1;
-}
-
-.project-showcase__visual-wrap::after {
-  background: linear-gradient(to bottom, transparent 55%, var(--ds-color-surface) 100%);
-  z-index: 1;
-}
-
-.project-showcase:hover .project-showcase__visual-wrap::before,
-.project-showcase:focus-within .project-showcase__visual-wrap::before {
-  opacity: 1;
-}
-
-.project-showcase--compact .project-showcase__grid {
-  align-items: center;
-}
-
 @media (min-width: 1024px) {
   .project-showcase {
-    padding: var(--ds-space-48);
+    padding: var(--ds-space-24);
   }
 }
