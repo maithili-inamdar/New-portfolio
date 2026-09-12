@@ -428,23 +428,6 @@ function ProjectTwo() {
                   </ul>
                 </Card>
 
-                <Reveal className="case-study__image-pair">
-                  <ImageFrame
-                    ratio="4:3"
-                    fit="contain"
-                    src={`${ASSET_PATH}/03-tee-sheet-before.png`}
-                    alt="Before redesign: dual-course Tee Sheet with an earlier product brand and dense, unstyled schedule grid"
-                    caption="Before — dual-course schedule view"
-                  />
-                  <ImageFrame
-                    ratio="4:3"
-                    fit="contain"
-                    src={`${ASSET_PATH}/04-tee-sheet-after.png`}
-                    alt="After redesign: ClubCore Tee Sheet with colour-coded block types, simplified filter tabs, and a cleaner dual-course layout"
-                    caption="After — redesigned Tee Sheet, v5.0"
-                  />
-                </Reveal>
-
                 <h3 className="ds-text-label case-study__compare-label">
                   Design decisions — five refinements, same familiar workflow
                 </h3>
@@ -460,6 +443,19 @@ function ProjectTwo() {
                     ))}
                   </ul>
                 </Card>
+
+                <h3 className="ds-text-label case-study__compare-label">
+                  The redesign — modernised, familiar, faster to use
+                </h3>
+                <Reveal>
+                  <ImageFrame
+                    ratio="16:9"
+                    fit="contain"
+                    src={`${ASSET_PATH}/04-tee-sheet-after.png`}
+                    alt="Redesigned ClubCore Tee Sheet with colour-coded block types, simplified filter tabs, and a cleaner dual-course layout"
+                    caption="Redesigned Tee Sheet, v5.0 — simplified filter tabs, inline reservation entry, colour-coded block types, and a cleaner dual-course layout"
+                  />
+                </Reveal>
 
                 <p className="ds-text-body">
                   <strong>More than a booking interface.</strong> The Tee Sheet functions as a
