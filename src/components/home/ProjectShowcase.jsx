@@ -1,69 +1,20 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ImageFrame } from '../../design-system'
 import './ProjectShowcase.css'
-
-// How quickly the glow catches up to the cursor each frame - lower is
-// laggier/smoother, higher snaps closer to instant tracking.
-const EASE = 0.15
 
 /**
  * One project entry in Selected Work. The whole card is a link to the
  * case study - kept intentionally minimal: image, name, domain, and a
  * one-line description.
+ *
+ * The cursor-tracking glow is driven from outside (SelectedWork sets
+ * --spot-x/--spot-y/--spot-opacity on the DOM node via `cardRef`) so
+ * cards near the pointer can light up together, not just the one
+ * directly underneath it.
  */
-function ProjectShowcase({ heading, category, description, href, image }) {
-  const cardRef = useRef(null)
-  const target = useRef({ x: 0, y: 0 })
-  const current = useRef({ x: 0, y: 0 })
-  const rafId = useRef(null)
-
-  useEffect(() => () => {
-    if (rafId.current) cancelAnimationFrame(rafId.current)
-  }, [])
-
-  function tick() {
-    const card = cardRef.current
-    if (!card) return
-    current.current.x += (target.current.x - current.current.x) * EASE
-    current.current.y += (target.current.y - current.current.y) * EASE
-    card.style.setProperty('--spot-x', `${current.current.x}px`)
-    card.style.setProperty('--spot-y', `${current.current.y}px`)
-    rafId.current = requestAnimationFrame(tick)
-  }
-
-  function pointFromEvent(event) {
-    const rect = cardRef.current.getBoundingClientRect()
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top }
-  }
-
-  function handleMouseEnter(event) {
-    const point = pointFromEvent(event)
-    target.current = point
-    current.current = point
-    if (!rafId.current) rafId.current = requestAnimationFrame(tick)
-  }
-
-  function handleMouseMove(event) {
-    target.current = pointFromEvent(event)
-  }
-
-  function handleMouseLeave() {
-    if (rafId.current) {
-      cancelAnimationFrame(rafId.current)
-      rafId.current = null
-    }
-  }
-
+function ProjectShowcase({ heading, category, description, href, image, cardRef }) {
   return (
-    <Link
-      ref={cardRef}
-      onMouseEnter={handleMouseEnter}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      to={href}
-      className="project-showcase"
-    >
+    <Link ref={cardRef} to={href} className="project-showcase">
       <div className="project-showcase__visual-wrap">
         <ImageFrame
           ratio="16:9"

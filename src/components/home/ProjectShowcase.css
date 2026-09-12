@@ -24,9 +24,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0;
+  opacity: var(--spot-opacity, 0);
   pointer-events: none;
-  transition: opacity var(--ds-transition-normal) var(--ds-ease-standard);
 }
 
 .project-showcase::before {
@@ -53,9 +52,9 @@
   z-index: 1;
 }
 
-.project-showcase:hover::before,
+/* Keyboard focus doesn't fire the pointer-driven glow, so give it an
+   explicit fallback. */
 .project-showcase:focus-within::before,
-.project-showcase:hover::after,
 .project-showcase:focus-within::after {
   opacity: 0.6;
 }
