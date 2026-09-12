@@ -100,7 +100,7 @@ function Footer() {
               <span className="site-footer__note-icon">
                 <ArrowIcon />
               </span>
-              {'Good design brings\npeople closer'}
+              {"Simple isn't the starting point.\nIt's the result."}
             </span>
 
             <span className="site-footer__note site-footer__note--right" aria-hidden="true">
