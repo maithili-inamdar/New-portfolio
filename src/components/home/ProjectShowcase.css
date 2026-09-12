@@ -31,7 +31,7 @@
 
 .project-showcase::before {
   background: radial-gradient(
-    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    440px circle at var(--spot-x, 50%) var(--spot-y, 50%),
     color-mix(in srgb, var(--ds-color-accent) 22%, transparent),
     transparent 70%
   );
@@ -43,7 +43,7 @@
   border-radius: inherit;
   padding: var(--ds-border-width-thick);
   background: radial-gradient(
-    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    440px circle at var(--spot-x, 50%) var(--spot-y, 50%),
     color-mix(in srgb, var(--ds-color-accent) 70%, transparent),
     transparent 70%
   );
