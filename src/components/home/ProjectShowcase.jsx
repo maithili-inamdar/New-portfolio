@@ -9,14 +9,14 @@ import './ProjectShowcase.css'
  *   (side-by-side split, smaller footprint)
  */
 function ProjectShowcase({ layout, number, name, category, title, description, tags, ctaLabel, href, image }) {
-  const cardRef = useRef(null)
+  const visualRef = useRef(null)
 
-  function handleMouseMove(event) {
-    const card = cardRef.current
-    if (!card) return
-    const rect = card.getBoundingClientRect()
-    card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
-    card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
+  function handleVisualMouseMove(event) {
+    const wrap = visualRef.current
+    if (!wrap) return
+    const rect = wrap.getBoundingClientRect()
+    wrap.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
+    wrap.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
   }
 
   const info = (
@@ -52,21 +52,27 @@ function ProjectShowcase({ layout, number, name, category, title, description, t
     />
   )
 
+  const visualWrap = (
+    <div ref={visualRef} onMouseMove={handleVisualMouseMove} className="project-showcase__visual-wrap">
+      {visual}
+    </div>
+  )
+
   if (layout === 'compact') {
     return (
-      <article ref={cardRef} onMouseMove={handleMouseMove} className="project-showcase project-showcase--compact">
+      <article className="project-showcase project-showcase--compact">
         <Grid columns={12} gap="lg" className="project-showcase__grid">
           <GridItem span={6}>{info}</GridItem>
-          <GridItem span={6}>{visual}</GridItem>
+          <GridItem span={6}>{visualWrap}</GridItem>
         </Grid>
       </article>
     )
   }
 
   return (
-    <article ref={cardRef} onMouseMove={handleMouseMove} className="project-showcase project-showcase--featured">
+    <article className="project-showcase project-showcase--featured">
       {info}
-      <div className="project-showcase__visual-wrap">{visual}</div>
+      {visualWrap}
     </article>
   )
 }

@@ -11,34 +11,7 @@
 .project-showcase:hover,
 .project-showcase:focus-within {
   transform: translateY(-4px);
-  box-shadow: var(--ds-shadow-md),
-    0 24px 48px -20px color-mix(in srgb, var(--ds-color-accent) 35%, transparent);
-}
-
-/* Gradient ring that follows the cursor, painted only along the
-   border (via mask-composite) rather than as a flat outline. */
-.project-showcase::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: var(--ds-border-width-thick);
-  background: radial-gradient(
-    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    var(--ds-color-accent),
-    transparent 70%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity var(--ds-transition-normal) var(--ds-ease-standard);
-  pointer-events: none;
-}
-
-.project-showcase:hover::before,
-.project-showcase:focus-within::before {
-  opacity: 1;
+  box-shadow: var(--ds-shadow-md);
 }
 
 .project-showcase__info {
@@ -104,6 +77,44 @@
 
 .project-showcase--featured .project-showcase__visual-wrap {
   margin-top: var(--ds-space-32);
+}
+
+.project-showcase__visual-wrap {
+  position: relative;
+  border-radius: var(--ds-radius-lg);
+  overflow: hidden;
+}
+
+/* Cursor-tracking spotlight over the image, plus a fade at the
+   bottom so the image blends into the card's own background. */
+.project-showcase__visual-wrap::before,
+.project-showcase__visual-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.project-showcase__visual-wrap::before {
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--ds-color-accent) 55%, transparent),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity var(--ds-transition-normal) var(--ds-ease-standard);
+  z-index: 1;
+}
+
+.project-showcase__visual-wrap::after {
+  background: linear-gradient(to bottom, transparent 55%, var(--ds-color-surface) 100%);
+  z-index: 1;
+}
+
+.project-showcase:hover .project-showcase__visual-wrap::before,
+.project-showcase:focus-within .project-showcase__visual-wrap::before {
+  opacity: 1;
 }
 
 .project-showcase--compact .project-showcase__grid {
