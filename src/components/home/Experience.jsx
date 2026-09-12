@@ -26,7 +26,6 @@ function Experience() {
           <SectionHeading
             align="center"
             eyebrow="Experience"
-            heading="Where I've been building"
             className="experience__heading"
           />
 
