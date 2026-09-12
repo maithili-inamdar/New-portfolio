@@ -66,7 +66,7 @@ function ProjectShowcase({ heading, category, description, href, image }) {
     >
       <div className="project-showcase__visual-wrap">
         <ImageFrame
-          ratio="4:3"
+          ratio="16:9"
           radius="lg"
           fit="cover"
           src={image.src}
