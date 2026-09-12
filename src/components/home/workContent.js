@@ -18,8 +18,8 @@ export const projects = [
       'A 0→1 EHR and care platform for individual and couples therapy, spanning admin, provider (WellQor Compass), and patient experiences on one connected system.',
     href: '/work/envera',
     image: {
-      src: '/images/projects/envera-health/03-provider-dashboard.png',
-      alt: 'WellQor Compass provider dashboard preview',
+      src: '/images/projects/envera-health/envera.png',
+      alt: 'Envera banner',
     },
   },
   {
