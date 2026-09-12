@@ -298,9 +298,9 @@ function ProjectOne() {
                   <ImageFrame
                     ratio="21:4"
                     fit="contain"
-                    src={`${ASSET_PATH}/01-availability-search.png`}
-                    alt="Availability search flow: search criteria, availability results across clinicians and days, editable search criteria drawer, and a confirmed appointment slot"
-                    caption="Search criteria → availability results across clinicians and days → an editable search → a bookable slot"
+                    src={`${ASSET_PATH}/Availability-search.png`}
+                    alt="Availability search flow: availability results across clinicians and days, an availability options panel for booking a slot, and an editable search criteria drawer"
+                    caption="Availability results across clinicians and days → bookable options → an editable search"
                   />
                 </Reveal>
                 <p className="ds-text-body">
