@@ -7,7 +7,6 @@ import './Navbar.css'
 const NAV_LINKS = [
   { to: '/work', label: 'Work' },
   { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
   { to: '/resume', label: 'Resume' },
 ]
 
