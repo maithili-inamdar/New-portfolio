@@ -1,0 +1,65 @@
+/*
+  Shared cursor-tracking glow for every clickable element. Pair with
+  useSpotlight.js: the element needs "position: relative" (set here),
+  the "ds-spotlight" class, and the hook's ref + onMouseMove handler.
+*/
+.ds-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.ds-spotlight::before,
+.ds-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ds-transition-normal) var(--ds-ease-standard);
+}
+
+.ds-spotlight::before {
+  background: radial-gradient(
+    180px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--ds-color-accent) 30%, transparent),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+.ds-spotlight::after {
+  border-radius: inherit;
+  padding: var(--ds-border-width-thick);
+  background: radial-gradient(
+    180px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--ds-color-accent) 70%, transparent),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 1;
+}
+
+.ds-spotlight:hover::before,
+.ds-spotlight:focus-visible::before,
+.ds-spotlight:hover::after,
+.ds-spotlight:focus-visible::after {
+  opacity: 0.6;
+}
+
+/* Keep the element's own content above the glow layers - covers
+   elements whose children are already real nodes (e.g. a Card's
+   markup). Elements whose content is bare text (buttons, links) wrap
+   it in .ds-spotlight__content instead, since this selector can't
+   target a text node. */
+.ds-spotlight > * {
+  position: relative;
+  z-index: 2;
+}
+
+.ds-spotlight__content {
+  position: relative;
+  z-index: 2;
+}

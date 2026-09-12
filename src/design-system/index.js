@@ -3,6 +3,7 @@
 // utility classes, since the components rely on them.
 import './tokens.css'
 import './typography.css'
+import './spotlight.css'
 import './components/Tooltip.css'
 
 export { default as Container } from './components/Container.jsx'
@@ -20,3 +21,4 @@ export { default as MetaRow } from './components/MetaRow.jsx'
 export { default as CaseStudyNav } from './components/CaseStudyNav.jsx'
 export { default as ThemeToggle } from './components/ThemeToggle.jsx'
 export { default as useTheme } from './useTheme.js'
+export { default as useSpotlight } from './useSpotlight.js'

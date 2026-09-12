@@ -1,3 +1,4 @@
+import useSpotlight from '../useSpotlight.js'
 import './Button.css'
 
 /**
@@ -15,19 +16,27 @@ function Button({
   className = '',
   ...rest
 }) {
-  const classes = `ds-btn ds-btn--${variant} ds-btn--${size} ${className}`
+  const spotlight = useSpotlight()
+  const classes = `ds-btn ds-btn--${variant} ds-btn--${size} ds-spotlight ${className}`
 
   if (href && !disabled) {
     return (
-      <a href={href} className={classes} {...rest}>
-        {children}
+      <a ref={spotlight.ref} onMouseMove={spotlight.onMouseMove} href={href} className={classes} {...rest}>
+        <span className="ds-spotlight__content">{children}</span>
       </a>
     )
   }
 
   return (
-    <button type={type} className={classes} disabled={disabled} {...rest}>
-      {children}
+    <button
+      ref={spotlight.ref}
+      onMouseMove={spotlight.onMouseMove}
+      type={type}
+      className={classes}
+      disabled={disabled}
+      {...rest}
+    >
+      <span className="ds-spotlight__content">{children}</span>
     </button>
   )
 }

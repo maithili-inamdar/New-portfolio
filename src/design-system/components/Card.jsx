@@ -1,3 +1,4 @@
+import useSpotlight from '../useSpotlight.js'
 import './Card.css'
 
 /**
@@ -14,9 +15,17 @@ function Card({
   className = '',
   ...rest
 }) {
+  const spotlight = useSpotlight()
+  const interactiveProps = interactive
+    ? { ref: spotlight.ref, onMouseMove: spotlight.onMouseMove }
+    : {}
+
   return (
     <As
-      className={`ds-card ds-card--padding-${padding} ${interactive ? 'ds-card--interactive' : ''} ${className}`}
+      className={`ds-card ds-card--padding-${padding} ${
+        interactive ? 'ds-card--interactive ds-spotlight' : ''
+      } ${className}`}
+      {...interactiveProps}
       {...rest}
     >
       {children}

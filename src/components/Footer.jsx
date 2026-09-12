@@ -1,4 +1,4 @@
-import { Container, Section, SectionHeading, Divider } from '../design-system'
+import { Container, Section, SectionHeading, Divider, useSpotlight } from '../design-system'
 import './Footer.css'
 
 const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
@@ -68,6 +68,16 @@ function ArrowIcon() {
   )
 }
 
+function SpotlightLink({ children, className = '', ...rest }) {
+  const spotlight = useSpotlight()
+
+  return (
+    <a ref={spotlight.ref} onMouseMove={spotlight.onMouseMove} className={`ds-spotlight ${className}`} {...rest}>
+      <span className="ds-spotlight__content">{children}</span>
+    </a>
+  )
+}
+
 function ScribbleIcon() {
   return (
     <svg width="24" height="40" viewBox="0 0 24 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -124,19 +134,19 @@ function Footer() {
               </a>
             ))}
 
-            <a href={RESUME_HREF} download className="site-footer__resume-link">
+            <SpotlightLink href={RESUME_HREF} download className="site-footer__resume-link">
               Download Resume
               <span aria-hidden="true">&rarr;</span>
-            </a>
+            </SpotlightLink>
           </div>
 
           <Divider className="site-footer__divider" />
 
           <div className="site-footer__bottom">
             <div>
-              <a href="/" className="site-footer__brand">
+              <SpotlightLink href="/" className="site-footer__brand">
                 Maithili
-              </a>
+              </SpotlightLink>
               <p className="ds-text-body-small site-footer__tagline">
                 Product Designer &middot; Building better digital experiences
               </p>
@@ -144,9 +154,9 @@ function Footer() {
 
             <nav className="site-footer__bottom-links" aria-label="Footer">
               {FOOTER_NAV_LINKS.map((link) => (
-                <a key={link.to} href={link.to} className="ds-text-body-small">
+                <SpotlightLink key={link.to} href={link.to} className="ds-text-body-small">
                   {link.label}
-                </a>
+                </SpotlightLink>
               ))}
             </nav>
 
