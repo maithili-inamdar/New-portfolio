@@ -111,6 +111,7 @@
 .case-study__compare {
   display: grid;
   grid-template-columns: 1fr;
+  background-color: var(--ds-color-surface);
   border: var(--ds-border-width) solid var(--ds-color-border);
   border-radius: var(--ds-radius-lg);
   overflow: hidden;
@@ -158,6 +159,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--ds-space-24);
+  background-color: var(--ds-color-surface);
   border: var(--ds-border-width) solid var(--ds-color-border);
   border-radius: var(--ds-radius-lg);
   padding: var(--ds-space-24);
