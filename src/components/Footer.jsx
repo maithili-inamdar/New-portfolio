@@ -59,15 +59,6 @@ const FOOTER_NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ]
 
-function ArrowIcon() {
-  return (
-    <svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M2 4c8 2 20 4 26 12" />
-      <path d="M22 16l6 0 0-6" />
-    </svg>
-  )
-}
-
 function SpotlightLink({ children, className = '', ...rest }) {
   const spotlight = useSpotlight()
 
@@ -96,13 +87,6 @@ function Footer() {
       <Container>
         <div className="site-footer__inner">
           <div className="site-footer__hero">
-            <span className="site-footer__note site-footer__note--left" aria-hidden="true">
-              <span className="site-footer__note-icon">
-                <ArrowIcon />
-              </span>
-              {"Simple isn't the starting point.\nIt's the result."}
-            </span>
-
             <span className="site-footer__note site-footer__note--right" aria-hidden="true">
               <span className="site-footer__note-icon">
                 <ScribbleIcon />

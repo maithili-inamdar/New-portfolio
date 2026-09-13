@@ -48,12 +48,6 @@
   white-space: pre-line;
 }
 
-.site-footer__note--left {
-  top: 0;
-  left: 0;
-  transform: rotate(-4deg);
-}
-
 .site-footer__note--right {
   bottom: 0;
   right: 0;
