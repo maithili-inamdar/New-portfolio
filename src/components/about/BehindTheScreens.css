@@ -1,44 +1,29 @@
-.behind-the-screens__list {
-  display: flex;
-  flex-direction: column;
-  margin-top: var(--ds-space-64);
+.behind-the-screens__grid {
+  margin-top: var(--ds-space-32);
+}
+
+.behind-the-screens__reveal {
+  height: 100%;
 }
 
 .behind-the-screens__item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ds-space-24);
-  padding: var(--ds-space-32) 0;
-  border-top: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
-  transition: gap var(--ds-transition-normal) var(--ds-ease-standard);
-}
-
-.behind-the-screens__item:first-child {
-  border-top: none;
-  padding-top: 0;
-}
-
-.behind-the-screens__item:hover {
-  gap: var(--ds-space-32);
-}
-
-.behind-the-screens__index {
-  flex: 0 0 auto;
-  width: 2.5ch;
-  color: var(--ds-color-accent);
-  font-variant-numeric: tabular-nums;
-  transition: color var(--ds-transition-normal) var(--ds-ease-standard);
-}
-
-.behind-the-screens__item:hover .behind-the-screens__index {
-  color: var(--ds-color-text-primary);
-}
-
-.behind-the-screens__content {
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-8);
-  max-width: 60ch;
+  transition: box-shadow var(--ds-transition-normal) var(--ds-ease-standard),
+    border-color var(--ds-transition-normal) var(--ds-ease-standard),
+    transform var(--ds-transition-normal) var(--ds-ease-standard);
+}
+
+.behind-the-screens__item:hover {
+  border-color: var(--ds-color-text-muted);
+  box-shadow: var(--ds-shadow-sm);
+  transform: translateY(-2px);
+}
+
+.behind-the-screens__index {
+  color: var(--ds-color-accent);
 }
 
 .behind-the-screens__title {
@@ -51,27 +36,8 @@
   margin: 0;
 }
 
-@media (min-width: 640px) {
-  .behind-the-screens__item {
-    gap: var(--ds-space-48);
-  }
-
-  .behind-the-screens__item:hover {
-    gap: var(--ds-space-56);
-  }
-
-  .behind-the-screens__index {
-    width: 4ch;
-  }
-
-  .behind-the-screens__content {
-    flex-direction: row;
-    align-items: baseline;
-    gap: var(--ds-space-48);
-  }
-
-  .behind-the-screens__title {
-    flex: 0 0 auto;
-    width: 22ch;
+@media (min-width: 640px) and (max-width: 1023px) {
+  .behind-the-screens__grid .ds-grid-item {
+    grid-column: span 4;
   }
 }

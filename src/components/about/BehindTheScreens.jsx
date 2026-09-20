@@ -1,4 +1,4 @@
-import { Section, Container, SectionHeading } from '../../design-system'
+import { Section, Container, SectionHeading, Grid, GridItem, Card } from '../../design-system'
 import Reveal from '../Reveal.jsx'
 import './BehindTheScreens.css'
 
@@ -31,7 +31,7 @@ const ITEMS = [
 
 function BehindTheScreens() {
   return (
-    <Section spacing="lg" className="behind-the-screens">
+    <Section spacing="sm" className="behind-the-screens">
       <Container>
         <Reveal>
           <SectionHeading
@@ -41,19 +41,21 @@ function BehindTheScreens() {
           />
         </Reveal>
 
-        <div className="behind-the-screens__list">
+        <Grid columns={6} gap="md" className="behind-the-screens__grid">
           {ITEMS.map((item, index) => (
-            <Reveal as="div" key={item.title} delay={index * 60} className="behind-the-screens__item">
-              <span className="behind-the-screens__index ds-text-h2" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <div className="behind-the-screens__content">
-                <h3 className="ds-text-h3 behind-the-screens__title">{item.title}</h3>
-                <p className="ds-text-body behind-the-screens__body">{item.body}</p>
-              </div>
-            </Reveal>
+            <GridItem span={2} key={item.title}>
+              <Reveal as="div" delay={index * 60} className="behind-the-screens__reveal">
+                <Card padding="md" className="behind-the-screens__item">
+                  <span className="behind-the-screens__index ds-text-label" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="ds-text-h4 behind-the-screens__title">{item.title}</h3>
+                  <p className="ds-text-body-small behind-the-screens__body">{item.body}</p>
+                </Card>
+              </Reveal>
+            </GridItem>
           ))}
-        </div>
+        </Grid>
       </Container>
     </Section>
   )
