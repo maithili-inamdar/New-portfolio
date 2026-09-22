@@ -12,6 +12,8 @@ const NAV_LINKS = [
 
 const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
 
+const BRAND_NAME = 'Maithili'
+
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -37,7 +39,15 @@ function Navbar() {
         <div className="site-navbar__bar">
           <div className="site-navbar__brand-group">
             <NavLink to="/" end className="site-navbar__brand ds-text-nav" onClick={closeMenu}>
-              Maithili
+              {BRAND_NAME.split('').map((char, index) => (
+                <span
+                  key={`${char}-${index}`}
+                  className="site-navbar__brand-letter"
+                  style={{ '--letter-index': index }}
+                >
+                  {char}
+                </span>
+              ))}
             </NavLink>
           </div>
 
