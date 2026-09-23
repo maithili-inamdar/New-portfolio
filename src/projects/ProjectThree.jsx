@@ -11,6 +11,7 @@ import {
   TextLink,
 } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
+import NextProjects from './NextProjects.jsx'
 import './CaseStudy.css'
 
 const ASSET_PATH = '/images/projects/virtual-try-on'
@@ -336,6 +337,7 @@ function ProjectThree() {
           </Grid>
         </Container>
       </Section>
+      <NextProjects currentId="virtual-try-on" />
     </article>
   )
 }

@@ -10,6 +10,7 @@ import {
   CaseStudyNav,
 } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
+import NextProjects from './NextProjects.jsx'
 import './CaseStudy.css'
 
 const ASSET_PATH = '/images/projects/clubcore'
@@ -537,6 +538,7 @@ function ProjectTwo() {
           </Grid>
         </Container>
       </Section>
+      <NextProjects currentId="clubcore" />
     </article>
   )
 }
