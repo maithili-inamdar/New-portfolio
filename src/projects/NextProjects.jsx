@@ -24,20 +24,18 @@ function NextProjects({ currentId }) {
             <Reveal key={project.id} delay={index * 80}>
               <Link to={project.href} className="next-projects__card">
                 <ImageFrame
-                  ratio="16:9"
+                  ratio="1:1"
                   src={project.image.src}
                   alt={project.image.alt}
                   className="next-projects__image"
                 />
                 <div className="next-projects__meta">
-                  <div>
-                    <span className="ds-text-caption next-projects__category">{project.category}</span>
-                    <h3 className="ds-text-h4 next-projects__title">{project.heading}</h3>
-                  </div>
-                  <span className="next-projects__arrow" aria-hidden="true">
-                    →
-                  </span>
+                  <span className="ds-text-caption next-projects__category">{project.category}</span>
+                  <h3 className="ds-text-h4 next-projects__title">{project.heading}</h3>
                 </div>
+                <span className="next-projects__arrow" aria-hidden="true">
+                  →
+                </span>
               </Link>
             </Reveal>
           ))}
