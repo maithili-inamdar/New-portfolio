@@ -9,7 +9,9 @@ export const selectedWorkIntro = {
     'From building complex enterprise products from the ground up to creating focused product experiences.',
 }
 
-export const projects = [
+// Set hidden: true to keep a project's content but leave it out of the
+// home page and "Next up" listings.
+const allProjects = [
   {
     id: 'envera',
     heading: 'Behavioral Health EHR',
@@ -41,6 +43,7 @@ export const projects = [
     description:
       'A ground-up rebuild of a doorstep valet service platform - 5 web portals and 4 mobile apps connecting operators, field staff, property managers, and residents.',
     href: '/work/valet-loop',
+    hidden: true,
     image: {
       src: '',
       alt: 'Valet Loop web dashboard and mobile app preview',
@@ -58,3 +61,5 @@ export const projects = [
     },
   },
 ]
+
+export const projects = allProjects.filter((project) => !project.hidden)
