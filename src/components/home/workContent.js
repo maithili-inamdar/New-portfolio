@@ -43,7 +43,6 @@ const allProjects = [
     description:
       'A ground-up rebuild of a doorstep valet service platform - 5 web portals and 4 mobile apps connecting operators, field staff, property managers, and residents.',
     href: '/work/valet-loop',
-    hidden: true,
     image: {
       src: '',
       alt: 'Valet Loop web dashboard and mobile app preview',
