@@ -26,8 +26,8 @@ const allProjects = [
   },
   {
     id: 'clubcore',
-    heading: 'ClubCore',
-    category: 'Enterprise Golf Management Platform',
+    heading: 'Enterprise Golf Management Platform',
+    category: 'Sports & Leisure',
     description:
       'A product-wide UX/UI redesign focused on modernising an enterprise desktop application for golf clubs while preserving familiar daily workflows.',
     href: '/work/clubcore',
@@ -38,8 +38,8 @@ const allProjects = [
   },
   {
     id: 'valet-loop',
-    heading: 'Valet Loop',
-    category: 'Field Service Management · Web + Mobile',
+    heading: 'Field Service Management',
+    category: 'Property Services',
     description:
       'A multi-role field-service ecosystem connecting service operations, field workers, HR, client teams and residents across web and mobile.',
     href: '/work/valet-loop',
