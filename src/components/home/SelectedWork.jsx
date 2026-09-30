@@ -6,7 +6,7 @@ import { selectedWorkIntro, projects } from './workContent.js'
 import './SelectedWork.css'
 
 // How many projects show before "Show more" reveals the rest.
-const VISIBLE_COUNT = 2
+const VISIBLE_COUNT = 3
 
 // How quickly each card's glow eases toward its target each frame.
 const EASE = 0.15

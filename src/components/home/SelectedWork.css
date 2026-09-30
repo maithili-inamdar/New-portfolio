@@ -10,8 +10,8 @@
 
 @media (min-width: 1024px) {
   .home-selected-work__list {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--ds-space-48);
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--ds-space-32);
   }
 }
 
