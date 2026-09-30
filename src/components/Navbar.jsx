@@ -3,11 +3,53 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { Container, Button, IconButton, ThemeToggle, Badge } from '../design-system'
 import './Navbar.css'
 
+// Inline stroke icons (24px grid) so the navbar has no icon-library dependency.
+const ICON_PATHS = {
+  home: (
+    <>
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+    </>
+  ),
+  resume: (
+    <>
+      <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
+      <path d="M14 3v5h5" />
+      <path d="M9 13h6M9 17h4" />
+    </>
+  ),
+  about: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
+}
+
+function NavIcon({ name }) {
+  return (
+    <svg
+      className={`site-navbar__icon site-navbar__icon--${name}`}
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {ICON_PATHS[name]}
+    </svg>
+  )
+}
+
 // Placeholder labels - swap in real name/routes once page content exists.
 const NAV_LINKS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/resume', label: 'Resume' },
-  { to: '/about', label: 'About' },
+  { to: '/', label: 'Home', icon: 'home', end: true },
+  { to: '/resume', label: 'Resume', icon: 'resume' },
+  { to: '/about', label: 'About', icon: 'about' },
 ]
 
 const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
@@ -125,6 +167,7 @@ function Navbar() {
                     `site-navbar__link ds-text-nav ${isActive ? 'site-navbar__link--active' : ''}`
                   }
                 >
+                  <NavIcon name={link.icon} />
                   <RollingLabel>{link.label}</RollingLabel>
                 </NavLink>
               ))}
@@ -195,6 +238,7 @@ function Navbar() {
                   `site-navbar__mobile-link ds-text-nav ${isActive ? 'site-navbar__mobile-link--active' : ''}`
                 }
               >
+                <NavIcon name={link.icon} />
                 {link.label}
               </NavLink>
             ))}
