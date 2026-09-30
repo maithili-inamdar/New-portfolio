@@ -4,7 +4,6 @@ import Footer from './components/Footer.jsx'
 import PageTransition from './components/PageTransition.jsx'
 import GridBackground from './components/GridBackground.jsx'
 import ScrollBlur from './components/ScrollBlur.jsx'
-import ContextualCursor from './components/ContextualCursor.jsx'
 import Home from './pages/Home.jsx'
 import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
@@ -20,7 +19,6 @@ function App() {
   return (
     <BrowserRouter>
       <GridBackground />
-      <ContextualCursor />
       <Routes>
         {/* Internal-only: component-library review, not linked from the site nav */}
         <Route path="/design-system" element={<DesignSystemPreview />} />

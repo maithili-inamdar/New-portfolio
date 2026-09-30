@@ -14,7 +14,7 @@ import './ProjectShowcase.css'
  */
 function ProjectShowcase({ heading, category, description, href, image, cardRef }) {
   return (
-    <Link ref={cardRef} to={href} className="project-showcase" data-cursor="view">
+    <Link ref={cardRef} to={href} className="project-showcase">
       <div className="project-showcase__visual-wrap">
         <ImageFrame
           ratio="16:9"
