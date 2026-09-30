@@ -13,9 +13,10 @@ import Reveal from '../components/Reveal.jsx'
 import NextProjects from './NextProjects.jsx'
 import './CaseStudy.css'
 
-// No Valet Loop visuals exist in the repo yet - ImageFrame renders a
-// neutral placeholder block wherever src is omitted. Drop files into
+// Only the hero visual exists so far - ImageFrame renders a neutral
+// placeholder block wherever src is omitted. Drop files into
 // /images/projects/valet-loop and add src props when they're ready.
+const ASSET_PATH = '/images/projects/valet-loop'
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
@@ -227,10 +228,11 @@ function ValetLoop() {
             <GridItem span={6} className="case-study__hero-image">
               <Reveal>
                 <ImageFrame
-                  ratio="4:3"
+                  ratio="2:1"
                   radius="lg"
                   fit="cover"
-                  alt="Valet Loop desktop screen paired with a mobile screen"
+                  src={`${ASSET_PATH}/01-hero.png`}
+                  alt="Valet Loop dashboard on desktop alongside mobile service screens, with the platform's user roles from Super Admin to Resident"
                   className="case-study__cover"
                 />
               </Reveal>
