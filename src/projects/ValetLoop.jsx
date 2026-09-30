@@ -83,7 +83,7 @@ const PROCESS = [
   'Translate those workflows into information architecture and navigation.',
   'Design role-specific experiences for web and mobile.',
   'Define reusable interaction and UI patterns across the product.',
-  'Iterate on flows and interfaces based on project feedback and implementation constraints.',
+  'Iterate on flows and interfaces based on feedback from the business owner.',
 ]
 
 const WORKFLOW = [
@@ -566,16 +566,17 @@ function ValetLoop() {
               <Divider />
 
               <Reveal as="section" id="collaboration" className="case-study__section">
-                <h2 className="ds-text-h3">Designing within a product team</h2>
+                <h2 className="ds-text-h3">Designing with the business</h2>
                 <p className="ds-text-body">
-                  The product required collaboration across product, engineering and business
-                  stakeholders because many UX decisions were connected to permissions,
-                  operational rules and implementation constraints.
+                  I worked alongside one other designer, in direct, ongoing conversation with the
+                  business owner - the primary source of truth for how the operation actually ran.
+                  Many UX decisions were connected to permissions and operational rules, so
+                  translating that knowledge into structured flows was a core part of the work.
                 </p>
                 <p className="ds-text-body">
                   My role extended beyond creating interfaces. I worked through workflows, edge
-                  cases and implementation considerations with the wider product team to turn
-                  operational requirements into usable product experiences.
+                  cases and role logic, and the design was delivered with complete handover
+                  documentation covering flows, screens and role logic for development.
                 </p>
               </Reveal>
 
@@ -585,8 +586,7 @@ function ValetLoop() {
                 <h2 className="ds-text-h3">Designing within real product constraints</h2>
                 <p className="ds-text-body">
                   A complex enterprise product rarely gives you a blank canvas. The design had to
-                  balance user needs with business rules, role permissions, existing workflows and
-                  implementation realities.
+                  balance user needs with business rules, role permissions and existing workflows.
                 </p>
                 <ul className="case-study__list">
                   {CONSTRAINTS.map((item) => (
