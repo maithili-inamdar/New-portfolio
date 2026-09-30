@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { NavLink } from 'react-router-dom'
 import { Container, Button, IconButton, ThemeToggle, Badge } from '../design-system'
 import './Navbar.css'
 
@@ -60,15 +60,20 @@ const CONTACT_HREF = 'mailto:maithili.inamdar00@gmail.com'
 
 const CONFETTI_COUNT = 8
 
-/** Label rendered twice so hover can roll the top copy out and the bottom copy in. */
-function RollingLabel({ children }) {
+// Marker scribbles drawn over each link on hover (and kept on the
+// active page), echoing the handwritten logo. Drawn in a 100x40 box
+// stretched over the link; pathLength=1 lets CSS draw any of them.
+const DOODLE_PATHS = {
+  home: 'M18 8 C45 -2 92 2 96 18 C99 32 60 40 30 37 C6 35 0 22 10 12 C18 5 40 3 54 5',
+  resume: 'M6 33 C30 29 70 29 95 31 M16 38 C40 35 64 35 84 37',
+  about: 'M4 34 q6 -6 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0',
+}
+
+function Doodle({ name }) {
   return (
-    <span className="site-navbar__roll">
-      <span className="site-navbar__roll-text">{children}</span>
-      <span className="site-navbar__roll-text" aria-hidden="true">
-        {children}
-      </span>
-    </span>
+    <svg className="site-navbar__doodle" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d={DOODLE_PATHS[name]} pathLength="1" />
+    </svg>
   )
 }
 
@@ -90,28 +95,6 @@ function Navbar() {
   }, [menuOpen])
 
   const closeMenu = () => setMenuOpen(false)
-
-  // Sliding pill behind the desktop links: follows the hovered link,
-  // and rests on the active one when the pointer leaves.
-  const linksRef = useRef(null)
-  const { pathname } = useLocation()
-  const [pill, setPill] = useState(null)
-
-  const moveToActive = useCallback(() => {
-    const active = linksRef.current?.querySelector('.site-navbar__link--active')
-    setPill(active ? { left: active.offsetLeft, width: active.offsetWidth } : null)
-  }, [])
-
-  useLayoutEffect(() => {
-    moveToActive()
-    window.addEventListener('resize', moveToActive)
-    return () => window.removeEventListener('resize', moveToActive)
-  }, [pathname, moveToActive])
-
-  const moveToLink = (event) => {
-    const link = event.currentTarget
-    setPill({ left: link.offsetLeft, width: link.offsetWidth })
-  }
 
   // Download button: arrow drops, label flips to a confirmation, confetti pops.
   const [downloaded, setDownloaded] = useState(false)
@@ -144,31 +127,19 @@ function Navbar() {
           </div>
 
           <div className="site-navbar__right">
-            <nav
-              ref={linksRef}
-              className="site-navbar__links"
-              aria-label="Primary"
-              onMouseLeave={moveToActive}
-            >
-              <span
-                className={`site-navbar__pill ${pill ? 'site-navbar__pill--visible' : ''}`}
-                style={pill ? { '--pill-left': `${pill.left}px`, '--pill-width': `${pill.width}px` } : undefined}
-                aria-hidden="true"
-              />
+            <nav className="site-navbar__links" aria-label="Primary">
               {NAV_LINKS.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
                   end={link.end}
-                  onMouseEnter={moveToLink}
-                  onFocus={moveToLink}
-                  onBlur={moveToActive}
                   className={({ isActive }) =>
                     `site-navbar__link ds-text-nav ${isActive ? 'site-navbar__link--active' : ''}`
                   }
                 >
                   <NavIcon name={link.icon} />
-                  <RollingLabel>{link.label}</RollingLabel>
+                  {link.label}
+                  <Doodle name={link.icon} />
                 </NavLink>
               ))}
             </nav>
