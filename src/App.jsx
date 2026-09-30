@@ -29,17 +29,19 @@ function App() {
               <ScrollBlur />
               <Navbar />
               <PageTransition>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/work" element={<Work />} />
-                  <Route path="/work/envera" element={<Envera />} />
-                  <Route path="/work/clubcore" element={<ClubCore />} />
-                  <Route path="/work/virtual-try-on" element={<VirtualTryOn />} />
-                  <Route path="/work/valet-loop" element={<ValetLoop />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="/resume" element={<Resume />} />
-                </Routes>
+                {(location) => (
+                  <Routes location={location}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/work" element={<Work />} />
+                    <Route path="/work/envera" element={<Envera />} />
+                    <Route path="/work/clubcore" element={<ClubCore />} />
+                    <Route path="/work/virtual-try-on" element={<VirtualTryOn />} />
+                    <Route path="/work/valet-loop" element={<ValetLoop />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/resume" element={<Resume />} />
+                  </Routes>
+                )}
               </PageTransition>
               <Footer />
             </>

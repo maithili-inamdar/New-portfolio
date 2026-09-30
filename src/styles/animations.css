@@ -33,6 +33,92 @@
   }
 }
 
+@keyframes page-fade-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Exit + enter = 440ms end to end. The exit duration is mirrored by
+   EXIT_DURATION in PageTransition.jsx - change both together. */
+:root {
+  --page-exit-duration: 180ms;
+  --page-enter-duration: 260ms;
+}
+
 .page-transition {
-  animation: page-fade-in var(--ds-transition-slow) var(--ds-ease-standard);
+  animation: page-fade-in var(--page-enter-duration) var(--ds-ease-standard);
+}
+
+.page-transition--exit {
+  animation: page-fade-out var(--page-exit-duration) var(--ds-ease-standard) forwards;
+}
+
+/* Soft accent-tinted wipe that passes upward over the page while it
+   swaps. Sits above the scroll blur but below the navbar, which stays
+   put across routes. */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Taller than the viewport so its feathered top/bottom edges are
+   off-screen while the solid middle covers the page. */
+.page-wipe__panel {
+  position: absolute;
+  top: -25%;
+  left: 0;
+  right: 0;
+  height: 150%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--ds-color-background) 16.667%,
+    var(--ds-color-background) 83.333%,
+    transparent
+  );
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--ds-color-accent) 22%, var(--ds-color-background)) 9%,
+    color-mix(in srgb, var(--ds-color-accent) 7%, var(--ds-color-background)) 16.667%,
+    color-mix(in srgb, var(--ds-color-accent) 7%, var(--ds-color-background)) 83.333%,
+    color-mix(in srgb, var(--ds-color-accent) 22%, var(--ds-color-background)) 91%,
+    transparent
+  );
+  will-change: transform;
+}
+
+@keyframes page-wipe-in {
+  from {
+    transform: translateY(83.333%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes page-wipe-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-83.333%);
+  }
+}
+
+.page-wipe--exit .page-wipe__panel {
+  animation: page-wipe-in var(--page-exit-duration) cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.page-wipe--enter .page-wipe__panel {
+  animation: page-wipe-out var(--page-enter-duration) cubic-bezier(0, 0, 0.2, 1) forwards;
 }
