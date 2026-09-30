@@ -39,9 +39,9 @@ const allProjects = [
   {
     id: 'valet-loop',
     heading: 'Valet Loop',
-    category: 'Field Service Management · Web & Mobile',
+    category: 'Field Service Management · Web + Mobile',
     description:
-      'A ground-up rebuild of a doorstep valet service platform - 5 web portals and 4 mobile apps connecting operators, field staff, property managers, and residents.',
+      'A multi-role field-service ecosystem connecting service operations, field workers, HR, client teams and residents across web and mobile.',
     href: '/work/valet-loop',
     image: {
       src: '',
