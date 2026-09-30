@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import { Container, Button, IconButton, ThemeToggle, Badge } from '../design-system'
 import './Navbar.css'
 
@@ -13,6 +13,22 @@ const NAV_LINKS = [
 const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
 
 const BRAND_NAME = 'Maithili'
+
+const CONTACT_HREF = 'mailto:maithili.inamdar00@gmail.com'
+
+const CONFETTI_COUNT = 8
+
+/** Label rendered twice so hover can roll the top copy out and the bottom copy in. */
+function RollingLabel({ children }) {
+  return (
+    <span className="site-navbar__roll">
+      <span className="site-navbar__roll-text">{children}</span>
+      <span className="site-navbar__roll-text" aria-hidden="true">
+        {children}
+      </span>
+    </span>
+  )
+}
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -33,6 +49,40 @@ function Navbar() {
 
   const closeMenu = () => setMenuOpen(false)
 
+  // Sliding pill behind the desktop links: follows the hovered link,
+  // and rests on the active one when the pointer leaves.
+  const linksRef = useRef(null)
+  const { pathname } = useLocation()
+  const [pill, setPill] = useState(null)
+
+  const moveToActive = useCallback(() => {
+    const active = linksRef.current?.querySelector('.site-navbar__link--active')
+    setPill(active ? { left: active.offsetLeft, width: active.offsetWidth } : null)
+  }, [])
+
+  useLayoutEffect(() => {
+    moveToActive()
+    window.addEventListener('resize', moveToActive)
+    return () => window.removeEventListener('resize', moveToActive)
+  }, [pathname, moveToActive])
+
+  const moveToLink = (event) => {
+    const link = event.currentTarget
+    setPill({ left: link.offsetLeft, width: link.offsetWidth })
+  }
+
+  // Download button: arrow drops, label flips to a confirmation, confetti pops.
+  const [downloaded, setDownloaded] = useState(false)
+  const resetTimer = useRef(null)
+
+  useEffect(() => () => clearTimeout(resetTimer.current), [])
+
+  const handleDownload = () => {
+    setDownloaded(true)
+    clearTimeout(resetTimer.current)
+    resetTimer.current = setTimeout(() => setDownloaded(false), 2200)
+  }
+
   return (
     <header className="site-navbar">
       <Container size="wide">
@@ -52,29 +102,71 @@ function Navbar() {
           </div>
 
           <div className="site-navbar__right">
-            <nav className="site-navbar__links" aria-label="Primary">
+            <nav
+              ref={linksRef}
+              className="site-navbar__links"
+              aria-label="Primary"
+              onMouseLeave={moveToActive}
+            >
+              <span
+                className={`site-navbar__pill ${pill ? 'site-navbar__pill--visible' : ''}`}
+                style={pill ? { '--pill-left': `${pill.left}px`, '--pill-width': `${pill.width}px` } : undefined}
+                aria-hidden="true"
+              />
               {NAV_LINKS.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
                   end={link.end}
+                  onMouseEnter={moveToLink}
+                  onFocus={moveToLink}
+                  onBlur={moveToActive}
                   className={({ isActive }) =>
                     `site-navbar__link ds-text-nav ${isActive ? 'site-navbar__link--active' : ''}`
                   }
                 >
-                  {link.label}
+                  <RollingLabel>{link.label}</RollingLabel>
                 </NavLink>
               ))}
             </nav>
 
             <div className="site-navbar__actions">
-              <Badge variant="accent" className="site-navbar__status">
-                Open to Work
-              </Badge>
+              <a href={CONTACT_HREF} className="site-navbar__status" aria-label="Open to work - say hello by email">
+                <Badge variant="accent" className="site-navbar__status-badge">
+                  <span className="site-navbar__status-dot" aria-hidden="true" />
+                  <span className="site-navbar__status-swap" aria-hidden="true">
+                    <span>Open to Work</span>
+                    <span>Say hello 👋</span>
+                  </span>
+                </Badge>
+              </a>
 
-              <Button href={RESUME_HREF} download variant="secondary" size="sm" className="site-navbar__resume">
-                Download Resume
-              </Button>
+              <span className="site-navbar__resume">
+                <Button
+                  href={RESUME_HREF}
+                  download
+                  variant="secondary"
+                  size="sm"
+                  onClick={handleDownload}
+                  className={`site-navbar__resume-btn ${downloaded ? 'site-navbar__resume-btn--done' : ''}`}
+                >
+                  <span className="site-navbar__resume-icon" aria-hidden="true">
+                    {downloaded ? '✓' : '↓'}
+                  </span>
+                  <span aria-live="polite">{downloaded ? 'Resume saved!' : 'Download Resume'}</span>
+                </Button>
+                {downloaded && (
+                  <span className="site-navbar__confetti" aria-hidden="true">
+                    {Array.from({ length: CONFETTI_COUNT }, (_, index) => (
+                      <span
+                        key={index}
+                        className="site-navbar__confetti-bit"
+                        style={{ '--angle': `${(360 / CONFETTI_COUNT) * index}deg` }}
+                      />
+                    ))}
+                  </span>
+                )}
+              </span>
 
               <ThemeToggle size="sm" />
 

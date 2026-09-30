@@ -1,0 +1,28 @@
+.ds-theme-toggle__icon {
+  display: inline-block;
+  animation: ds-theme-toggle-spin 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ds-theme-toggle:hover .ds-theme-toggle__icon {
+  transform: rotate(20deg) scale(1.1);
+  transition: transform var(--ds-transition-fast) var(--ds-ease-standard);
+}
+
+@keyframes ds-theme-toggle-spin {
+  from {
+    transform: rotate(-120deg) scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Circular theme reveal: disable the default cross-fade so the
+   clip-path animation in ThemeToggle.jsx is the only motion. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
