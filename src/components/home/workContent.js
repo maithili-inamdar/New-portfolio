@@ -16,7 +16,7 @@ const allProjects = [
     id: 'envera',
     heading: 'Behavioral Health EHR',
     description:
-      'A 0→1 EHR and care platform for individual and couples therapy, spanning admin, provider (WellQor Compass), and patient experiences on one connected system.',
+      'A 0→1 EHR and care platform for individual and couples therapy, spanning admin, provider (Envera), and patient experiences on one connected system.',
     href: '/work/envera',
     image: {
       src: '/images/projects/envera-health/envera.png',

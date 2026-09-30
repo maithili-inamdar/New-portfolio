@@ -145,7 +145,7 @@ function ProjectOne() {
               <p className="ds-text-body-large case-study__intro">
                 Envera brings clinical, operational, and patient experiences into one
                 behavioral-health care ecosystem. The product spans front-desk operations,
-                provider workflows in WellQor Compass, and patient-facing care across web and
+                provider workflows in Envera, and patient-facing care across web and
                 mobile - built for individual and couples therapy.
               </p>
               <MetaRow
@@ -153,7 +153,7 @@ function ProjectOne() {
                 items={[
                   { label: 'Role', value: 'UX/UI Designer' },
                   { label: 'Project type', value: '0→1, scratch-to-finish' },
-                  { label: 'Scope', value: 'Admin, Provider (WellQor Compass), Patient' },
+                  { label: 'Scope', value: 'Admin, Provider (Envera), Patient' },
                   { label: 'Care model', value: 'Individual and couples therapy' },
                 ]}
               />
@@ -236,7 +236,7 @@ function ProjectOne() {
 
                 <div className="case-study__compare">
                   <div className="case-study__compare-col">
-                    <p className="ds-text-label case-study__compare-label">Provider - WellQor Compass</p>
+                    <p className="ds-text-label case-study__compare-label">Provider - Envera</p>
                     <ul className="case-study__list">
                       {PROVIDER_WORKSPACE.map((item) => (
                         <li key={item}>{item}</li>
