@@ -144,3 +144,197 @@
     --role-tree-gap: var(--ds-space-32);
   }
 }
+
+/* Four-part grid - used for the challenges and the role-based web
+   experiences. One column on mobile, 2x2 from tablet up. */
+.vl-challenges {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-space-16);
+}
+
+@media (min-width: 640px) {
+  .vl-challenges {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.vl-challenges__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-8);
+  padding: var(--ds-space-24);
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+.vl-challenges__index {
+  margin: 0;
+  color: var(--ds-color-accent);
+}
+
+.vl-challenges__title {
+  margin: 0;
+  color: var(--ds-color-text-primary);
+}
+
+.vl-challenges__body {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+}
+
+/* Workflow diagram - numbered stages on a vertical rail, each stage a
+   handoff to the next role. Tones match the role hierarchy legend. */
+.workflow {
+  margin: 0;
+  padding: var(--ds-space-32) var(--ds-space-16);
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+.workflow__stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.workflow__stage {
+  --workflow-tone: var(--ds-color-border);
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--ds-space-16);
+  padding-bottom: var(--ds-space-24);
+}
+
+.workflow__stage:last-child {
+  padding-bottom: 0;
+}
+
+/* Rail joining each stage's marker to the next one. */
+.workflow__stage:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  left: 19px;
+  width: 2px;
+  background-color: var(--ds-color-border);
+}
+
+.workflow__stage--field {
+  --workflow-tone: var(--ds-color-accent);
+}
+
+.workflow__stage--internal {
+  --workflow-tone: var(--ds-color-text-muted);
+}
+
+.workflow__stage--client {
+  --workflow-tone: var(--ds-color-text-secondary);
+}
+
+.workflow__index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ds-radius-full);
+  border: var(--ds-border-width-thick) solid var(--workflow-tone);
+  background-color: var(--ds-color-background);
+  color: var(--ds-color-text-primary);
+}
+
+.workflow__stage--field .workflow__index {
+  color: var(--ds-color-accent);
+}
+
+.workflow__card {
+  padding: var(--ds-space-16) var(--ds-space-24);
+  background-color: var(--ds-color-background);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+}
+
+.workflow__stage--field .workflow__card {
+  border-color: var(--ds-color-accent);
+  background-color: color-mix(in srgb, var(--ds-color-accent) 10%, var(--ds-color-background));
+}
+
+.workflow__stage--client .workflow__card {
+  background-color: var(--ds-color-surface-subtle);
+}
+
+.workflow__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-4) var(--ds-space-16);
+  margin-bottom: var(--ds-space-8);
+}
+
+.workflow__title {
+  margin: 0;
+}
+
+.workflow__role {
+  color: var(--ds-color-text-muted);
+}
+
+.workflow__stage--field .workflow__role {
+  color: var(--ds-color-accent);
+}
+
+.workflow__body {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+}
+
+@media (min-width: 640px) {
+  .workflow {
+    padding: var(--ds-space-48) var(--ds-space-32);
+  }
+}
+
+/* Design decision cards - Problem / Decision / Why / Trade-off rows. */
+.vl-decisions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-space-16);
+}
+
+@media (min-width: 900px) {
+  .vl-decisions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.vl-decisions__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-8);
+}
+
+.vl-decisions__title {
+  margin: 0 0 var(--ds-space-8);
+}
+
+.vl-decisions__rows {
+  display: grid;
+  gap: var(--ds-space-4);
+  margin: 0;
+}
+
+.vl-decisions__rows dt {
+  margin-top: var(--ds-space-8);
+  color: var(--ds-color-text-muted);
+}
+
+.vl-decisions__rows dd {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+}
