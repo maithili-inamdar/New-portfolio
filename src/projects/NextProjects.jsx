@@ -30,7 +30,6 @@ function NextProjects({ currentId }) {
                   className="next-projects__image"
                 />
                 <div className="next-projects__meta">
-                  <span className="ds-text-caption next-projects__category">{project.category}</span>
                   <h3 className="ds-text-h4 next-projects__title">{project.heading}</h3>
                 </div>
                 <span className="next-projects__arrow" aria-hidden="true">

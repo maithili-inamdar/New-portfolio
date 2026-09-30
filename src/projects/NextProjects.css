@@ -39,11 +39,6 @@
   flex: 1;
 }
 
-.next-projects__category {
-  color: var(--ds-color-text-muted);
-  display: block;
-}
-
 .next-projects__title {
   margin: 0;
   white-space: nowrap;

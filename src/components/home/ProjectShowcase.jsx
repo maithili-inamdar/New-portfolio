@@ -12,7 +12,7 @@ import './ProjectShowcase.css'
  * cards near the pointer can light up together, not just the one
  * directly underneath it.
  */
-function ProjectShowcase({ heading, category, description, href, image, cardRef }) {
+function ProjectShowcase({ heading, description, href, image, cardRef }) {
   return (
     <Link ref={cardRef} to={href} className="project-showcase">
       <div className="project-showcase__visual-wrap">
@@ -28,10 +28,7 @@ function ProjectShowcase({ heading, category, description, href, image, cardRef 
       </div>
 
       <div className="project-showcase__info">
-        <div className="project-showcase__header-row">
-          <h3 className="ds-text-h4 project-showcase__title">{heading}</h3>
-          <span className="ds-text-label project-showcase__category">{category}</span>
-        </div>
+        <h3 className="ds-text-h4 project-showcase__title">{heading}</h3>
         <p className="ds-text-body-small project-showcase__description">{description}</p>
       </div>
     </Link>

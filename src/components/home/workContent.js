@@ -1,7 +1,7 @@
 // Selected Work content. ClubCore fields are placeholders: no
 // existing ClubCore content or asset was found anywhere in the repo,
 // so nothing about it has been invented - replace the bracketed
-// fields with the real category/description/asset.
+// fields with the real description/asset.
 export const selectedWorkIntro = {
   eyebrow: 'SELECTED WORK',
   heading: "A few products I've designed.",
@@ -15,7 +15,6 @@ const allProjects = [
   {
     id: 'envera',
     heading: 'Behavioral Health EHR',
-    category: 'Healthcare',
     description:
       'A 0→1 EHR and care platform for individual and couples therapy, spanning admin, provider (WellQor Compass), and patient experiences on one connected system.',
     href: '/work/envera',
@@ -27,7 +26,6 @@ const allProjects = [
   {
     id: 'clubcore',
     heading: 'Enterprise Golf Management Platform',
-    category: 'Sports & Leisure',
     description:
       'A product-wide UX/UI redesign focused on modernising an enterprise desktop application for golf clubs while preserving familiar daily workflows.',
     href: '/work/clubcore',
@@ -39,7 +37,6 @@ const allProjects = [
   {
     id: 'valet-loop',
     heading: 'Field Service Management',
-    category: 'Property Services',
     description:
       'A multi-role field-service ecosystem connecting service operations, field workers, HR, client teams and residents across web and mobile.',
     href: '/work/valet-loop',
@@ -51,7 +48,6 @@ const allProjects = [
   {
     id: 'virtual-try-on',
     heading: 'Virtual Try-On',
-    category: 'UX Case Study · Concept',
     description: '3D Virtual Try-On for Better Fits.',
     href: '/work/virtual-try-on',
     image: {
