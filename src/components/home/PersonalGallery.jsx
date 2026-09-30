@@ -5,6 +5,7 @@ import './PersonalGallery.css'
 
 const GALLERY_PATH = '/images/gallery'
 const AUTO_SCROLL_SPEED = 40 // px per second
+const TOUCH_RESUME_DELAY = 1200 // ms of scroll idle after a swipe before auto-scroll resumes
 
 const GALLERY_ITEMS = [
   { src: `${GALLERY_PATH}/Shiva.jpeg`, alt: 'Painting of Shiva' },
@@ -23,6 +24,8 @@ function PersonalGallery() {
   const isInteractingRef = useRef(false)
   const isDraggingRef = useRef(false)
   const dragStartRef = useRef({ x: 0, scrollLeft: 0 })
+  const isTouchingRef = useRef(false)
+  const touchPauseUntilRef = useRef(0)
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -41,19 +44,38 @@ function PersonalGallery() {
     })
     resizeObserver.observe(viewport)
 
+    // While a touch swipe (and its momentum) is in progress, keep pushing
+    // the resume time out so auto-scroll doesn't fight native scrolling.
+    function handleScroll() {
+      if (isTouchingRef.current || performance.now() < touchPauseUntilRef.current) {
+        touchPauseUntilRef.current = performance.now() + TOUCH_RESUME_DELAY
+      }
+    }
+    viewport.addEventListener('scroll', handleScroll, { passive: true })
+
     let frameId = null
     let lastTime = null
+    // Track position as a float: some mobile browsers round scrollLeft to
+    // whole pixels, which would swallow the sub-pixel per-frame increments.
+    let position = viewport.scrollLeft
 
     function step(time) {
       if (lastTime === null) lastTime = time
       const delta = (time - lastTime) / 1000
       lastTime = time
 
-      if (!isInteractingRef.current && !isDraggingRef.current) {
-        viewport.scrollLeft += AUTO_SCROLL_SPEED * delta
-        if (loopWidth > 0 && viewport.scrollLeft >= loopWidth) {
-          viewport.scrollLeft -= loopWidth
-        }
+      const isPaused =
+        isInteractingRef.current ||
+        isDraggingRef.current ||
+        isTouchingRef.current ||
+        performance.now() < touchPauseUntilRef.current
+
+      if (!isPaused) {
+        // Resync if the user moved the gallery since the last frame.
+        if (Math.abs(viewport.scrollLeft - position) > 2) position = viewport.scrollLeft
+        position += AUTO_SCROLL_SPEED * delta
+        if (loopWidth > 0 && position >= loopWidth) position -= loopWidth
+        viewport.scrollLeft = position
       }
 
       frameId = requestAnimationFrame(step)
@@ -63,6 +85,7 @@ function PersonalGallery() {
     return () => {
       cancelAnimationFrame(frameId)
       resizeObserver.disconnect()
+      viewport.removeEventListener('scroll', handleScroll)
     }
   }, [])
 
@@ -73,6 +96,15 @@ function PersonalGallery() {
   function handlePointerLeave() {
     isInteractingRef.current = false
     isDraggingRef.current = false
+  }
+
+  function handleTouchStart() {
+    isTouchingRef.current = true
+  }
+
+  function handleTouchEnd() {
+    isTouchingRef.current = false
+    touchPauseUntilRef.current = performance.now() + TOUCH_RESUME_DELAY
   }
 
   function handleWheel(event) {
@@ -86,6 +118,8 @@ function PersonalGallery() {
   }
 
   function handlePointerDown(event) {
+    // Touch and pen use the browser's native swipe scrolling instead.
+    if (event.pointerType !== 'mouse') return
     const viewport = viewportRef.current
     if (!viewport) return
     isDraggingRef.current = true
@@ -127,6 +161,9 @@ function PersonalGallery() {
         onMouseLeave={handlePointerLeave}
         onFocus={handlePointerEnter}
         onBlur={handlePointerLeave}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
         onWheel={handleWheel}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
