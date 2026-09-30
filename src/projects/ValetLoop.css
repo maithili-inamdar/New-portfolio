@@ -1,0 +1,146 @@
+/* Role hierarchy diagram - a vertical reporting chain that splits
+   under Regional Manager into HR and Valet, with the Valet branch
+   continuing through service work into the client side. */
+.role-tree {
+  --role-tree-line: 24px;
+  --role-tree-gap: var(--ds-space-16);
+  margin: 0;
+  padding: var(--ds-space-32) var(--ds-space-16);
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+.role-tree__chain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.role-tree__line {
+  display: block;
+  width: 2px;
+  height: var(--role-tree-line);
+  background-color: var(--ds-color-border);
+  flex-shrink: 0;
+}
+
+.role-tree__node {
+  width: 100%;
+  max-width: 300px;
+  padding: var(--ds-space-12) var(--ds-space-16);
+  text-align: center;
+  background-color: var(--ds-color-background);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+}
+
+.role-tree__node--field {
+  border-color: var(--ds-color-accent);
+  background-color: color-mix(in srgb, var(--ds-color-accent) 10%, var(--ds-color-background));
+}
+
+.role-tree__node--client {
+  background-color: var(--ds-color-surface-subtle);
+}
+
+.role-tree__role {
+  margin: 0 0 var(--ds-space-4);
+  color: var(--ds-color-text-primary);
+}
+
+.role-tree__node--field .role-tree__role {
+  color: var(--ds-color-accent);
+}
+
+.role-tree__need {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+}
+
+/* The split under Regional Manager: a horizontal bar joining the two
+   column centres, with a short drop into each column. */
+.role-tree__branch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--role-tree-gap);
+  padding-top: var(--role-tree-line);
+}
+
+.role-tree__branch::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc((100% - var(--role-tree-gap)) / 4);
+  right: calc((100% - var(--role-tree-gap)) / 4);
+  height: 2px;
+  background-color: var(--ds-color-border);
+}
+
+.role-tree__col {
+  position: relative;
+}
+
+.role-tree__col::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--role-tree-line) * -1);
+  left: calc(50% - 1px);
+  width: 2px;
+  height: var(--role-tree-line);
+  background-color: var(--ds-color-border);
+}
+
+/* Service work is a stage between roles, not a role itself. */
+.role-tree__step {
+  padding: var(--ds-space-4) var(--ds-space-12);
+  border: var(--ds-border-width) dashed var(--ds-color-accent);
+  border-radius: var(--ds-radius-full);
+  color: var(--ds-color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.role-tree__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ds-space-8) var(--ds-space-24);
+  margin-top: var(--ds-space-32);
+  color: var(--ds-color-text-muted);
+}
+
+.role-tree__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+}
+
+.role-tree__key::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: var(--ds-radius-sm);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  background-color: var(--ds-color-background);
+}
+
+.role-tree__key--field::before {
+  border-color: var(--ds-color-accent);
+  background-color: color-mix(in srgb, var(--ds-color-accent) 10%, var(--ds-color-background));
+}
+
+.role-tree__key--client::before {
+  background-color: var(--ds-color-surface-subtle);
+}
+
+@media (min-width: 640px) {
+  .role-tree {
+    padding: var(--ds-space-48) var(--ds-space-32);
+  }
+
+  .role-tree {
+    --role-tree-gap: var(--ds-space-32);
+  }
+}

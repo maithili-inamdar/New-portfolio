@@ -11,6 +11,7 @@ import {
 import Reveal from '../components/Reveal.jsx'
 import NextProjects from './NextProjects.jsx'
 import './CaseStudy.css'
+import './ValetLoop.css'
 
 // No Valet Loop visuals are used on this page yet - ImageFrame renders
 // a neutral placeholder block wherever src is omitted. Drop files into
@@ -192,6 +193,61 @@ const TAKEAWAYS = [
   'Design for the context in which the work happens - not just for the device.',
 ]
 
+const ROLE_NEEDS = Object.fromEntries(ROLES.map(({ role, need }) => [role, need]))
+
+// tone: 'internal' (service company) | 'field' | 'client'
+function RoleNode({ role, tone = 'internal' }) {
+  return (
+    <div className={`role-tree__node role-tree__node--${tone}`}>
+      <p className="ds-text-label role-tree__role">{role}</p>
+      <p className="ds-text-body-small role-tree__need">{ROLE_NEEDS[role]}</p>
+    </div>
+  )
+}
+
+function Connector() {
+  return <span className="role-tree__line" aria-hidden="true" />
+}
+
+// Reporting chain from the platform owner down to residents. Regional
+// Manager branches into HR (ends) and Valet, whose service work carries
+// on into the client side.
+function RoleHierarchy() {
+  return (
+    <figure className="role-tree">
+      <div className="role-tree__chain">
+        <RoleNode role="Super Admin" />
+        <Connector />
+        <RoleNode role="System Admin" />
+        <Connector />
+        <RoleNode role="Regional Manager" />
+        <Connector />
+      </div>
+      <div className="role-tree__branch">
+        <div className="role-tree__chain role-tree__col">
+          <RoleNode role="HR" />
+        </div>
+        <div className="role-tree__chain role-tree__col">
+          <RoleNode role="Valet" tone="field" />
+          <Connector />
+          <span className="ds-text-caption role-tree__step">Service work</span>
+          <Connector />
+          <RoleNode role="Client Admin" tone="client" />
+          <Connector />
+          <RoleNode role="Client RM / PM" tone="client" />
+          <Connector />
+          <RoleNode role="Resident / Single User" tone="client" />
+        </div>
+      </div>
+      <figcaption className="role-tree__legend ds-text-caption">
+        <span className="role-tree__key role-tree__key--internal">Service company</span>
+        <span className="role-tree__key role-tree__key--field">Field</span>
+        <span className="role-tree__key role-tree__key--client">Client side</span>
+      </figcaption>
+    </figure>
+  )
+}
+
 function ValetLoop() {
   return (
     <article className="project-detail valet-loop case-study">
@@ -285,24 +341,8 @@ function ValetLoop() {
                   Instead of treating these as separate products, I approached them as connected
                   experiences within the same operational ecosystem.
                 </p>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">Roles - what each one needs from the product</h4>
-                  <ul className="case-study__list">
-                    {ROLES.map(({ role, need }) => (
-                      <li key={role}>
-                        <strong>{role}. </strong>
-                        {need}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
                 <Reveal>
-                  <ImageFrame
-                    ratio="16:9"
-                    fit="contain"
-                    alt="Role hierarchy across the Valet Loop service ecosystem"
-                    caption="Role hierarchy - one connected system"
-                  />
+                  <RoleHierarchy />
                 </Reveal>
               </Reveal>
 
