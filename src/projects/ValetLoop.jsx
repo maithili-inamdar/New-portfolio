@@ -3,7 +3,6 @@ import {
   Container,
   Grid,
   GridItem,
-  MetaRow,
   ImageFrame,
   Card,
   Divider,
@@ -204,25 +203,15 @@ function ValetLoop() {
                 Field Service Management · Web + Mobile
               </p>
               <h1 className="ds-text-h1 case-study__title">
-                Designing a multi-role field-service ecosystem across web and mobile.
+                Designing a multi-role field-service ecosystem
               </h1>
               <p className="ds-text-body-large case-study__intro">
-                I designed the UX/UI for Valet Loop, a field-service management platform connecting
-                service operations, field workers, HR, client teams and residents across a shared
-                service ecosystem.
+                Valet Loop connects field workers, operations teams, clients and residents through
+                one service-management ecosystem.
               </p>
-              <MetaRow
-                className="case-study__meta"
-                items={[
-                  { label: 'Role', value: 'UX/UI Designer' },
-                  { label: 'Timeline', value: 'November 2024 – March 2025' },
-                  { label: 'Platforms', value: 'Web + Mobile' },
-                  {
-                    label: 'Service areas',
-                    value: 'Valet trash & recycling · Dog walking · Kitchen cleaning',
-                  },
-                ]}
-              />
+              <p className="ds-text-body case-study__source">
+                UX/UI Designer · Nov 2024 – Mar 2025 · Web + Mobile
+              </p>
             </GridItem>
             <GridItem span={6} className="case-study__hero-image">
               <Reveal>
