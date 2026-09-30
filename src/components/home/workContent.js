@@ -41,7 +41,7 @@ const allProjects = [
       'A multi-role field-service ecosystem connecting service operations, field workers, HR, client teams and residents across web and mobile.',
     href: '/work/valet-loop',
     image: {
-      src: '/images/projects/valet-loop/01-hero.png',
+      src: '',
       alt: 'Valet Loop web dashboard and mobile app preview',
     },
   },
