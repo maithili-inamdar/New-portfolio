@@ -22,7 +22,7 @@ function NextProjects({ currentId }) {
         <div className="next-projects__grid">
           {upNext.map((project, index) => (
             <Reveal key={project.id} delay={index * 80}>
-              <Link to={project.href} className="next-projects__card">
+              <Link to={project.href} className="next-projects__card" data-cursor="view">
                 <ImageFrame
                   ratio="1:1"
                   src={project.image.src}
