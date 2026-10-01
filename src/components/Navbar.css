@@ -193,14 +193,17 @@
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.25s ease-in;
+  /* Hidden when undrawn - otherwise the round linecap leaves a dot. */
+  opacity: 0;
+  transition: stroke-dashoffset 0.25s ease-in, opacity 0s linear 0.25s;
 }
 
 .site-navbar__link:hover .site-navbar__doodle path,
 .site-navbar__link:focus-visible .site-navbar__doodle path,
 .site-navbar__link--active .site-navbar__doodle path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  opacity: 1;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.65, 0, 0.35, 1), opacity 0s;
 }
 
 /* Active doodle sits a little quieter so a hovered one reads as fresh. */
