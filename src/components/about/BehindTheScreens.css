@@ -1,3 +1,33 @@
+.behind-the-screens__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  margin-top: var(--ds-space-16);
+  padding: var(--ds-space-4) var(--ds-space-12);
+  border-radius: var(--ds-radius-full);
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  color: var(--ds-color-text-muted);
+}
+
+.behind-the-screens__hint-hand {
+  display: inline-block;
+  animation: behind-the-screens-poke 2.2s ease-in-out infinite;
+}
+
+@keyframes behind-the-screens-poke {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  70% {
+    transform: translateY(-3px) rotate(-8deg);
+  }
+  80% {
+    transform: translateY(1px) scale(0.9);
+  }
+}
+
 .behind-the-screens__grid {
   margin-top: var(--ds-space-32);
 }
@@ -11,19 +41,48 @@
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-8);
+  -webkit-tap-highlight-color: transparent;
   transition: box-shadow var(--ds-transition-normal) var(--ds-ease-standard),
     border-color var(--ds-transition-normal) var(--ds-ease-standard),
-    transform var(--ds-transition-normal) var(--ds-ease-standard);
+    transform var(--ds-transition-slow) cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.behind-the-screens__item:hover {
+.behind-the-screens__item.is-on {
   border-color: var(--ds-color-text-muted);
-  box-shadow: var(--ds-shadow-sm);
-  transform: translateY(-2px);
+  box-shadow: var(--ds-shadow-md);
+  transform: translateY(-4px);
 }
 
-.behind-the-screens__index {
+.behind-the-screens__item:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.behind-the-screens__item .quirk-stage {
+  margin-bottom: var(--ds-space-8);
+}
+
+.behind-the-screens__label {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ds-color-accent);
+}
+
+.behind-the-screens__label > span {
+  color: var(--ds-color-text-muted);
+  display: inline-block;
+  transition: transform var(--ds-transition-normal) var(--ds-ease-standard);
+}
+
+.is-on .behind-the-screens__label > span:first-child {
+  transform: translateX(-3px);
+}
+
+.is-on .behind-the-screens__label > span:last-child {
+  transform: translateX(3px);
 }
 
 .behind-the-screens__title {
@@ -31,9 +90,90 @@
   margin: 0;
 }
 
+.behind-the-screens__title-aside {
+  color: var(--ds-color-text-secondary);
+}
+
 .behind-the-screens__body {
   color: var(--ds-color-text-secondary);
   margin: 0;
+}
+
+.behind-the-screens__kicker {
+  margin: 0;
+  color: var(--ds-color-text-primary);
+  font-weight: var(--ds-weight-medium);
+}
+
+/* Small joy strip under the grid */
+.behind-the-screens__joy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-8) var(--ds-space-16);
+  margin-top: var(--ds-space-24);
+  padding: var(--ds-space-16) var(--ds-space-24);
+  border-radius: var(--ds-radius-lg);
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  background: color-mix(in srgb, var(--ds-color-surface) 60%, transparent);
+  transition: border-color var(--ds-transition-normal), background-color var(--ds-transition-normal);
+}
+
+.behind-the-screens__joy-text {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+}
+
+.behind-the-screens__joy-quote {
+  color: var(--ds-color-text-primary);
+  font-weight: var(--ds-weight-semibold);
+  background: linear-gradient(var(--ds-color-accent), var(--ds-color-accent)) left bottom / 0 2px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 500ms var(--ds-ease-standard) 150ms;
+}
+
+.behind-the-screens__bulb {
+  fill: none;
+  stroke: var(--ds-color-text-muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.behind-the-screens__bulb-glass {
+  transition: fill var(--ds-transition-normal), stroke var(--ds-transition-normal);
+}
+
+.behind-the-screens__bulb-rays {
+  stroke: #ffd84d;
+  opacity: 0;
+  transform-origin: 12px 12px;
+  transform: scale(0.6);
+  transition: opacity var(--ds-transition-normal), transform var(--ds-transition-slow) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.behind-the-screens__joy:hover {
+  border-color: var(--ds-color-accent);
+  background: color-mix(in srgb, var(--ds-color-accent) 8%, var(--ds-color-surface));
+}
+
+.behind-the-screens__joy:hover .behind-the-screens__bulb-glass {
+  fill: #ffd84d;
+  stroke: #e0b400;
+}
+
+.behind-the-screens__joy:hover .behind-the-screens__bulb {
+  filter: drop-shadow(0 0 6px rgba(255, 216, 77, 0.6));
+}
+
+.behind-the-screens__joy:hover .behind-the-screens__bulb-rays {
+  opacity: 1;
+  transform: none;
+}
+
+.behind-the-screens__joy:hover .behind-the-screens__joy-quote {
+  background-size: 100% 2px;
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
