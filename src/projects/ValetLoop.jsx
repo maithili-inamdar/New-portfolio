@@ -72,40 +72,6 @@ const ROLES = [
   },
 ]
 
-// tone matches the role hierarchy legend: field | internal | client
-const WORKFLOW = [
-  {
-    stage: 'Capture',
-    role: 'Valet',
-    tone: 'field',
-    body: 'Create an observation or concern with the relevant category, title, description and supporting evidence.',
-  },
-  {
-    stage: 'Review',
-    role: 'Regional Manager / System Admin',
-    tone: 'internal',
-    body: 'Review the submission and decide whether it should be approved, rejected or moved to the next operational step.',
-  },
-  {
-    stage: 'Client visibility',
-    role: 'Client Admin / Client RM',
-    tone: 'client',
-    body: 'Make the approved issue visible to the relevant client-side users.',
-  },
-  {
-    stage: 'Assign',
-    role: 'Client Admin / PM',
-    tone: 'client',
-    body: 'Categorize the issue and assign ownership for the next action.',
-  },
-  {
-    stage: 'Resolve',
-    role: 'Client PM / responsible team',
-    tone: 'client',
-    body: 'Take action, update the issue and move it toward resolution.',
-  },
-]
-
 const WORKFLOW_PRESERVES = [
   { title: 'Ownership', body: 'Who is responsible for the next step.' },
   { title: 'Context', body: 'What happened and where it happened.' },
@@ -265,59 +231,6 @@ function RoleHierarchy() {
   )
 }
 
-// Lanes the issue passes through, in order. Each stage in WORKFLOW
-// belongs to the lane matching its tone.
-const WORKFLOW_LANES = [
-  { tone: 'field', label: 'Field' },
-  { tone: 'internal', label: 'Service company' },
-  { tone: 'client', label: 'Client side' },
-]
-
-// Observation/concern journey grouped by lane, with an explicit
-// handoff marker wherever the issue crosses into the next lane - the
-// handoffs are the story, not the individual stages.
-function WorkflowDiagram() {
-  return (
-    <figure className="workflow">
-      {WORKFLOW_LANES.map(({ tone, label }, laneIndex) => {
-        const nextLane = WORKFLOW_LANES[laneIndex + 1]
-        return (
-          <div key={tone}>
-            <div className={`workflow__lane workflow__lane--${tone}`}>
-              <p className="ds-text-label workflow__lane-label">{label}</p>
-              <ol className="workflow__stages">
-                {WORKFLOW.filter((step) => step.tone === tone).map(({ stage, role, body }) => {
-                  const number = WORKFLOW.findIndex((step) => step.stage === stage) + 1
-                  return (
-                    <li className="workflow__stage" key={stage}>
-                      <span className="workflow__index ds-text-label" aria-hidden="true">
-                        {String(number).padStart(2, '0')}
-                      </span>
-                      <div className="workflow__card">
-                        <span className="ds-text-caption workflow__role">{role}</span>
-                        <h3 className="ds-text-h4 workflow__title">{stage}</h3>
-                        <p className="ds-text-body-small workflow__body">{body}</p>
-                      </div>
-                    </li>
-                  )
-                })}
-              </ol>
-            </div>
-            {nextLane && (
-              <p className="ds-text-caption workflow__handoff">
-                <span className="workflow__handoff-arrow" aria-hidden="true">
-                  ↓
-                </span>
-                Handoff to {nextLane.label.toLowerCase()}
-              </p>
-            )}
-          </div>
-        )
-      })}
-    </figure>
-  )
-}
-
 function ValetLoop() {
   return (
     <article className="project-detail valet-loop case-study">
@@ -468,9 +381,6 @@ function ValetLoop() {
                   One of the clearest examples of the system thinking behind Valet Loop is the way
                   a field observation or concern can move across different roles.
                 </p>
-                <Reveal>
-                  <WorkflowDiagram />
-                </Reveal>
                 <p className="ds-text-body">
                   This workflow became a useful lens for the product because it forced each screen
                   to answer a simple question: what does this user need to know or do next?
