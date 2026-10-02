@@ -181,3 +181,7 @@
     grid-column: span 4;
   }
 }
+
+.behind-the-screens__card-wrap {
+  height: 100%;
+}

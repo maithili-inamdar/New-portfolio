@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Section, Container, SectionHeading, Grid, GridItem, Card } from '../../design-system'
 import Reveal from '../Reveal.jsx'
 import { WhyStage, FixStage, FlowStage, IdeasStage, CraftStage, CareerStage } from './QuirkStages.jsx'
@@ -48,46 +48,70 @@ const ITEMS = [
   },
 ]
 
+// Touch screens have no hover, so there the stages play on scroll.
+const canHover =
+  typeof window === 'undefined' || window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
 /**
- * One card. Its stage plays while the card is "on": on mouse hover,
- * on keyboard focus, or toggled by a tap on touch screens (where
- * hover doesn't exist).
+ * One card. Its stage plays while the card is "on": on mouse hover or
+ * keyboard focus, or - on touch screens - while the card is scrolled
+ * into the middle band of the viewport. A tap replays it.
  */
 function QuirkCard({ item }) {
   const [on, setOn] = useState(false)
+  const wrapRef = useRef(null)
   const { Stage } = item
 
+  useEffect(() => {
+    if (canHover || typeof IntersectionObserver === 'undefined') return undefined
+    const node = wrapRef.current
+    if (!node) return undefined
+
+    const observer = new IntersectionObserver(([entry]) => setOn(entry.isIntersecting), {
+      rootMargin: '-38% 0px -38% 0px',
+    })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  function replay() {
+    setOn(false)
+    requestAnimationFrame(() => requestAnimationFrame(() => setOn(true)))
+  }
+
   return (
-    <Card
-      padding="md"
-      interactive
-      role="button"
-      tabIndex={0}
-      aria-pressed={on}
-      className={`behind-the-screens__item ${on ? 'is-on' : ''}`}
-      onPointerEnter={(event) => event.pointerType === 'mouse' && setOn(true)}
-      onPointerLeave={(event) => event.pointerType === 'mouse' && setOn(false)}
-      onPointerUp={(event) => event.pointerType !== 'mouse' && setOn((value) => !value)}
-      onFocus={(event) => event.currentTarget.matches(':focus-visible') && setOn(true)}
-      onBlur={() => setOn(false)}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          setOn((value) => !value)
-        }
-      }}
-    >
-      <Stage />
-      <span className="behind-the-screens__label">
-        <span aria-hidden="true">[</span> {item.label} <span aria-hidden="true">]</span>
-      </span>
-      <h3 className="ds-text-h4 behind-the-screens__title">
-        {item.title}
-        {item.titleAside && <span className="behind-the-screens__title-aside"> {item.titleAside}</span>}
-      </h3>
-      <p className="ds-text-body-small behind-the-screens__body">{item.body}</p>
-      {item.kicker && <p className="ds-text-body-small behind-the-screens__kicker">{item.kicker}</p>}
-    </Card>
+    <div ref={wrapRef} className="behind-the-screens__card-wrap">
+      <Card
+        padding="md"
+        interactive
+        role="button"
+        tabIndex={0}
+        aria-pressed={on}
+        className={`behind-the-screens__item ${on ? 'is-on' : ''}`}
+        onPointerEnter={(event) => event.pointerType === 'mouse' && setOn(true)}
+        onPointerLeave={(event) => event.pointerType === 'mouse' && setOn(false)}
+        onPointerUp={(event) => event.pointerType !== 'mouse' && replay()}
+        onFocus={(event) => event.currentTarget.matches(':focus-visible') && setOn(true)}
+        onBlur={() => canHover && setOn(false)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            setOn((value) => !value)
+          }
+        }}
+      >
+        <Stage />
+        <span className="behind-the-screens__label">
+          <span aria-hidden="true">[</span> {item.label} <span aria-hidden="true">]</span>
+        </span>
+        <h3 className="ds-text-h4 behind-the-screens__title">
+          {item.title}
+          {item.titleAside && <span className="behind-the-screens__title-aside"> {item.titleAside}</span>}
+        </h3>
+        <p className="ds-text-body-small behind-the-screens__body">{item.body}</p>
+        {item.kicker && <p className="ds-text-body-small behind-the-screens__kicker">{item.kicker}</p>}
+      </Card>
+    </div>
   )
 }
 
@@ -105,7 +129,9 @@ function BehindTheScreens() {
             <span className="behind-the-screens__hint-hand" aria-hidden="true">
               👆
             </span>
-            Psst — every card does something. Hover, tap, or tab through.
+            {canHover
+              ? 'Psst — every card does something. Hover or tab through.'
+              : 'Psst — every card does something. Scroll slowly.'}
           </p>
         </Reveal>
 
