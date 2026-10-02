@@ -13,7 +13,7 @@ import NextProjects from './NextProjects.jsx'
 import './CaseStudy.css'
 import './ValetLoop.css'
 
-// No Valet Loop visuals are used on this page yet - ImageFrame renders
+// Only the hero visual exists so far - ImageFrame renders
 // a neutral placeholder block wherever src is omitted. Drop files into
 // /images/projects/valet-loop and add src props when they're ready.
 
@@ -322,7 +322,8 @@ function ValetLoop() {
                   ratio="4:3"
                   radius="lg"
                   fit="cover"
-                  alt="Valet Loop desktop screen paired with a mobile screen"
+                  src="/images/projects/valet-loop/ValetLoop Image.png"
+                  alt="Valet Loop operations dashboard on a laptop alongside the mobile Services screen with trash collection and dog walking"
                   className="case-study__cover"
                 />
               </Reveal>
