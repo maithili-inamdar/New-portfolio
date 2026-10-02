@@ -24,17 +24,6 @@ const allProjects = [
     },
   },
   {
-    id: 'clubcore',
-    heading: 'Enterprise Golf Management Platform',
-    description:
-      'A product-wide UX/UI redesign focused on modernising an enterprise desktop application for golf clubs while preserving familiar daily workflows.',
-    href: '/work/clubcore',
-    image: {
-      src: '/images/projects/clubcore/07-event-calendar.png',
-      alt: 'ClubCore event calendar preview',
-    },
-  },
-  {
     id: 'valet-loop',
     heading: 'Field Service Management',
     description:
@@ -53,6 +42,17 @@ const allProjects = [
     image: {
       src: '/images/projects/virtual-try-on/01-hero.webp',
       alt: '3D virtual try-on concept cover for the Nykaa Fashion app',
+    },
+  },
+  {
+    id: 'clubcore',
+    heading: 'Enterprise Golf Management Platform',
+    description:
+      'A product-wide UX/UI redesign focused on modernising an enterprise desktop application for golf clubs while preserving familiar daily workflows.',
+    href: '/work/clubcore',
+    image: {
+      src: '/images/projects/clubcore/07-event-calendar.png',
+      alt: 'ClubCore event calendar preview',
     },
   },
 ]
