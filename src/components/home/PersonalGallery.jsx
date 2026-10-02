@@ -21,6 +21,7 @@ const GALLERY_ITEMS = [
 function PersonalGallery() {
   const items = [...GALLERY_ITEMS, ...GALLERY_ITEMS]
   const viewportRef = useRef(null)
+  const trackRef = useRef(null)
   const isInteractingRef = useRef(false)
   const isDraggingRef = useRef(false)
   const dragStartRef = useRef({ x: 0, scrollLeft: 0 })
@@ -36,12 +37,17 @@ function PersonalGallery() {
 
     // The track is doubled, so once we've scrolled past the first set,
     // jump back by that width for a seamless, endless loop. Images load
-    // in asynchronously and change the track's width, so this is kept
-    // live via ResizeObserver rather than measured once on mount.
-    let loopWidth = viewport.scrollWidth / 2
-    const resizeObserver = new ResizeObserver(() => {
-      loopWidth = viewport.scrollWidth / 2
-    })
+    // in asynchronously and change the track's width (but not the
+    // viewport's), so the track is observed and the width re-measured.
+    const track = trackRef.current
+    let loopWidth = 0
+    function measureLoopWidth() {
+      const firstDuplicate = track?.children[GALLERY_ITEMS.length]
+      loopWidth = firstDuplicate ? firstDuplicate.offsetLeft - track.children[0].offsetLeft : 0
+    }
+    measureLoopWidth()
+    const resizeObserver = new ResizeObserver(measureLoopWidth)
+    if (track) resizeObserver.observe(track)
     resizeObserver.observe(viewport)
 
     // While a touch swipe (and its momentum) is in progress, keep pushing
@@ -58,6 +64,7 @@ function PersonalGallery() {
     // Track position as a float: some mobile browsers round scrollLeft to
     // whole pixels, which would swallow the sub-pixel per-frame increments.
     let position = viewport.scrollLeft
+    let wasPaused = false
 
     function step(time) {
       if (lastTime === null) lastTime = time
@@ -70,11 +77,19 @@ function PersonalGallery() {
         isTouchingRef.current ||
         performance.now() < touchPauseUntilRef.current
 
-      if (!isPaused) {
-        // Resync if the user moved the gallery since the last frame.
-        if (Math.abs(viewport.scrollLeft - position) > 2) position = viewport.scrollLeft
+      if (isPaused) {
+        wasPaused = true
+      } else {
+        // Pick up wherever the user left the gallery while it was paused.
+        if (wasPaused) {
+          position = viewport.scrollLeft
+          wasPaused = false
+        }
         position += AUTO_SCROLL_SPEED * delta
-        if (loopWidth > 0 && position >= loopWidth) position -= loopWidth
+        const maxScroll = viewport.scrollWidth - viewport.clientWidth
+        if (loopWidth > 0 && (position >= loopWidth || position >= maxScroll)) {
+          position = Math.max(0, position - loopWidth)
+        }
         viewport.scrollLeft = position
       }
 
@@ -170,7 +185,7 @@ function PersonalGallery() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        <div className="personal-gallery__track">
+        <div ref={trackRef} className="personal-gallery__track">
           {items.map((item, index) => (
             <figure
               key={`${item.src}-${index}`}
