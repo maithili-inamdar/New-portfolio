@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Container, Button, IconButton, ThemeToggle, Badge } from '../design-system'
+import { Container, Button, ThemeToggle, Badge } from '../design-system'
 import './Navbar.css'
 
 // Inline stroke icons (24px grid) so the navbar has no icon-library dependency.
@@ -24,15 +24,23 @@ const ICON_PATHS = {
       <path d="M4 21a8 8 0 0 1 16 0" />
     </>
   ),
+  download: (
+    <>
+      <path d="M12 4v11" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 20h14" />
+    </>
+  ),
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
 }
 
-function NavIcon({ name }) {
+function NavIcon({ name, size = 16 }) {
   return (
     <svg
       className={`site-navbar__icon site-navbar__icon--${name}`}
       viewBox="0 0 24 24"
-      width="16"
-      height="16"
+      width={size}
+      height={size}
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -78,24 +86,6 @@ function Doodle({ name }) {
 }
 
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    if (!menuOpen) return undefined
-
-    function handleKeyDown(event) {
-      if (event.key === 'Escape') {
-        setMenuOpen(false)
-        document.querySelector('.site-navbar__toggle')?.focus()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [menuOpen])
-
-  const closeMenu = () => setMenuOpen(false)
-
   // Download button: arrow drops, label flips to a confirmation, confetti pops.
   const [downloaded, setDownloaded] = useState(false)
   const resetTimer = useRef(null)
@@ -113,7 +103,7 @@ function Navbar() {
       <Container size="wide">
         <div className="site-navbar__bar">
           <div className="site-navbar__brand-group">
-            <NavLink to="/" end className="site-navbar__brand ds-text-nav" onClick={closeMenu}>
+            <NavLink to="/" end className="site-navbar__brand ds-text-nav">
               {BRAND_NAME.split('').map((char, index) => (
                 <span
                   key={`${char}-${index}`}
@@ -183,42 +173,37 @@ function Navbar() {
               </span>
 
               <ThemeToggle size="sm" />
-
-              <IconButton
-                icon={menuOpen ? '×' : '≡'}
-                label={menuOpen ? 'Close menu' : 'Open menu'}
-                size="sm"
-                aria-expanded={menuOpen}
-                aria-controls="site-navbar-mobile-panel"
-                onClick={() => setMenuOpen((open) => !open)}
-                className="site-navbar__toggle"
-              />
             </div>
           </div>
         </div>
-
-        {menuOpen && (
-          <nav id="site-navbar-mobile-panel" className="site-navbar__mobile-panel" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.end}
-                onClick={closeMenu}
-                className={({ isActive }) =>
-                  `site-navbar__mobile-link ds-text-nav ${isActive ? 'site-navbar__mobile-link--active' : ''}`
-                }
-              >
-                <NavIcon name={link.icon} />
-                {link.label}
-              </NavLink>
-            ))}
-            <Button href={RESUME_HREF} download variant="secondary" size="sm" onClick={closeMenu}>
-              Download Resume
-            </Button>
-          </nav>
-        )}
       </Container>
+
+      {/* Mobile: an always-visible bottom tab bar instead of a hidden
+          menu, so the pages are discoverable and within thumb reach. */}
+      <nav className="site-tabbar" aria-label="Primary">
+        {NAV_LINKS.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.end}
+            className={({ isActive }) => `site-tabbar__tab ${isActive ? 'site-tabbar__tab--active' : ''}`}
+          >
+            <NavIcon name={link.icon} size={20} />
+            <span className="site-tabbar__label">{link.label}</span>
+          </NavLink>
+        ))}
+        <a
+          href={RESUME_HREF}
+          download
+          onClick={handleDownload}
+          className={`site-tabbar__tab ${downloaded ? 'site-tabbar__tab--done' : ''}`}
+        >
+          <NavIcon name={downloaded ? 'check' : 'download'} size={20} />
+          <span className="site-tabbar__label" aria-live="polite">
+            {downloaded ? 'Saved!' : 'CV'}
+          </span>
+        </a>
+      </nav>
     </header>
   )
 }
