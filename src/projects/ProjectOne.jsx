@@ -164,8 +164,8 @@ function ProjectOne() {
                   ratio="4:3"
                   radius="lg"
                   fit="cover"
-                  src={`${ASSET_PATH}/envera.png`}
-                  alt="Envera banner"
+                  src={`${ASSET_PATH}/envera-hero.png`}
+                  alt="Envera provider dashboard on a laptop alongside the patient appointments screen on a phone"
                   className="case-study__cover"
                 />
               </Reveal>
