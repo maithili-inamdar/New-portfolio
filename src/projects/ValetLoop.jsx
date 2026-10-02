@@ -265,32 +265,55 @@ function RoleHierarchy() {
   )
 }
 
-// Observation/concern journey - each stage is a handoff to the next
-// role, so the rail between stages carries the story, not the screens.
+// Lanes the issue passes through, in order. Each stage in WORKFLOW
+// belongs to the lane matching its tone.
+const WORKFLOW_LANES = [
+  { tone: 'field', label: 'Field' },
+  { tone: 'internal', label: 'Service company' },
+  { tone: 'client', label: 'Client side' },
+]
+
+// Observation/concern journey grouped by lane, with an explicit
+// handoff marker wherever the issue crosses into the next lane - the
+// handoffs are the story, not the individual stages.
 function WorkflowDiagram() {
   return (
     <figure className="workflow">
-      <ol className="workflow__stages">
-        {WORKFLOW.map(({ stage, role, tone, body }, index) => (
-          <li className={`workflow__stage workflow__stage--${tone}`} key={stage}>
-            <span className="workflow__index ds-text-label" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <div className="workflow__card">
-              <div className="workflow__header">
-                <h3 className="ds-text-h4 workflow__title">{stage}</h3>
-                <span className="ds-text-caption workflow__role">{role}</span>
-              </div>
-              <p className="ds-text-body-small workflow__body">{body}</p>
+      {WORKFLOW_LANES.map(({ tone, label }, laneIndex) => {
+        const nextLane = WORKFLOW_LANES[laneIndex + 1]
+        return (
+          <div key={tone}>
+            <div className={`workflow__lane workflow__lane--${tone}`}>
+              <p className="ds-text-label workflow__lane-label">{label}</p>
+              <ol className="workflow__stages">
+                {WORKFLOW.filter((step) => step.tone === tone).map(({ stage, role, body }) => {
+                  const number = WORKFLOW.findIndex((step) => step.stage === stage) + 1
+                  return (
+                    <li className="workflow__stage" key={stage}>
+                      <span className="workflow__index ds-text-label" aria-hidden="true">
+                        {String(number).padStart(2, '0')}
+                      </span>
+                      <div className="workflow__card">
+                        <span className="ds-text-caption workflow__role">{role}</span>
+                        <h3 className="ds-text-h4 workflow__title">{stage}</h3>
+                        <p className="ds-text-body-small workflow__body">{body}</p>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ol>
             </div>
-          </li>
-        ))}
-      </ol>
-      <figcaption className="role-tree__legend ds-text-caption">
-        <span className="role-tree__key role-tree__key--field">Field</span>
-        <span className="role-tree__key role-tree__key--internal">Service company</span>
-        <span className="role-tree__key role-tree__key--client">Client side</span>
-      </figcaption>
+            {nextLane && (
+              <p className="ds-text-caption workflow__handoff">
+                <span className="workflow__handoff-arrow" aria-hidden="true">
+                  ↓
+                </span>
+                Handoff to {nextLane.label.toLowerCase()}
+              </p>
+            )}
+          </div>
+        )
+      })}
     </figure>
   )
 }
