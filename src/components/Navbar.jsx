@@ -92,6 +92,24 @@ function Navbar() {
 
   useEffect(() => () => clearTimeout(resetTimer.current), [])
 
+  // Mobile tab bar: tuck away while scrolling down to read, return on
+  // any scroll up (or near the top) so navigation is one flick away.
+  const [tabbarHidden, setTabbarHidden] = useState(false)
+
+  useEffect(() => {
+    let lastY = window.scrollY
+    const handleScroll = () => {
+      const y = window.scrollY
+      if (y < 80) setTabbarHidden(false)
+      else if (y > lastY + 8) setTabbarHidden(true)
+      else if (y < lastY - 8) setTabbarHidden(false)
+      else return
+      lastY = y
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   const handleDownload = () => {
     setDownloaded(true)
     clearTimeout(resetTimer.current)
@@ -180,7 +198,7 @@ function Navbar() {
 
       {/* Mobile: an always-visible bottom tab bar instead of a hidden
           menu, so the pages are discoverable and within thumb reach. */}
-      <nav className="site-tabbar" aria-label="Primary">
+      <nav className={`site-tabbar ${tabbarHidden ? 'site-tabbar--hidden' : ''}`} aria-label="Primary">
         {NAV_LINKS.map((link) => (
           <NavLink
             key={link.to}

@@ -57,7 +57,7 @@
 /* "Open to Work" badge: live pulse dot, and on hover the label rolls
    over to an invitation (the badge links to email). */
 .site-navbar__status {
-  display: none;
+  display: inline-flex;
   white-space: nowrap;
   text-decoration: none;
   border-radius: var(--ds-radius-full);
@@ -129,12 +129,6 @@
 .site-navbar__status:hover .site-navbar__status-swap > span:last-child,
 .site-navbar__status:focus-visible .site-navbar__status-swap > span:last-child {
   transform: translateY(0);
-}
-
-@media (min-width: 640px) {
-  .site-navbar__status {
-    display: inline-flex;
-  }
 }
 
 .site-navbar__right {
@@ -329,7 +323,25 @@
   border-radius: var(--ds-radius-full);
   box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.45), var(--ds-shadow-md);
   transform: translateX(-50%);
+  transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.25s ease;
   animation: site-tabbar__rise 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+}
+
+/* Scrolled down: slide out of the way of the content. Keyboard focus
+   inside the bar brings it straight back. */
+.site-tabbar--hidden:not(:focus-within) {
+  transform: translate(-50%, calc(100% + var(--ds-space-24)));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease-in, opacity 0.3s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-tabbar,
+  .site-tabbar--hidden:not(:focus-within) {
+    transition: opacity 0.2s linear;
+    animation: none;
+  }
 }
 
 @keyframes site-tabbar__rise {
@@ -388,6 +400,16 @@
 }
 
 @media (max-width: 639px) {
+  /* Make room for the status badge beside the logo and theme toggle. */
+  .site-navbar__bar {
+    gap: var(--ds-space-8);
+    padding: var(--ds-space-8) var(--ds-space-8) var(--ds-space-8) var(--ds-space-16);
+  }
+
+  .site-navbar__brand {
+    font-size: 1.875rem;
+  }
+
   /* Keep the footer clear of the floating tab bar. */
   body {
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
