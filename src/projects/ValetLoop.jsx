@@ -21,7 +21,6 @@ const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'challenge', label: 'The Challenge' },
   { id: 'system', label: 'The System' },
-  { id: 'workflow', label: 'Workflow' },
   { id: 'mobile', label: 'Mobile' },
   { id: 'web', label: 'Web' },
   { id: 'design-decisions', label: 'Design Decisions' },
@@ -70,14 +69,6 @@ const ROLES = [
     role: 'Resident / Single User',
     need: 'Access and track services relevant to their community or account.',
   },
-]
-
-const WORKFLOW_PRESERVES = [
-  { title: 'Ownership', body: 'Who is responsible for the next step.' },
-  { title: 'Context', body: 'What happened and where it happened.' },
-  { title: 'Status', body: 'Where the issue currently sits in the process.' },
-  { title: 'Visibility', body: 'Which role should see or act on the information.' },
-  { title: 'Next action', body: 'What the current user needs to do.' },
 ]
 
 const MOBILE_PRIORITIES = [
@@ -371,31 +362,6 @@ function ValetLoop() {
                   what each role is allowed to do, and what information needs to travel with the
                   work as it moves through the system.
                 </p>
-              </Reveal>
-
-              <Divider />
-
-              <Reveal as="section" id="workflow" className="case-study__section">
-                <h2 className="ds-text-h3">One issue, multiple roles, one connected workflow</h2>
-                <p className="ds-text-body">
-                  One of the clearest examples of the system thinking behind Valet Loop is the way
-                  a field observation or concern can move across different roles.
-                </p>
-                <p className="ds-text-body">
-                  This workflow became a useful lens for the product because it forced each screen
-                  to answer a simple question: what does this user need to know or do next?
-                </p>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">What the workflow had to preserve</h4>
-                  <ul className="case-study__list">
-                    {WORKFLOW_PRESERVES.map(({ title, body }) => (
-                      <li key={title}>
-                        <strong>{title}. </strong>
-                        {body}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
               </Reveal>
 
               <Divider />
