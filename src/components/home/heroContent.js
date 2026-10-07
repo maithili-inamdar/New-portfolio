@@ -11,4 +11,10 @@ export const heroContent = {
     src: '/images/profile/MEE.jpeg',
     alt: 'Portrait of Maithili smiling outdoors at night',
   },
+  // Floating tags around the portrait. icon keys map to SVGs in Hero.jsx.
+  focusTags: [
+    { label: 'UX Research', icon: 'research' },
+    { label: 'Interface Design', icon: 'interface' },
+    { label: 'Design Systems', icon: 'system' },
+  ],
 }

@@ -38,12 +38,162 @@
   animation: fade-in var(--ds-transition-slow) var(--ds-ease-standard);
 }
 
-.home-hero__visual .ds-image-frame__box {
-  max-height: 420px;
+/* ---------- Portrait: arch-framed photo + offset backdrop + floating tags ---------- */
+
+.home-hero__portrait {
+  --arch-radius: 999px 999px var(--ds-radius-xl) var(--ds-radius-xl);
+  position: relative;
+  width: min(300px, 72%);
+  margin: var(--ds-space-32) auto;
+}
+
+/* Accent arch sitting behind and offset from the photo. */
+.home-hero__portrait-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--arch-radius);
+  background: linear-gradient(160deg, var(--ds-color-accent), color-mix(in srgb, var(--ds-color-accent) 55%, #f2a541));
+  transform: translate(18px, 18px) rotate(4deg);
+}
+
+/* Dotted texture patch peeking out at the bottom-left. */
+.home-hero__portrait-dots {
+  position: absolute;
+  left: -28px;
+  bottom: -24px;
+  width: 112px;
+  height: 112px;
+  background-image: radial-gradient(var(--ds-color-text-muted) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  opacity: 0.5;
+}
+
+.home-hero__portrait-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--arch-radius);
+  overflow: hidden;
+  border: 3px solid color-mix(in srgb, var(--ds-color-accent) 45%, var(--ds-color-surface));
+  box-shadow: var(--ds-shadow-md);
+}
+
+.home-hero__portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Floating focus tags */
+.home-hero__tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-hero__tag {
+  --tag-hue: var(--ds-color-accent);
+  --tilt: 0deg;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  padding: var(--ds-space-8) var(--ds-space-12) var(--ds-space-8) var(--ds-space-8);
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  border-radius: var(--ds-radius-full);
+  box-shadow: var(--ds-shadow-md);
+  color: var(--ds-color-text-primary);
+  font-size: var(--ds-body-small-size);
+  font-weight: var(--ds-weight-semibold);
+  white-space: nowrap;
+  transform: rotate(var(--tilt));
+  animation: hero-tag-float 5s var(--ds-ease-standard) infinite;
+}
+
+.home-hero__tag-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--tag-hue);
+  color: #ffffff;
+}
+
+.home-hero__tag-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.home-hero__tag--1 {
+  --tag-hue: var(--ds-color-accent);
+  --tilt: -5deg;
+  top: 8%;
+  left: -22%;
+}
+
+.home-hero__tag--2 {
+  --tag-hue: #e8913a;
+  --tilt: 4deg;
+  top: 46%;
+  right: -26%;
+  animation-delay: -1.6s;
+}
+
+.home-hero__tag--3 {
+  --tag-hue: #2fa594;
+  --tilt: -3deg;
+  bottom: 6%;
+  left: -14%;
+  animation-delay: -3.2s;
+}
+
+@keyframes hero-tag-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--tilt));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__tag {
+    animation: none;
+  }
+}
+
+/* Keep tags inside the card on narrow screens. */
+@media (max-width: 639px) {
+  .home-hero__portrait {
+    width: min(240px, 64%);
+  }
+
+  .home-hero__tag {
+    font-size: var(--ds-caption-size);
+  }
+
+  .home-hero__tag--1 {
+    left: -10%;
+  }
+
+  .home-hero__tag--2 {
+    right: -10%;
+  }
+
+  .home-hero__tag--3 {
+    left: -8%;
+  }
 }
 
 @media (min-width: 1024px) {
   .home-hero__card {
     padding: var(--ds-space-48);
+  }
+
+  .home-hero__portrait {
+    width: min(320px, 70%);
   }
 }
