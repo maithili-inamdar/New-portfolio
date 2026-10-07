@@ -2,7 +2,7 @@ import { Section, Container, Button, TextLink } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
 import './Resume.css'
 
-const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
+const RESUME_HREF = '/Resume/Maithili_Inamdar_UXUI_Designer_Resume.pdf'
 
 const CONTACT_ITEMS = ['Pune, Maharashtra', '+91 9322652295', 'maithili.inamdar00@gmail.com']
 

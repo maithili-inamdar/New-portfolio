@@ -60,7 +60,7 @@ const NAV_LINKS = [
   { to: '/about', label: 'About', icon: 'about' },
 ]
 
-const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
+const RESUME_HREF = '/Resume/Maithili_Inamdar_UXUI_Designer_Resume.pdf'
 
 const BRAND_NAME = 'Maithili'
 

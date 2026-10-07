@@ -1,7 +1,7 @@
 import { Container, Section, SectionHeading, Divider, useSpotlight } from '../design-system'
 import './Footer.css'
 
-const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
+const RESUME_HREF = '/Resume/Maithili_Inamdar_UXUI_Designer_Resume.pdf'
 
 const CONTACT_LINKS = [
   {

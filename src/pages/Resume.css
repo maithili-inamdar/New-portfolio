@@ -55,7 +55,7 @@
   color: var(--ds-color-accent);
   margin: 0 0 var(--ds-space-12);
   padding-bottom: var(--ds-space-8);
-  border-bottom: 2px solid var(--ds-color-accent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ds-color-accent) 30%, transparent);
 }
 
 .resume-sheet__paragraph {
