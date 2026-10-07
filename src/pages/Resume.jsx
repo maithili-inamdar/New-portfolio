@@ -10,83 +10,48 @@ const LINKS = [
 ]
 
 const SUMMARY = [
-  'UX/UI Designer with 2 years of experience designing enterprise SaaS products across healthcare, field service management, HR systems, fleet management, IoT, compliance, POS, and AI-driven applications.',
-  'Experienced in transforming complex business requirements into intuitive user experiences through user research, information architecture, workflow design, wireframing, prototyping, and scalable design systems. Strong collaborator with product managers, developers, QA teams, and stakeholders throughout the product lifecycle.',
+  'UX/UI Designer with 2+ years of experience designing complex enterprise SaaS products across healthcare, field service management, HRMS, POS, golf management, and AI. Experienced in 0 to 1 product design, multi-role workflows, and scalable product experiences, with a strong focus on balancing user needs, business requirements, and implementation feasibility.',
+  'Currently serving notice period; available to join by 2 Nov, 2026.',
 ]
 
-const EXPERIENCE_GROUPS = [
-  {
-    title: 'Product Design',
-    points: [
-      'Designed end-to-end user experiences for enterprise SaaS products serving multiple business domains.',
-      'Worked across healthcare platforms including EHR/EMR, Physiotherapy, Behavioral Health, Addiction Medicine, and client discovery workflows.',
-      'Designed solutions for Field Service Management, Golf Management, HR Systems, POS, and AI-powered applications.',
-      'Created intuitive workflows for complex, data-intensive products with multiple user roles and permissions.',
-      'Built prototypes and micro-interactions to improve stakeholder alignment and usability testing, reducing review cycles by 25%.',
-      'Designed a comprehensive FSM SaaS platform & mobile app from scratch, simplifying onboarding and task management flows, reducing manual processes by 40%.',
-    ],
-  },
-  {
-    title: 'UX Process',
-    points: [
-      'Conducted product discovery through stakeholder discussions, requirement analysis, competitor research, and UX exploration.',
-      'Designed information architecture, user flows, task flows, wireframes, interactive prototypes, and high-fidelity interfaces.',
-      'Improved usability by simplifying workflows, reducing cognitive load, and maintaining consistency across products.',
-      'Validated design decisions through iterative feedback with product, engineering, QA, and business teams.',
-    ],
-  },
-  {
-    title: 'UI & Design Systems',
-    points: [
-      'Built reusable component libraries and scalable design systems to improve consistency across products.',
-      'Designed responsive interfaces for desktop and web applications.',
-      'Maintained accessibility standards (WCAG) while creating modern, user-friendly interfaces.',
-      'Created icons, illustrations, and supporting visual assets aligned with product branding.',
-    ],
-  },
-  {
-    title: 'Collaboration',
-    points: [
-      'Collaborated closely with product managers, developers, QA engineers, and stakeholders throughout the design lifecycle.',
-      'Worked within Agile teams from requirement gathering to implementation and design QA.',
-      'Ensured design feasibility through continuous communication with engineering teams.',
-    ],
-  },
-  {
-    title: 'AI & Productivity',
-    points: [
-      'Leveraged AI-powered design tools such as Claude, Bolt, Lovable, and Figma Make to accelerate ideation, prototyping, documentation, and design exploration.',
-    ],
-  },
-  {
-    title: 'Award',
-    points: ['Received Star Performer of the Year 2025.'],
-  },
+const EXPERIENCE_POINTS = [
+  'Designed end-to-end product experiences - information architecture, workflows, multiple role-based portals for enterprise SaaS applications across healthcare, field service management, golf management, HR systems, AI-powered products and POS.',
+  'Designed a Behavioral Health EHR from scratch, translating business requirements and discovery inputs into structured information architecture, user flows, task flows, wireframes, prototypes, and high-fidelity interfaces.',
+  'Built an FSM SaaS platform and mobile application from scratch, streamlining task-management workflows and reducing manual processes by 40%.',
+  'Translated requirements gathered through stakeholder interviews, discovery calls, and requirement-gathering sessions, collaborating with Business Analysts to define actionable UX solutions.',
+  'Mapped user and task flows, defined interaction patterns, and prototyped product experiences from early concepts through high-fidelity UI design.',
+  'Conducted competitor research and validated design solutions through iterative feedback from cross functional teams.',
+  'Established reusable component libraries and standardized design patterns to improve consistency and scalability across product interfaces.',
+  'Optimized stakeholder alignment through interactive prototypes and micro-interactions, contributing to a 25% reduction in design review cycles.',
+  'Collaborated within Agile/Scrum teams throughout discovery, design, implementation, and design QA, balancing user needs, business requirements, and technical feasibility.',
+  'Applied responsive design and WCAG accessibility principles across web and application interfaces.',
 ]
 
 const EDUCATION = {
-  degree: 'B Tech Civil Engineering',
+  degree: 'B Tech, Civil Engineering',
   school: 'RIT, Islampur, Sangli',
   timeline: 'June 2019 - March 2023',
 }
 
 const CERTIFICATIONS = [
-  { title: 'Graphics + UI/UX', issuer: 'Creative Concept, Kothrud.' },
-  { title: 'UI Kickstart Workshop', issuer: 'Growth School' },
-  { title: 'Generative AI Workshop', issuer: 'Growth School' },
+  { title: 'Graphics + UI/UX Design', issuer: 'Creative Concept, Kothrud', timeline: 'Sep 2023 - Apr 2024' },
+]
+
+const AWARDS = [
+  { title: 'Star Performer of the Year 2025', issuer: 'Thinkitive Technologies' },
 ]
 
 const DESIGN_SKILLS = [
-  'UX Design', 'UI Design', 'Wireframing', 'Prototyping', 'Product Designing',
+  'UX Design', 'UI Design', 'Wireframing', 'Prototyping', 'Product Design',
   'Auto Layout', 'Brainstorming', 'User Research', 'Accessibility (WCAG)',
-  'User Flow', 'Card Sorting', 'Design System', 'Branding', 'Heuristic Evaluation',
-  'Micro Interactions', 'Responsive', 'Color Theory', 'Info Architecture',
-  'User Centric Design', 'Heatmaps', 'Hi-Fidelity Mockup', 'Agile/Scrum',
+  'Task Flows', 'User Flows', 'Card Sorting', 'Design Systems', 'Component Libraries',
+  'Heuristic Evaluation', 'Microinteractions', 'Responsive Design', 'Information Architecture',
+  'User-Centered Design', 'Heatmaps', 'High-Fidelity UI Design', 'Design Handoff', 'Agile/Scrum',
 ]
 
 const TOOLS = [
-  'Figma', 'Illustrator', 'Photoshop', 'XD', 'AI Tools', 'Claude', 'Bolt',
-  'Lovable', 'Figma Make', 'Framer',
+  'Figma', 'FigJam', 'Miro', 'Claude', 'Lovable', 'Bolt', 'Figma Make', 'Jira',
+  'Framer', 'XD', 'Illustrator',
 ]
 
 const HOBBIES = ['Painting', 'Photography', 'Sketching']
@@ -143,19 +108,16 @@ function Resume() {
                         </h3>
                         <p className="ds-text-h4 resume-sheet__title">UI/UX Designer</p>
                       </div>
-                      <span className="ds-text-body-small resume-sheet__timeline">Aug 2024 - Current</span>
+                      <span className="ds-text-body-small resume-sheet__timeline">
+                        Aug 2024 - Oct 2026 (Serving Notice Period)
+                      </span>
                     </div>
 
-                    {EXPERIENCE_GROUPS.map((group) => (
-                      <div key={group.title} className="resume-sheet__group">
-                        <h4 className="ds-text-body resume-sheet__group-title">{group.title}</h4>
-                        <ul className="resume-sheet__list ds-text-body-small">
-                          {group.points.map((point) => (
-                            <li key={point}>{point}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+                    <ul className="resume-sheet__list ds-text-body-small">
+                      {EXPERIENCE_POINTS.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
                   </section>
                 </div>
 
@@ -174,6 +136,19 @@ function Resume() {
                         <div key={cert.title}>
                           <p className="ds-text-body resume-sheet__strong">{cert.title}</p>
                           <p className="ds-text-body-small resume-sheet__muted">{cert.issuer}</p>
+                          <p className="ds-text-body-small resume-sheet__muted">{cert.timeline}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section className="resume-sheet__section">
+                    <h2 className="ds-text-label resume-sheet__label">Awards</h2>
+                    <div className="resume-sheet__cert-list">
+                      {AWARDS.map((award) => (
+                        <div key={award.title}>
+                          <p className="ds-text-body resume-sheet__strong">{award.title}</p>
+                          <p className="ds-text-body-small resume-sheet__muted">{award.issuer}</p>
                         </div>
                       ))}
                     </div>
