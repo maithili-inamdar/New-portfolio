@@ -154,8 +154,7 @@
   overflow: hidden;
   border: 3px solid color-mix(in srgb, var(--ds-color-accent) 45%, var(--ds-color-surface));
   box-shadow: var(--ds-shadow-md);
-  transform: perspective(900px) rotateY(calc(var(--mx) * 7deg)) rotateX(calc(var(--my) * -7deg));
-  transition: transform 0.6s var(--ease-out-soft), box-shadow 0.4s var(--ds-ease-standard);
+  transition: box-shadow 0.4s var(--ds-ease-standard);
 }
 
 .home-hero__stage:hover .home-hero__portrait-frame {
