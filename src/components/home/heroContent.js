@@ -7,9 +7,8 @@ export const heroContent = {
   description:
     'UX/UI Designer focused on simplifying complex workflows through thoughtful UX, clear interfaces, and scalable design systems.',
   visual: {
-    // User-provided illustration (cozy workspace / warm color palette).
-    // The whole visual theme is being built around this piece.
-    src: '/images/profile/hero-illustration.jpg',
-    alt: 'Illustration of a person working at a laptop in a warmly lit, plant-filled workspace',
+    // User-provided personal photo.
+    src: '/images/profile/MEE.jpeg',
+    alt: 'Portrait of Maithili smiling outdoors at night',
   },
 }
