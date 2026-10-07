@@ -103,62 +103,46 @@
   transform: scale(1) translateY(0);
 }
 
-/* Handwritten "hover me" note with an arrow pointing back at the trophy,
-   so visitors know the thumbnail is interactive. Fades out once hovered;
-   hidden on touch screens, which have no hover. */
-.experience__hover-hint {
+/* Idle cue: a soft gold shine sweeps across the thumbnail every few
+   seconds, hinting that it's interactive. Hidden while hovered. */
+.experience__recognition-image-wrap::after {
+  content: '';
   position: absolute;
-  top: calc(100% + 2px);
-  left: calc(100% - 10px);
-  display: flex;
-  align-items: flex-start;
-  gap: 2px;
-  color: var(--ds-color-accent);
-  font-family: 'Caveat', cursive;
-  font-size: 1.35rem;
-  line-height: 1;
-  white-space: nowrap;
-  rotate: -3deg;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--ds-radius-md);
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 236, 170, 0.6) 50%,
+    transparent 65%
+  );
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
   pointer-events: none;
-  transition: opacity var(--ds-transition-normal) var(--ds-ease-standard);
-  animation: experience-hint-bob 2.4s ease-in-out infinite;
+  animation: experience-thumb-shine 4.5s ease-in-out 1s infinite;
+  transition: opacity var(--ds-transition-fast) var(--ds-ease-standard);
 }
 
-.experience__hover-hint-arrow {
-  width: 28px;
-  height: 22px;
-  margin-top: -6px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.experience__recognition-image-wrap:hover .experience__hover-hint,
-.experience__recognition-image-wrap:focus-within .experience__hover-hint {
+.experience__recognition-image-wrap:hover::after,
+.experience__recognition-image-wrap:focus-within::after {
   opacity: 0;
 }
 
-@keyframes experience-hint-bob {
-  0%,
+@keyframes experience-thumb-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  30%,
   100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: -3px -3px;
-  }
-}
-
-@media (hover: none) {
-  .experience__hover-hint {
-    display: none;
+    background-position: 0% 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .experience__hover-hint {
+  .experience__recognition-image-wrap::after {
     animation: none;
+    opacity: 0;
   }
 }
 

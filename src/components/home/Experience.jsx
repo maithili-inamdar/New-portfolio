@@ -94,13 +94,6 @@ function Experience() {
                   aria-hidden="true"
                   className="experience__recognition-preview"
                 />
-                <span className="experience__hover-hint" aria-hidden="true">
-                  <svg viewBox="0 0 28 22" className="experience__hover-hint-arrow">
-                    <path d="M26 18C17 18 9 14 4 4" />
-                    <path d="M4 4l.6 6.4M4 4l6.2 1.6" />
-                  </svg>
-                  psst… hover me!
-                </span>
                 <span className="experience__confetti" aria-hidden="true">
                   {CONFETTI.map((piece, index) => (
                     <span
