@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Container, Button, ThemeToggle, Badge } from '../design-system'
+import { Container, ThemeToggle, Badge } from '../design-system'
 import './Navbar.css'
 
 // Inline stroke icons (24px grid) so the navbar has no icon-library dependency.
@@ -66,8 +66,6 @@ const BRAND_NAME = 'Maithili'
 
 const CONTACT_HREF = 'mailto:maithili.inamdar00@gmail.com'
 
-const CONFETTI_COUNT = 8
-
 // Marker scribbles drawn over each link on hover (and kept on the
 // active page), echoing the handwritten logo. Drawn in a 100x40 box
 // stretched over the link; pathLength=1 lets CSS draw any of them.
@@ -86,7 +84,7 @@ function Doodle({ name }) {
 }
 
 function Navbar() {
-  // Download button: arrow drops, label flips to a confirmation, confetti pops.
+  // Mobile CV tab: icon and label flip to a confirmation after downloading.
   const [downloaded, setDownloaded] = useState(false)
   const resetTimer = useRef(null)
 
@@ -163,32 +161,6 @@ function Navbar() {
                 </Badge>
               </a>
 
-              <span className="site-navbar__resume">
-                <Button
-                  href={RESUME_HREF}
-                  download
-                  variant="secondary"
-                  size="sm"
-                  onClick={handleDownload}
-                  className={`site-navbar__resume-btn ${downloaded ? 'site-navbar__resume-btn--done' : ''}`}
-                >
-                  <span className="site-navbar__resume-icon" aria-hidden="true">
-                    {downloaded ? '✓' : '↓'}
-                  </span>
-                  <span aria-live="polite">{downloaded ? 'Resume saved!' : 'Download Resume'}</span>
-                </Button>
-                {downloaded && (
-                  <span className="site-navbar__confetti" aria-hidden="true">
-                    {Array.from({ length: CONFETTI_COUNT }, (_, index) => (
-                      <span
-                        key={index}
-                        className="site-navbar__confetti-bit"
-                        style={{ '--angle': `${(360 / CONFETTI_COUNT) * index}deg` }}
-                      />
-                    ))}
-                  </span>
-                )}
-              </span>
 
               <ThemeToggle size="sm" />
             </div>
