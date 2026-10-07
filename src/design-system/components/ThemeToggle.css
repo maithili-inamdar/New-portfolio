@@ -1,6 +1,10 @@
 .ds-theme-toggle__icon {
-  display: inline-block;
+  display: inline-flex;
   animation: ds-theme-toggle-spin 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ds-theme-toggle__icon svg {
+  display: block;
 }
 
 .ds-theme-toggle:hover .ds-theme-toggle__icon {
