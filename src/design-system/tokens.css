@@ -16,6 +16,8 @@
   --ds-color-text-muted: #8a8a8a;
 
   --ds-color-border: #dedbd8;
+  /* Page background grid - a touch softer than borders so it stays quiet. */
+  --ds-color-grid-line: #ebe9e5;
 
   --ds-color-accent: #635bff;
   --ds-color-accent-hover: #5148e5;
@@ -178,6 +180,7 @@
   --ds-color-text-muted: #7d7d7a;
 
   --ds-color-border: #2e2e2e;
+  --ds-color-grid-line: var(--ds-color-border);
 
   --ds-color-accent: #7b74ff;
   --ds-color-accent-hover: #8f89ff;

@@ -5,7 +5,7 @@ const SPACING = 48
 
 /**
  * Full-viewport decorative grid rendered behind all page content. Static -
- * base line color reads --ds-color-border at runtime so it adapts
+ * base line color reads --ds-color-grid-line at runtime so it adapts
  * automatically between light/dark themes.
  */
 function GridBackground() {
@@ -19,7 +19,9 @@ function GridBackground() {
     let height = 0
 
     function baseLineColor() {
-      const value = getComputedStyle(document.documentElement).getPropertyValue('--ds-color-border').trim()
+      const styles = getComputedStyle(document.documentElement)
+      const value =
+        styles.getPropertyValue('--ds-color-grid-line').trim() || styles.getPropertyValue('--ds-color-border').trim()
       return value || 'rgba(255,255,255,0.08)'
     }
 
