@@ -138,8 +138,8 @@
 /* Long, thin streamer - the 3D flutter makes it look like it curls. */
 .experience__confetti-piece--ribbon {
   width: 3px;
-  height: 20px;
-  margin: -10px -1.5px;
+  height: 30px;
+  margin: -15px -1.5px;
   border-radius: 2px;
 }
 
