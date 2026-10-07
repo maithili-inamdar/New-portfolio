@@ -37,8 +37,8 @@
   display: inline-block;
   animation-duration: 1.2s;
   animation-timing-function: ease-in-out;
-  /* Keep the wave rippling for as long as the logo is hovered. */
-  animation-iteration-count: infinite;
+  /* Wave three times per hover, then settle. */
+  animation-iteration-count: 3;
   animation-delay: calc(var(--letter-index) * 0.1s);
 }
 
