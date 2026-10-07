@@ -65,12 +65,6 @@ function Hero() {
                 <div className="home-hero__portrait-frame">
                   <img src={visual.src} alt={visual.alt} className="home-hero__portrait-img" />
                 </div>
-                <div className="home-hero__cursor" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" className="home-hero__cursor-arrow">
-                    <path d="M4 2.5 19.5 11l-7 1.9L9 20 4 2.5Z" />
-                  </svg>
-                  <span className="home-hero__cursor-label">{visual.cursorLabel}</span>
-                </div>
                 <ul className="home-hero__tags" aria-label="Focus areas">
                   {focusTags.map((tag, index) => (
                     <li key={tag.label} className={`home-hero__tag home-hero__tag--${index + 1}`}>

@@ -138,52 +138,6 @@
   object-fit: cover;
 }
 
-/* Multiplayer-style cursor with a name label. */
-.home-hero__cursor {
-  --cursor-color: #e5579a;
-  position: absolute;
-  right: -8%;
-  bottom: 16%;
-  display: flex;
-  align-items: flex-start;
-  pointer-events: none;
-  animation: hero-cursor-wander 7s var(--ds-ease-standard) infinite;
-}
-
-.home-hero__cursor-arrow {
-  width: 22px;
-  height: 22px;
-  fill: var(--cursor-color);
-  stroke: #ffffff;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
-}
-
-.home-hero__cursor-label {
-  margin-top: 16px;
-  margin-left: -4px;
-  padding: 2px var(--ds-space-8);
-  background-color: var(--cursor-color);
-  border-radius: var(--ds-radius-sm) var(--ds-radius-md) var(--ds-radius-md) var(--ds-radius-md);
-  color: #ffffff;
-  font-size: var(--ds-caption-size);
-  font-weight: var(--ds-weight-semibold);
-}
-
-@keyframes hero-cursor-wander {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  35% {
-    transform: translate(-22px, -14px);
-  }
-  65% {
-    transform: translate(-8px, 10px);
-  }
-}
-
 /* Floating focus tags */
 .home-hero__tags {
   list-style: none;
@@ -269,8 +223,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-hero__tag,
-  .home-hero__sparkle,
-  .home-hero__cursor {
+  .home-hero__sparkle {
     animation: none;
   }
 }
