@@ -5,7 +5,7 @@ export const heroContent = {
   greeting: "Hi, I'm Maithili.",
   headline: 'I design digital products that make complex workflows easier to understand and use.',
   description:
-    'Product Designer with 2+ years of experience designing SaaS and enterprise products across UX, UI, and design systems.',
+    'UX/UI Designer focused on simplifying complex workflows through thoughtful UX, clear interfaces, and scalable design systems.',
   visual: {
     // User-provided illustration (cozy workspace / warm color palette).
     // The whole visual theme is being built around this piece.
