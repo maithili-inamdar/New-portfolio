@@ -103,9 +103,10 @@
   transform: scale(1) translateY(0);
 }
 
-/* Clap burst: sits over the preview (same box), each clap flies out from
-   the centre along its own --angle and fades, looping while hovered. */
-.experience__claps {
+/* Confetti pop: sits over the preview (same box). Each piece launches
+   from the photo's centre, peaks, then falls with gravity while it
+   flutters, and fades. Plays once per hover (re-hover replays it). */
+.experience__confetti {
   position: absolute;
   bottom: calc(100% + var(--ds-space-8));
   left: 0;
@@ -113,46 +114,64 @@
   height: 200px;
   pointer-events: none;
   z-index: 3;
+  perspective: 600px;
 }
 
-.experience__clap {
+.experience__confetti-piece {
   position: absolute;
-  top: 50%;
+  top: 45%;
   left: 50%;
-  font-size: var(--size);
-  line-height: 1;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  background-color: var(--color);
+  border-radius: 1px;
   opacity: 0;
-  translate: -50% -50%;
 }
 
-.experience__recognition-image-wrap:hover .experience__clap,
-.experience__recognition-image-wrap:focus-within .experience__clap {
-  animation: experience-clap-fly 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) var(--delay) infinite;
+.experience__confetti-piece--strip {
+  width: 5px;
+  height: 11px;
+  margin: -5.5px -2.5px;
 }
 
-@keyframes experience-clap-fly {
+.experience__confetti-piece--dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+}
+
+.experience__recognition-image-wrap:hover .experience__confetti-piece,
+.experience__recognition-image-wrap:focus-within .experience__confetti-piece {
+  animation: experience-confetti-pop var(--duration) linear calc(0.08s + var(--delay)) both;
+}
+
+@keyframes experience-confetti-pop {
   0% {
-    opacity: 0;
-    transform: rotate(var(--angle)) translateY(0) rotate(calc(var(--angle) * -1)) scale(0.3);
-  }
-  25% {
     opacity: 1;
+    transform: translate(0, 0) rotate3d(1, 1, 0, 0deg) scale(0.4);
+    /* Launch: fast out, slowing toward the peak. */
+    animation-timing-function: cubic-bezier(0.15, 0.75, 0.4, 1);
   }
-  70% {
+  28% {
     opacity: 1;
-    transform: rotate(var(--angle)) translateY(calc(var(--distance) * -1)) rotate(calc(var(--angle) * -1))
-      scale(1) rotate(-12deg);
+    transform: translate(calc(var(--x) * 0.6), var(--peak)) rotate3d(1, 1, 0, calc(var(--spin) * 0.35)) scale(1);
+    /* Fall: gravity - slow at the top, speeding up. */
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  75% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: rotate(var(--angle)) translateY(calc(var(--distance) * -1.15)) rotate(calc(var(--angle) * -1))
-      scale(0.8) rotate(10deg) translateY(-14px);
+    transform: translate(var(--x), var(--fall)) rotate3d(1, 1, 0, var(--spin)) scale(0.9);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .experience__recognition-image-wrap:hover .experience__clap,
-  .experience__recognition-image-wrap:focus-within .experience__clap {
+  .experience__recognition-image-wrap:hover .experience__confetti-piece,
+  .experience__recognition-image-wrap:focus-within .experience__confetti-piece {
     animation: none;
   }
 }

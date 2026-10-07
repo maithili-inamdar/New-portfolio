@@ -10,16 +10,33 @@ function StarIcon() {
   )
 }
 
-// Claps that burst out around the award preview on hover. Each flies from
-// the photo's centre toward its own angle/distance, staggered so they keep
-// popping while the pointer stays.
-const CLAPS = Array.from({ length: 12 }, (_, index) => ({
-  emoji: index % 5 === 4 ? '✨' : '👏',
-  angle: index * 30 + (index % 2 ? 12 : -8),
-  distance: 118 + (index % 3) * 18,
-  size: 22 + (index % 4) * 3,
-  delay: (index * 0.13).toFixed(2),
-}))
+// Paper confetti that pops once from the award preview on hover. Values
+// come from a small seeded generator so the burst looks random but is
+// identical on every render.
+const CONFETTI_COLORS = ['#f5c542', '#e8a93a', '#ffe08a', 'var(--ds-color-accent)', '#ff8fb1', '#fff4d6']
+const CONFETTI_SHAPES = ['strip', 'square', 'dot']
+
+function seeded(seed) {
+  let value = seed
+  return () => {
+    value = (value * 16807) % 2147483647
+    return (value - 1) / 2147483646
+  }
+}
+
+const CONFETTI = (() => {
+  const random = seeded(7)
+  return Array.from({ length: 26 }, (_, index) => ({
+    color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
+    shape: CONFETTI_SHAPES[index % CONFETTI_SHAPES.length],
+    x: Math.round((random() * 2 - 1) * 150),
+    peak: Math.round(-60 - random() * 90),
+    fall: Math.round(70 + random() * 110),
+    spin: Math.round((random() > 0.5 ? 1 : -1) * (360 + random() * 540)),
+    delay: (random() * 0.08).toFixed(3),
+    duration: (1.1 + random() * 0.5).toFixed(2),
+  }))
+})()
 
 const HIGHLIGHTS = [
   'Designed enterprise SaaS and healthcare products across web and mobile - EHR, mental health, HR management, and field service management tools.',
@@ -76,20 +93,21 @@ function Experience() {
                   aria-hidden="true"
                   className="experience__recognition-preview"
                 />
-                <span className="experience__claps" aria-hidden="true">
-                  {CLAPS.map((clap, index) => (
+                <span className="experience__confetti" aria-hidden="true">
+                  {CONFETTI.map((piece, index) => (
                     <span
                       key={index}
-                      className="experience__clap"
+                      className={`experience__confetti-piece experience__confetti-piece--${piece.shape}`}
                       style={{
-                        '--angle': `${clap.angle}deg`,
-                        '--distance': `${clap.distance}px`,
-                        '--size': `${clap.size}px`,
-                        '--delay': `${clap.delay}s`,
+                        '--color': piece.color,
+                        '--x': `${piece.x}px`,
+                        '--peak': `${piece.peak}px`,
+                        '--fall': `${piece.fall}px`,
+                        '--spin': `${piece.spin}deg`,
+                        '--delay': `${piece.delay}s`,
+                        '--duration': `${piece.duration}s`,
                       }}
-                    >
-                      {clap.emoji}
-                    </span>
+                    />
                   ))}
                 </span>
               </div>
