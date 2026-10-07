@@ -10,6 +10,17 @@ function StarIcon() {
   )
 }
 
+// Claps that burst out around the award preview on hover. Each flies from
+// the photo's centre toward its own angle/distance, staggered so they keep
+// popping while the pointer stays.
+const CLAPS = Array.from({ length: 12 }, (_, index) => ({
+  emoji: index % 5 === 4 ? '✨' : '👏',
+  angle: index * 30 + (index % 2 ? 12 : -8),
+  distance: 118 + (index % 3) * 18,
+  size: 22 + (index % 4) * 3,
+  delay: (index * 0.13).toFixed(2),
+}))
+
 const HIGHLIGHTS = [
   'Designed enterprise SaaS and healthcare products across web and mobile - EHR, mental health, HR management, and field service management tools.',
   'Partnered with product managers, engineers, and QA to turn business requirements into scalable user experiences.',
@@ -65,6 +76,22 @@ function Experience() {
                   aria-hidden="true"
                   className="experience__recognition-preview"
                 />
+                <span className="experience__claps" aria-hidden="true">
+                  {CLAPS.map((clap, index) => (
+                    <span
+                      key={index}
+                      className="experience__clap"
+                      style={{
+                        '--angle': `${clap.angle}deg`,
+                        '--distance': `${clap.distance}px`,
+                        '--size': `${clap.size}px`,
+                        '--delay': `${clap.delay}s`,
+                      }}
+                    >
+                      {clap.emoji}
+                    </span>
+                  ))}
+                </span>
               </div>
               <p className="ds-text-body-small experience__recognition-text">
                 <StarIcon />
