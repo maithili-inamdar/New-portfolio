@@ -1,60 +1,97 @@
-import { Section, Container, Badge, Divider, TextLink } from '../design-system'
+import { Section, Container, Button, TextLink } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
 import './Resume.css'
 
-const CONTACT_ITEMS = ['+91 93226 52295', 'maithili.inamdar00@gmail.com', 'Pune, Maharashtra']
+const RESUME_HREF = '/Resume/Maithili Inamdar- resume.pdf'
+
+const CONTACT_ITEMS = ['Pune, Maharashtra', '+91 9322652295', 'maithili.inamdar00@gmail.com']
 
 const LINKS = [
-  { label: 'linkedin.com/in/maithiliinamdar', href: 'https://www.linkedin.com/in/maithiliinamdar/' },
-  { label: 'behance.net/maithiliinamdar', href: 'https://www.behance.net/maithiliinamdar' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/maithiliinamdar/' },
+  { label: 'Behance', href: 'https://www.behance.net/maithiliinamdar' },
 ]
 
-const SUMMARY = [
-  'UX/UI Designer with 2+ years of experience designing complex enterprise SaaS products across healthcare, field service management, HRMS, POS, golf management, and AI. Experienced in 0 to 1 product design, multi-role workflows, and scalable product experiences, with a strong focus on balancing user needs, business requirements, and implementation feasibility.',
-  'Currently serving notice period; available to join by 2 Nov, 2026.',
-]
+const SUMMARY =
+  'UX/UI Designer with 2+ years of experience designing complex enterprise SaaS products across healthcare, field service management, HRMS, POS, golf management, and AI. Experienced in 0 to 1 product design, multi-role workflows, and scalable product experiences, with a strong focus on balancing user needs, business requirements, and implementation feasibility. Currently serving notice period; available to join by 2 Nov, 2026.'
 
-const EXPERIENCE_POINTS = [
-  'Designed end-to-end product experiences - information architecture, workflows, multiple role-based portals for enterprise SaaS applications across healthcare, field service management, golf management, HR systems, AI-powered products and POS.',
-  'Designed a Behavioral Health EHR from scratch, translating business requirements and discovery inputs into structured information architecture, user flows, task flows, wireframes, prototypes, and high-fidelity interfaces.',
-  'Built an FSM SaaS platform and mobile application from scratch, streamlining task-management workflows and reducing manual processes by 40%.',
-  'Translated requirements gathered through stakeholder interviews, discovery calls, and requirement-gathering sessions, collaborating with Business Analysts to define actionable UX solutions.',
-  'Mapped user and task flows, defined interaction patterns, and prototyped product experiences from early concepts through high-fidelity UI design.',
-  'Conducted competitor research and validated design solutions through iterative feedback from cross functional teams.',
-  'Established reusable component libraries and standardized design patterns to improve consistency and scalability across product interfaces.',
-  'Optimized stakeholder alignment through interactive prototypes and micro-interactions, contributing to a 25% reduction in design review cycles.',
-  'Collaborated within Agile/Scrum teams throughout discovery, design, implementation, and design QA, balancing user needs, business requirements, and technical feasibility.',
-  'Applied responsive design and WCAG accessibility principles across web and application interfaces.',
-]
-
-const EDUCATION = {
-  degree: 'B Tech, Civil Engineering',
-  school: 'RIT, Islampur, Sangli',
-  timeline: 'June 2019 - March 2023',
+const EXPERIENCE = {
+  company: 'Thinkitive Technologies',
+  location: 'Pune, Maharashtra',
+  title: 'UI/UX Designer',
+  timeline: 'Aug 2024 - Oct 2026 (Serving Notice Period)',
+  points: [
+    'Designed end-to-end product experiences - information architecture, workflows, multiple role-based portals for enterprise SaaS applications across healthcare, field service management, golf management, HR systems, AI-powered products and POS.',
+    'Designed a Behavioral Health EHR from scratch, translating business requirements and discovery inputs into structured information architecture, user flows, task flows, wireframes, prototypes, and high-fidelity interfaces.',
+    'Built an FSM SaaS platform and mobile application from scratch, streamlining task-management workflows and reducing manual processes by 40%.',
+    'Translated requirements gathered through stakeholder interviews, discovery calls, and requirement-gathering sessions, collaborating with Business Analysts to define actionable UX solutions.',
+    'Mapped user and task flows, defined interaction patterns, and prototyped product experiences from early concepts through high-fidelity UI design.',
+    'Conducted competitor research and validated design solutions through iterative feedback from cross functional teams.',
+    'Established reusable component libraries and standardized design patterns to improve consistency and scalability across product interfaces.',
+    'Optimized stakeholder alignment through interactive prototypes and micro-interactions, contributing to a 25% reduction in design review cycles.',
+    'Collaborated within Agile/Scrum teams throughout discovery, design, implementation, and design QA, balancing user needs, business requirements, and technical feasibility.',
+    'Applied responsive design and WCAG accessibility principles across web and application interfaces.',
+  ],
 }
 
-const CERTIFICATIONS = [
-  { title: 'Graphics + UI/UX Design', issuer: 'Creative Concept, Kothrud', timeline: 'Sep 2023 - Apr 2024' },
+const SKILLS = [
+  {
+    label: 'Design Skills',
+    items: [
+      'UX Design', 'UI Design', 'Wireframing', 'Prototyping', 'Product Design', 'Auto Layout',
+      'Brainstorming', 'User Research', 'Accessibility (WCAG)', 'Task Flows', 'User Flows',
+      'Card Sorting', 'Design Systems', 'Component Libraries', 'Heuristic Evaluation',
+      'Microinteractions', 'Responsive Design', 'Information Architecture', 'User-Centered Design',
+      'Heatmaps', 'High-Fidelity UI Design', 'Design Handoff', 'Agile/Scrum',
+    ],
+  },
+  {
+    label: 'Tools',
+    items: [
+      'Figma', 'FigJam', 'Miro', 'Claude', 'Lovable', 'Bolt', 'Figma Make', 'Jira',
+      'Framer', 'XD', 'Illustrator',
+    ],
+  },
 ]
 
-const AWARDS = [
-  { title: 'Star Performer of the Year 2025', issuer: 'Thinkitive Technologies' },
+const EDUCATION = [
+  { title: 'B Tech, Civil Engineering', details: ['RIT, Islampur, Sangli', 'June 2019 - March 2023'] },
+  { title: 'Graphics + UI/UX Design', details: ['Creative Concept, Kothrud', 'Sep 2023 - Apr 2024'] },
 ]
 
-const DESIGN_SKILLS = [
-  'UX Design', 'UI Design', 'Wireframing', 'Prototyping', 'Product Design',
-  'Auto Layout', 'Brainstorming', 'User Research', 'Accessibility (WCAG)',
-  'Task Flows', 'User Flows', 'Card Sorting', 'Design Systems', 'Component Libraries',
-  'Heuristic Evaluation', 'Microinteractions', 'Responsive Design', 'Information Architecture',
-  'User-Centered Design', 'Heatmaps', 'High-Fidelity UI Design', 'Design Handoff', 'Agile/Scrum',
-]
-
-const TOOLS = [
-  'Figma', 'FigJam', 'Miro', 'Claude', 'Lovable', 'Bolt', 'Figma Make', 'Jira',
-  'Framer', 'XD', 'Illustrator',
-]
+const AWARDS = [{ title: 'Received Star Performer of the year 2025', details: ['Thinkitive Technologies'] }]
 
 const HOBBIES = ['Painting', 'Photography', 'Sketching']
+
+function DownloadIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 21h14" />
+    </svg>
+  )
+}
+
+function ResumeSection({ title, children }) {
+  return (
+    <section className="resume-sheet__section">
+      <h2 className="resume-sheet__heading">{title}</h2>
+      {children}
+    </section>
+  )
+}
+
+function EntryLine({ entry }) {
+  return (
+    <p className="ds-text-body-small resume-sheet__line">
+      <strong className="resume-sheet__strong">{entry.title}</strong>
+      {entry.details.map((detail) => (
+        <span key={detail} className="resume-sheet__muted"> | {detail}</span>
+      ))}
+    </p>
+  )
+}
 
 function Resume() {
   return (
@@ -63,131 +100,77 @@ function Resume() {
         <Container size="wide">
           <Reveal>
             <div className="resume-sheet">
-              <div className="resume-sheet__header">
+              <header className="resume-sheet__header">
                 <div className="resume-sheet__identity">
-                  <h1 className="ds-text-h1 resume-sheet__name">Maithili Inamdar</h1>
-                  <p className="ds-text-h4 resume-sheet__role">UX/UI Designer</p>
-                </div>
-                <div className="resume-sheet__contact">
-                  {CONTACT_ITEMS.map((item) => (
-                    <p key={item} className="ds-text-body-small">
-                      {item}
-                    </p>
-                  ))}
-                </div>
-              </div>
-
-              <div className="resume-sheet__links">
-                {LINKS.map((link) => (
-                  <TextLink key={link.href} href={link.href} external>
-                    {link.label}
-                  </TextLink>
-                ))}
-              </div>
-
-              <Divider className="resume-sheet__divider" />
-
-              <div className="resume-sheet__body">
-                <div className="resume-sheet__main">
-                  <section className="resume-sheet__section">
-                    <h2 className="ds-text-label resume-sheet__label">Summary</h2>
-                    {SUMMARY.map((paragraph) => (
-                      <p key={paragraph} className="ds-text-body resume-sheet__paragraph">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </section>
-
-                  <section className="resume-sheet__section">
-                    <h2 className="ds-text-label resume-sheet__label">Work Experience</h2>
-
-                    <div className="resume-sheet__role-head">
-                      <div>
-                        <h3 className="ds-text-body resume-sheet__company">
-                          Thinkitive Technologies <span className="resume-sheet__location">| Pune, Maharashtra</span>
-                        </h3>
-                        <p className="ds-text-h4 resume-sheet__title">UI/UX Designer</p>
-                      </div>
-                      <span className="ds-text-body-small resume-sheet__timeline">
-                        Aug 2024 - Oct 2026 (Serving Notice Period)
+                  <h1 className="ds-text-h2 resume-sheet__name">
+                    Maithili Inamdar <span className="resume-sheet__role">| UX/UI Designer</span>
+                  </h1>
+                  <p className="ds-text-body-small resume-sheet__contact">
+                    {CONTACT_ITEMS.join(' | ')}
+                  </p>
+                  <p className="ds-text-body-small resume-sheet__contact">
+                    {LINKS.map((link, index) => (
+                      <span key={link.href}>
+                        {index > 0 && ' | '}
+                        {link.label}:{' '}
+                        <TextLink href={link.href} external>
+                          {link.href.replace('https://www.', '').replace(/\/$/, '')}
+                        </TextLink>
                       </span>
-                    </div>
-
-                    <ul className="resume-sheet__list ds-text-body-small">
-                      {EXPERIENCE_POINTS.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  </section>
+                    ))}
+                  </p>
                 </div>
 
-                <div className="resume-sheet__sidebar">
-                  <section className="resume-sheet__section">
-                    <h2 className="ds-text-label resume-sheet__label">Education</h2>
-                    <p className="ds-text-body resume-sheet__strong">{EDUCATION.degree}</p>
-                    <p className="ds-text-body-small resume-sheet__muted">{EDUCATION.school}</p>
-                    <p className="ds-text-body-small resume-sheet__muted">{EDUCATION.timeline}</p>
-                  </section>
+                <Button href={RESUME_HREF} download variant="primary" size="md" className="resume-sheet__download">
+                  <DownloadIcon />
+                  Download Resume
+                </Button>
+              </header>
 
-                  <section className="resume-sheet__section">
-                    <h2 className="ds-text-label resume-sheet__label">Certifications</h2>
-                    <div className="resume-sheet__cert-list">
-                      {CERTIFICATIONS.map((cert) => (
-                        <div key={cert.title}>
-                          <p className="ds-text-body resume-sheet__strong">{cert.title}</p>
-                          <p className="ds-text-body-small resume-sheet__muted">{cert.issuer}</p>
-                          <p className="ds-text-body-small resume-sheet__muted">{cert.timeline}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
+              <ResumeSection title="Summary">
+                <p className="ds-text-body-small resume-sheet__paragraph">{SUMMARY}</p>
+              </ResumeSection>
 
-                  <section className="resume-sheet__section">
-                    <h2 className="ds-text-label resume-sheet__label">Awards</h2>
-                    <div className="resume-sheet__cert-list">
-                      {AWARDS.map((award) => (
-                        <div key={award.title}>
-                          <p className="ds-text-body resume-sheet__strong">{award.title}</p>
-                          <p className="ds-text-body-small resume-sheet__muted">{award.issuer}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
+              <ResumeSection title="Work Experience">
+                <p className="ds-text-body-small resume-sheet__line">
+                  <strong className="resume-sheet__strong">{EXPERIENCE.company}</strong>
+                  <span className="resume-sheet__muted"> - {EXPERIENCE.location}</span>
+                </p>
+                <p className="ds-text-body-small resume-sheet__line">
+                  <strong className="resume-sheet__strong resume-sheet__italic">{EXPERIENCE.title}</strong>
+                  <span className="resume-sheet__muted"> {EXPERIENCE.timeline}</span>
+                </p>
+                <ul className="resume-sheet__list ds-text-body-small">
+                  {EXPERIENCE.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </ResumeSection>
 
-                  <section className="resume-sheet__section">
-                    <h2 className="ds-text-label resume-sheet__label">Design Skills</h2>
-                    <div className="resume-sheet__badges">
-                      {DESIGN_SKILLS.map((skill) => (
-                        <Badge key={skill} variant="default">
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
-                  </section>
+              <ResumeSection title="Skills">
+                {SKILLS.map((group) => (
+                  <p key={group.label} className="ds-text-body-small resume-sheet__line">
+                    <strong className="resume-sheet__strong resume-sheet__italic">{group.label}</strong>
+                    <span className="resume-sheet__muted">: {group.items.join(', ')}</span>
+                  </p>
+                ))}
+              </ResumeSection>
 
-                  <section className="resume-sheet__section">
-                    <h2 className="ds-text-label resume-sheet__label">Tools</h2>
-                    <div className="resume-sheet__badges">
-                      {TOOLS.map((tool) => (
-                        <Badge key={tool} variant="default">
-                          {tool}
-                        </Badge>
-                      ))}
-                    </div>
-                  </section>
+              <ResumeSection title="Education & Certifications">
+                {EDUCATION.map((entry) => (
+                  <EntryLine key={entry.title} entry={entry} />
+                ))}
+              </ResumeSection>
 
-                  <section className="resume-sheet__section">
-                    <h2 className="ds-text-label resume-sheet__label">Hobbies</h2>
-                    <div className="resume-sheet__badges">
-                      {HOBBIES.map((hobby) => (
-                        <Badge key={hobby} variant="default">
-                          {hobby}
-                        </Badge>
-                      ))}
-                    </div>
-                  </section>
-                </div>
-              </div>
+              <ResumeSection title="Awards">
+                {AWARDS.map((entry) => (
+                  <EntryLine key={entry.title} entry={entry} />
+                ))}
+              </ResumeSection>
+
+              <ResumeSection title="Hobbies">
+                <p className="ds-text-body-small resume-sheet__line resume-sheet__muted">{HOBBIES.join(', ')}</p>
+              </ResumeSection>
             </div>
           </Reveal>
         </Container>
