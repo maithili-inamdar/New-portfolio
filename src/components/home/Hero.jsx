@@ -59,7 +59,7 @@ function Hero() {
                     className={`home-hero__sparkle home-hero__sparkle--${n}`}
                     aria-hidden="true"
                   >
-                    <path d="M12 1.5c.6 5.6 2.9 7.9 8.5 8.5v4c-5.6.6-7.9 2.9-8.5 8.5h0c-.6-5.6-2.9-7.9-8.5-8.5v-4c5.6-.6 7.9-2.9 8.5-8.5Z" />
+                    <path d="M12 1C12.7 7 17 11.3 23 12C17 12.7 12.7 17 12 23C11.3 17 7 12.7 1 12C7 11.3 11.3 7 12 1Z" />
                   </svg>
                 ))}
                 <div className="home-hero__portrait-frame">
