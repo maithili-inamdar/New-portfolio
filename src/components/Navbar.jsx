@@ -161,7 +161,6 @@ function Navbar() {
                 </Badge>
               </a>
 
-
               <ThemeToggle size="sm" />
             </div>
           </div>
