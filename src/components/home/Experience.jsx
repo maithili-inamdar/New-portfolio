@@ -14,7 +14,8 @@ function StarIcon() {
 // come from a small seeded generator so the burst looks random but is
 // identical on every render.
 const CONFETTI_COLORS = ['#f5c542', '#e8a93a', '#ffe08a', 'var(--ds-color-accent)', '#ff8fb1', '#fff4d6']
-const CONFETTI_SHAPES = ['strip', 'square', 'dot']
+// Weighted toward strips and long ribbons so the burst reads as paper streamers.
+const CONFETTI_SHAPES = ['strip', 'ribbon', 'square', 'strip', 'dot', 'ribbon', 'strip']
 
 function seeded(seed) {
   let value = seed
@@ -26,7 +27,7 @@ function seeded(seed) {
 
 const CONFETTI = (() => {
   const random = seeded(7)
-  return Array.from({ length: 26 }, (_, index) => ({
+  return Array.from({ length: 34 }, (_, index) => ({
     color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
     shape: CONFETTI_SHAPES[index % CONFETTI_SHAPES.length],
     x: Math.round((random() * 2 - 1) * 150),
