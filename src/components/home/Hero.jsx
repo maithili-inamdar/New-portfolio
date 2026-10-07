@@ -16,6 +16,13 @@ const tagIcons = {
       <path d="m12.6 11.9 5 5" />
     </svg>
   ),
+  prototype: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2.5" y="4" width="7" height="6" rx="1.5" />
+      <rect x="14.5" y="14" width="7" height="6" rx="1.5" />
+      <path d="M6 10v3.5a2.5 2.5 0 0 0 2.5 2.5h6" />
+    </svg>
+  ),
   system: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
@@ -44,6 +51,17 @@ function Hero() {
               <div className="home-hero__portrait">
                 <div className="home-hero__portrait-backdrop" aria-hidden="true" />
                 <div className="home-hero__portrait-dots" aria-hidden="true" />
+                <div className="home-hero__portrait-dots home-hero__portrait-dots--top" aria-hidden="true" />
+                {[1, 2, 3].map((n) => (
+                  <svg
+                    key={n}
+                    viewBox="0 0 24 24"
+                    className={`home-hero__sparkle home-hero__sparkle--${n}`}
+                    aria-hidden="true"
+                  >
+                    <path d="M12 1.5c.6 5.6 2.9 7.9 8.5 8.5v4c-5.6.6-7.9 2.9-8.5 8.5h0c-.6-5.6-2.9-7.9-8.5-8.5v-4c5.6-.6 7.9-2.9 8.5-8.5Z" />
+                  </svg>
+                ))}
                 <div className="home-hero__portrait-frame">
                   <img src={visual.src} alt={visual.alt} className="home-hero__portrait-img" />
                 </div>

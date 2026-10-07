@@ -18,5 +18,6 @@ export const heroContent = {
     { label: 'UX Research', icon: 'research' },
     { label: 'Interface Design', icon: 'interface' },
     { label: 'Design Systems', icon: 'system' },
+    { label: 'Prototyping', icon: 'prototype' },
   ],
 }
