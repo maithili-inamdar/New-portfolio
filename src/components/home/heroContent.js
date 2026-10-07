@@ -10,6 +10,8 @@ export const heroContent = {
     // User-provided personal photo.
     src: '/images/profile/MEE.jpeg',
     alt: 'Portrait of Maithili smiling outdoors at night',
+    // Speech bubble that pops out beside the photo on hover.
+    hello: 'Hi there!',
   },
   // Floating tags around the portrait. icon keys map to SVGs in Hero.jsx.
   focusTags: [

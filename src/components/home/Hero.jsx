@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Section, Container, Grid, GridItem, Badge } from '../../design-system'
 import { heroContent } from './heroContent.js'
 import './Hero.css'
@@ -33,8 +34,30 @@ const tagIcons = {
   ),
 }
 
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 function Hero() {
   const { roleLabel, greeting, headline, description, visual, focusTags } = heroContent
+  const stageRef = useRef(null)
+
+  // Portrait parallax: publish the cursor position as -1..1 CSS vars so
+  // each layer can shift by its own depth. Mouse only - touch stays still.
+  function handlePointerMove(event) {
+    const stage = stageRef.current
+    if (!stage || event.pointerType !== 'mouse' || prefersReducedMotion()) return
+    const rect = stage.getBoundingClientRect()
+    const mx = ((event.clientX - rect.left) / rect.width) * 2 - 1
+    const my = ((event.clientY - rect.top) / rect.height) * 2 - 1
+    stage.style.setProperty('--mx', Math.max(-1, Math.min(1, mx)).toFixed(3))
+    stage.style.setProperty('--my', Math.max(-1, Math.min(1, my)).toFixed(3))
+  }
+
+  function handlePointerLeave() {
+    stageRef.current?.style.setProperty('--mx', '0')
+    stageRef.current?.style.setProperty('--my', '0')
+  }
 
   return (
     <Section spacing="sm" className="home-hero">
@@ -48,33 +71,43 @@ function Hero() {
               <p className="ds-text-body-large home-hero__description">{description}</p>
             </GridItem>
             <GridItem span={5} className="home-hero__visual">
-              <div className="home-hero__portrait">
-                <div className="home-hero__portrait-backdrop" aria-hidden="true" />
-                <div className="home-hero__portrait-dots" aria-hidden="true" />
-                <div className="home-hero__portrait-dots home-hero__portrait-dots--top" aria-hidden="true" />
-                {[1, 2, 3].map((n) => (
-                  <svg
-                    key={n}
-                    viewBox="0 0 24 24"
-                    className={`home-hero__sparkle home-hero__sparkle--${n}`}
-                    aria-hidden="true"
-                  >
-                    <path d="M12 1C12.7 7 17 11.3 23 12C17 12.7 12.7 17 12 23C11.3 17 7 12.7 1 12C7 11.3 11.3 7 12 1Z" />
-                  </svg>
-                ))}
-                <div className="home-hero__portrait-frame">
-                  <img src={visual.src} alt={visual.alt} className="home-hero__portrait-img" />
-                </div>
-                <ul className="home-hero__tags" aria-label="Focus areas">
-                  {focusTags.map((tag, index) => (
-                    <li key={tag.label} className={`home-hero__tag home-hero__tag--${index + 1}`}>
-                      <span className="home-hero__tag-icon" aria-hidden="true">
-                        {tagIcons[tag.icon]}
-                      </span>
-                      <span className="home-hero__tag-label">{tag.label}</span>
-                    </li>
+              <div
+                className="home-hero__stage"
+                ref={stageRef}
+                onPointerMove={handlePointerMove}
+                onPointerLeave={handlePointerLeave}
+              >
+                <div className="home-hero__portrait">
+                  <div className="home-hero__portrait-backdrop" aria-hidden="true" />
+                  <div className="home-hero__portrait-dots" aria-hidden="true" />
+                  <div className="home-hero__portrait-dots home-hero__portrait-dots--top" aria-hidden="true" />
+                  {[1, 2, 3].map((n) => (
+                    <svg
+                      key={n}
+                      viewBox="0 0 24 24"
+                      className={`home-hero__sparkle home-hero__sparkle--${n}`}
+                      aria-hidden="true"
+                    >
+                      <path d="M12 1C12.7 7 17 11.3 23 12C17 12.7 12.7 17 12 23C11.3 17 7 12.7 1 12C7 11.3 11.3 7 12 1Z" />
+                    </svg>
                   ))}
-                </ul>
+                  <div className="home-hero__portrait-frame">
+                    <img src={visual.src} alt={visual.alt} className="home-hero__portrait-img" />
+                  </div>
+                  <span className="home-hero__hello" aria-hidden="true">
+                    {visual.hello} <span className="home-hero__hello-wave">👋</span>
+                  </span>
+                  <ul className="home-hero__tags" aria-label="Focus areas">
+                    {focusTags.map((tag, index) => (
+                      <li key={tag.label} className={`home-hero__tag home-hero__tag--${index + 1}`}>
+                        <span className="home-hero__tag-icon" aria-hidden="true">
+                          {tagIcons[tag.icon]}
+                        </span>
+                        <span className="home-hero__tag-label">{tag.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </GridItem>
           </Grid>
