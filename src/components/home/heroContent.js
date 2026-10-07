@@ -10,6 +10,9 @@ export const heroContent = {
     // User-provided personal photo.
     src: '/images/profile/MEE.jpeg',
     alt: 'Portrait of Maithili smiling outdoors at night',
+    // Labels for the design-canvas treatment around the photo.
+    layerName: 'maithili.jpeg',
+    cursorLabel: 'You',
   },
   // Floating tags around the portrait. icon keys map to SVGs in Hero.jsx.
   focusTags: [

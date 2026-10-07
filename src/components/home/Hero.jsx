@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Section, Container, Grid, GridItem, Badge } from '../../design-system'
 import { heroContent } from './heroContent.js'
 import './Hero.css'
@@ -26,8 +27,28 @@ const tagIcons = {
   ),
 }
 
+// Tracks an element's rendered size so the canvas size badge shows real dimensions.
+function useElementSize() {
+  const ref = useRef(null)
+  const [size, setSize] = useState(null)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node || typeof ResizeObserver === 'undefined') return undefined
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.target.getBoundingClientRect()
+      setSize({ width: Math.round(width), height: Math.round(height) })
+    })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  return [ref, size]
+}
+
 function Hero() {
   const { roleLabel, greeting, headline, description, visual, focusTags } = heroContent
+  const [frameRef, frameSize] = useElementSize()
 
   return (
     <Section spacing="sm" className="home-hero">
@@ -44,8 +65,27 @@ function Hero() {
               <div className="home-hero__portrait">
                 <div className="home-hero__portrait-backdrop" aria-hidden="true" />
                 <div className="home-hero__portrait-dots" aria-hidden="true" />
-                <div className="home-hero__portrait-frame">
+                <div className="home-hero__portrait-frame" ref={frameRef}>
                   <img src={visual.src} alt={visual.alt} className="home-hero__portrait-img" />
+                </div>
+                {/* Design-canvas dressing: selection box, layer name, size badge, cursor. */}
+                <div className="home-hero__selection" aria-hidden="true">
+                  <span className="home-hero__layer-name">{visual.layerName}</span>
+                  <span className="home-hero__handle home-hero__handle--tl" />
+                  <span className="home-hero__handle home-hero__handle--tr" />
+                  <span className="home-hero__handle home-hero__handle--bl" />
+                  <span className="home-hero__handle home-hero__handle--br" />
+                  {frameSize && (
+                    <span className="home-hero__size-badge">
+                      {frameSize.width} × {frameSize.height}
+                    </span>
+                  )}
+                </div>
+                <div className="home-hero__cursor" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="home-hero__cursor-arrow">
+                    <path d="M4 2.5 19.5 11l-7 1.9L9 20 4 2.5Z" />
+                  </svg>
+                  <span className="home-hero__cursor-label">{visual.cursorLabel}</span>
                 </div>
                 <ul className="home-hero__tags" aria-label="Focus areas">
                   {focusTags.map((tag, index) => (
