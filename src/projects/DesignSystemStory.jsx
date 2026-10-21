@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
 import './DesignSystemStory.css'
 
@@ -65,6 +65,12 @@ const TABS = [
     src: `${ASSET_PATH}/ds-button.png`,
     width: 1360,
     height: 1060,
+    frames: [
+      { label: 'Filled', x: 30, y: 61, w: 1298, h: 216 },
+      { label: 'Outlined', x: 30, y: 301, w: 1298, h: 216 },
+      { label: 'Neutral', x: 30, y: 541, w: 1298, h: 216 },
+      { label: 'Text', x: 30, y: 781, w: 1298, h: 216 },
+    ],
     caption: 'Filled, outlined, neutral and text styles in three sizes, with icon-only and disabled versions.',
   },
   {
@@ -74,6 +80,12 @@ const TABS = [
     src: `${ASSET_PATH}/ds-input.png`,
     width: 3150,
     height: 810,
+    frames: [
+      { label: 'Default', x: 76, y: 66, w: 720, h: 634 },
+      { label: 'Filled', x: 836, y: 66, w: 719, h: 634 },
+      { label: 'Disabled', x: 1595, y: 66, w: 721, h: 634 },
+      { label: 'Error', x: 2355, y: 66, w: 721, h: 634 },
+    ],
     caption: 'Text, card and multi-select fields with default, filled, disabled and error states, each with hint text.',
   },
   {
@@ -83,6 +95,12 @@ const TABS = [
     src: `${ASSET_PATH}/ds-checkbox.png`,
     width: 1000,
     height: 640,
+    frames: [
+      { label: 'Unchecked', x: 651, y: 58, w: 249, h: 80 },
+      { label: 'Checked', x: 651, y: 146, w: 249, h: 80 },
+      { label: 'Indeterminate', x: 651, y: 322, w: 249, h: 80 },
+      { label: 'Two sizes', x: 37, y: 423, w: 479, h: 183 },
+    ],
     caption: 'Two sizes, with checked, indeterminate and disabled states, alone or with a label.',
   },
   {
@@ -92,6 +110,12 @@ const TABS = [
     src: `${ASSET_PATH}/ds-radio.png`,
     width: 860,
     height: 460,
+    frames: [
+      { label: 'Unselected', x: 517, y: 58, w: 226, h: 80 },
+      { label: 'Selected', x: 517, y: 146, w: 226, h: 80 },
+      { label: 'Disabled', x: 517, y: 234, w: 226, h: 167 },
+      { label: 'Two sizes', x: 40, y: 247, w: 333, h: 182 },
+    ],
     caption: 'Two sizes, with selected and disabled states, alone or with a label.',
   },
   {
@@ -101,6 +125,12 @@ const TABS = [
     src: `${ASSET_PATH}/ds-toggle.png`,
     width: 1080,
     height: 560,
+    frames: [
+      { label: 'Off', x: 700, y: 66, w: 267, h: 90 },
+      { label: 'On', x: 700, y: 178, w: 267, h: 90 },
+      { label: 'Disabled', x: 700, y: 289, w: 267, h: 203 },
+      { label: 'Two sizes', x: 38, y: 312, w: 518, h: 214 },
+    ],
     caption: 'Two sizes, on and off, with disabled states, alone or with a label.',
   },
   {
@@ -110,6 +140,10 @@ const TABS = [
     src: `${ASSET_PATH}/ds-tabs.png`,
     width: 1760,
     height: 460,
+    frames: [
+      { label: 'Underline and filled', x: 61, y: 32, w: 1638, h: 159 },
+      { label: 'Plain and segmented', x: 40, y: 256, w: 1680, h: 170 },
+    ],
     caption: 'Underline, filled and segmented tab styles.',
   },
   {
@@ -119,6 +153,14 @@ const TABS = [
     src: `${ASSET_PATH}/ds-table-cell.png`,
     width: 1060,
     height: 960,
+    frames: [
+      { label: 'Header', x: 71, y: 63, w: 918, h: 158 },
+      { label: 'Actions', x: 71, y: 243, w: 918, h: 164 },
+      { label: 'Badges', x: 71, y: 431, w: 918, h: 65 },
+      { label: 'Rich row', x: 71, y: 520, w: 918, h: 97 },
+      { label: 'Row menu', x: 71, y: 640, w: 918, h: 70 },
+      { label: 'Radio and toggle', x: 71, y: 735, w: 918, h: 152 },
+    ],
     caption: 'Building blocks for table rows: sortable headers, actions, badges, avatars, row menus, radio and toggle cells.',
   },
 ]
@@ -127,6 +169,83 @@ const FOUNDATION_CAPTIONS = {
   color: 'Ten-step scales for primary, status, grey and stroke colours, plus a data-visualisation set. Hover a swatch for its value.',
   type: 'Poppins, with a fixed scale of sizes and line heights from page titles down to buttons and links.',
   grid: 'A 12-column grid on a 1440px desktop canvas, with a 64px top header and a 64px side nav.',
+}
+
+function usePrefersReducedMotion() {
+  const [reduced] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+  return reduced
+}
+
+/* A looping walkthrough of one component image: a spotlight moves through the
+   states the image shows, with a chip per step. Pauses on hover and focus. */
+function ComponentDemo({ tab }) {
+  const [frame, setFrame] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const reduced = usePrefersReducedMotion()
+  const count = tab.frames.length
+
+  useEffect(() => {
+    setFrame(0)
+  }, [tab.id])
+
+  useEffect(() => {
+    if (reduced || paused) return undefined
+    const timer = setInterval(() => setFrame((f) => (f + 1) % count), 2200)
+    return () => clearInterval(timer)
+  }, [tab.id, paused, reduced, count])
+
+  const current = tab.frames[frame] ?? tab.frames[0]
+  const pad = 14
+  const box = {
+    left: `${((current.x - pad) / tab.width) * 100}%`,
+    top: `${((current.y - pad) / tab.height) * 100}%`,
+    width: `${((current.w + pad * 2) / tab.width) * 100}%`,
+    height: `${((current.h + pad * 2) / tab.height) * 100}%`,
+  }
+
+  return (
+    <div
+      className="dsys__comp"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <a
+        href={tab.src}
+        target="_blank"
+        rel="noreferrer"
+        className="dsys__image-link"
+        aria-label={`Open ${tab.label} full size`}
+      >
+        <img
+          key={tab.id}
+          src={tab.src}
+          alt={`${tab.label} component states`}
+          width={tab.width}
+          height={tab.height}
+          className="dsys__image"
+          loading="lazy"
+        />
+        <span className="dsys__spot" style={box} aria-hidden="true" />
+      </a>
+      <div className="dsys__chips" role="group" aria-label={`${tab.label} states`}>
+        {tab.frames.map((f, i) => (
+          <button
+            type="button"
+            key={f.label}
+            className={`dsys__chip ${i === frame ? 'dsys__chip--active' : ''}`}
+            aria-pressed={i === frame}
+            onClick={() => setFrame(i)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 function ColorStage() {
@@ -300,6 +419,7 @@ function DesignSystemStory() {
                 </div>
               )
             })}
+            <p className="dsys__rail-more" role="presentation">+ Many more components</p>
           </div>
 
           <div className="dsys__stage" id="dsys-panel" role="tabpanel" aria-labelledby={`dsys-tab-${active}`}>
@@ -307,27 +427,15 @@ function DesignSystemStory() {
               {active === 'color' && <ColorStage />}
               {active === 'type' && <TypeStage />}
               {active === 'grid' && <GridStage />}
-              {tab.src && (
-                <a
-                  href={tab.src}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="dsys__image-link"
-                  aria-label={`Open ${tab.label} full size`}
-                >
-                  <img
-                    key={tab.id}
-                    src={tab.src}
-                    alt={`${tab.label} component states`}
-                    width={tab.width}
-                    height={tab.height}
-                    className="dsys__image"
-                    loading="lazy"
-                  />
-                </a>
-              )}
+              {tab.src && <ComponentDemo tab={tab} />}
             </div>
             <p className="dsys__caption">{caption}</p>
+            {tab.group === 'Components' && (
+              <p className="dsys__more">
+                <span aria-hidden="true">+</span>
+                A small selection. The library has many more components.
+              </p>
+            )}
           </div>
         </div>
       </Reveal>
