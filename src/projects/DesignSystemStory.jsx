@@ -2,38 +2,14 @@ import { useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
 import './DesignSystemStory.css'
 
-/* Swatches sampled from the exported colour sheet, 01 (lightest) to 10. */
-const PALETTES = [
-  {
-    name: 'Primary',
-    main: 7,
-    colors: ['#e0eef7', '#cde4f4', '#9ec5e4', '#7daed6', '#5a8ec7', '#4671a8', '#3e6296', '#304476', '#1a2b56', '#1f2a48'],
-  },
-  {
-    name: 'Success',
-    colors: ['#e9fbef', '#c5f0d5', '#9edfb7', '#72c899', '#4caf76', '#3c9b61', '#2f7e4e', '#24673c', '#1c5431', '#154025'],
-  },
-  {
-    name: 'Warning',
-    colors: ['#fdf4e5', '#fbe1be', '#fac38d', '#f4a45d', '#f18a3f', '#e37828', '#c9641c', '#a95413', '#89430f', '#6b340d'],
-  },
-  {
-    name: 'Error',
-    colors: ['#fceced', '#f7d7da', '#f3bfc3', '#f2999f', '#ee7179', '#ea4a52', '#da363f', '#c72c32', '#a52228', '#871a20'],
-  },
-  {
-    name: 'Grey',
-    colors: ['#f5f5f5', '#e9e9e9', '#dbdbdb', '#a5a5a5', '#7c7c7c', '#5e5e5e', '#4f4f4f', '#383838', '#2a2a2a', '#1e2126'],
-  },
-  {
-    name: 'Stroke',
-    colors: ['#f7f6fb', '#f3f2f8', '#e2e1e7', '#d2d1d7', '#c6c6c8', '#bfbec3', '#a2a1a7', '#8e8e93', '#76757b', '#636267'],
-  },
-  {
-    name: 'Data viz',
-    labels: ['Gray', 'Cyan', 'Yellow', 'Pink', 'Teal', 'Purple', 'Orange', 'Red', 'Green', 'Blue'],
-    colors: ['#c6c6c8', '#7fc8d7', '#f4d279', '#da85a4', '#5ea8a9', '#a88ac6', '#e6a156', '#e16b6b', '#5aae72', '#4c89d9'],
-  },
+/* The colours that carry the product: the primary, the patient portal's
+   warm background, and the three status colours (step 08 of each scale). */
+const KEY_COLORS = [
+  { key: 'primary', name: 'Primary', hex: '#304575', ink: '#ffffff' },
+  { key: 'portal', name: 'Patient portal background', hex: '#FEFBF6', ink: '#2a2a2a' },
+  { key: 'success', name: 'Success', hex: '#24673D', ink: '#ffffff' },
+  { key: 'warning', name: 'Warning', hex: '#A95413', ink: '#ffffff' },
+  { key: 'error', name: 'Error', hex: '#C72C32', ink: '#ffffff' },
 ]
 
 const TYPE_SIZES = ['56', '48', '40', '32', '24', '18', '16', '14', '12']
@@ -51,42 +27,19 @@ function Tile({ kind, title, className = '', index = 0, children }) {
 }
 
 function ColorTile() {
-  const [hover, setHover] = useState(null)
-  const readout = hover
-    ? `${hover.family} ${String(hover.index + 1).padStart(2, '0')}${hover.main ? ' (main)' : ''} · ${hover.color.toUpperCase()}`
-    : 'Hover a swatch'
-
   return (
-    <div className="dsys__color">
-      {PALETTES.map((palette) => (
-        <div className="dsys__color-row" key={palette.name}>
-          <span className="dsys__color-name">{palette.name}</span>
-          <div className="dsys__swatches">
-            {palette.colors.map((color, index) => {
-              const label = palette.labels ? palette.labels[index] : null
-              const main = palette.main === index
-              const info = { family: label ? `${palette.name} · ${label}` : palette.name, index, color, main }
-              return (
-                <button
-                  type="button"
-                  key={color + index}
-                  className={`dsys__swatch ${main ? 'dsys__swatch--main' : ''}`}
-                  style={{ backgroundColor: color }}
-                  aria-label={`${info.family} ${index + 1} ${color}`}
-                  onMouseEnter={() => setHover(info)}
-                  onFocus={() => setHover(info)}
-                  onMouseLeave={() => setHover(null)}
-                  onBlur={() => setHover(null)}
-                />
-              )
-            })}
-          </div>
-        </div>
+    <ul className="dsys__colors">
+      {KEY_COLORS.map((color) => (
+        <li
+          key={color.key}
+          className={`dsys__color dsys__color--${color.key}`}
+          style={{ backgroundColor: color.hex, color: color.ink }}
+        >
+          <span className="dsys__color-name">{color.name}</span>
+          <span className="dsys__color-hex">{color.hex}</span>
+        </li>
       ))}
-      <p className="dsys__readout" aria-live="polite">
-        {readout}
-      </p>
-    </div>
+    </ul>
   )
 }
 
