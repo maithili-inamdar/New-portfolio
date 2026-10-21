@@ -156,7 +156,7 @@ const SUPPORTING = [
 
 /* One annotated screenshot: numbered markers pinned on the image, with a
    matching numbered list. Hovering or focusing a note lights its marker. */
-function Annotated({ screen, layout = 'stack' }) {
+export function Annotated({ screen, layout = 'stack' }) {
   const [active, setActive] = useState(null)
 
   return (
@@ -215,7 +215,7 @@ function Annotated({ screen, layout = 'stack' }) {
   )
 }
 
-function Decision({ n, title, lead, children }) {
+export function Decision({ n, title, lead, children }) {
   return (
     <div className="avail__decision">
       <header className="avail__decision-head">

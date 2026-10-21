@@ -12,6 +12,7 @@ import {
 import Reveal from '../components/Reveal.jsx'
 import NextProjects from './NextProjects.jsx'
 import AvailabilityStory from './AvailabilityStory.jsx'
+import ClinicalStory from './ClinicalStory.jsx'
 import './CaseStudy.css'
 
 const ASSET_PATH = '/images/projects/envera-health'
@@ -92,23 +93,6 @@ const PATIENT_MODULES = [
   'Billing',
   'Documents',
   'Settings',
-]
-
-const ENCOUNTER_SECTIONS = [
-  'Treatment context',
-  'Emotional vitals',
-  'Patient check-in',
-  'Session summary',
-  'Treatment focus',
-  'Interventions',
-  'Patient response',
-  'Progress',
-  'Functional impact',
-  'Action plan',
-  'Risk assessment',
-  'Mental status',
-  'Medical necessity',
-  'Plan',
 ]
 
 const PATIENT_ELEMENTS = [
@@ -287,67 +271,9 @@ function ProjectOne() {
 
               <Divider />
 
-              <Reveal as="section" id="clinical" className="case-study__section">
-                <h2 className="ds-text-h3">Clinical documentation &amp; the provider workspace</h2>
-                <p className="ds-text-body">
-                  <strong>Context.</strong> The provider dashboard sets the tone for the whole
-                  workspace: a panel-first view that answers "what's on my plate today" before
-                  anything else - scheduled sessions, billable-hours progress, pending
-                  documentation, and priority clinical alerts, all visible without navigating
-                  away.
-                </p>
-                <Reveal className="case-study__image-pair">
-                  <ImageFrame
-                    ratio="4:3"
-                    fit="contain"
-                    src={`${ASSET_PATH}/02-patient-listing.webp`}
-                    alt="Provider patient listing showing 199 rows of patients with MRN, insurance, assigned provider, and clinical status"
-                    caption="Patient listing - the scale of a single provider workspace"
-                  />
-                  <ImageFrame
-                    ratio="4:3"
-                    fit="contain"
-                    src={`${ASSET_PATH}/04-task-management.webp`}
-                    alt="Provider task management view with open, due-today, overdue, and completed task counts, filterable by priority"
-                    caption="Task management - operational work, prioritized"
-                  />
-                </Reveal>
-                <p className="ds-text-body">
-                  <strong>Problem.</strong> How do you give a provider access to everything a
-                  clinical encounter requires without turning documentation into an overwhelming,
-                  contextless form? A single session note carries fourteen distinct sections -
-                  treatment context, emotional vitals, patient check-in, session summary,
-                  treatment focus, interventions, patient response, progress, functional impact,
-                  action plan, risk assessment, mental status, medical necessity, and plan.
-                </p>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">The fourteen sections a session note holds</h4>
-                  <ul className="case-study__list">
-                    {ENCOUNTER_SECTIONS.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Card>
-                <p className="ds-text-body">
-                  <strong>Solution.</strong> Left-side section navigation against a patient header
-                  pinned above the note keeps every section a jump away without losing the
-                  patient context a provider is documenting against.
-                </p>
-                <Reveal>
-                  <ImageFrame
-                    ratio="4:3"
-                    fit="contain"
-                    src={`${ASSET_PATH}/05-encounter-documentation.webp`}
-                    alt="Encounter documentation screen with left-side section navigation and patient header pinned above the note"
-                    caption="Encounter - Session #4. Left-side navigation against a pinned patient header keeps context and detail visible together"
-                  />
-                </Reveal>
-                <p className="ds-text-body">
-                  <strong>Outcome.</strong> Fourteen sections of clinical detail organized into a
-                  workspace a provider can navigate mid-session, rather than a long form to scroll
-                  through.
-                </p>
-              </Reveal>
+              <section id="clinical" className="case-study__section">
+                <ClinicalStory />
+              </section>
 
               <Divider />
 
