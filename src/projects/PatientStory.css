@@ -7,22 +7,41 @@
   max-width: 62ch;
 }
 
-/* A phone screenshot is narrow, so it keeps its native width beside its
-   notes rather than stretching to fill the column. */
-@media (min-width: 640px) {
-  .avail__annotated--phone {
-    display: grid;
-    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--ds-space-32);
-  }
+/* Three phone screens in a row, each with its own short notes. */
+.pat__phones {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-space-32);
+}
 
-  .avail__annotated--phone .avail__notes {
-    grid-template-columns: 1fr;
+@media (min-width: 640px) {
+  .pat__phones {
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--ds-space-16);
   }
 }
 
-.avail__annotated--phone .avail__shot {
-  max-width: 320px;
+.avail__annotated--mini {
+  gap: var(--ds-space-16);
+}
+
+.avail__annotated--mini .avail__shot {
+  padding: var(--ds-space-8);
+  border-radius: var(--ds-radius-lg);
+}
+
+.avail__annotated--mini .avail__notes {
+  grid-template-columns: 1fr;
+  gap: var(--ds-space-12);
+}
+
+.avail__annotated--mini .avail__note {
+  padding-top: var(--ds-space-12);
+}
+
+.avail__annotated--mini .avail__marker {
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  font-size: 0.6875rem;
 }
