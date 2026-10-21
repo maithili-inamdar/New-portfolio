@@ -61,6 +61,14 @@
   border-radius: var(--ds-radius-lg);
 }
 
+.avail__type--slot {
+  border-top: var(--ds-border-width-thick) solid var(--avail-slot);
+}
+
+.avail__type--flex {
+  border-top: var(--ds-border-width-thick) solid var(--avail-flex);
+}
+
 .avail__type .ds-text-body-small {
   color: var(--ds-color-text-secondary);
 }
@@ -81,10 +89,17 @@
 .avail__crop {
   position: relative;
   width: 100%;
+  max-width: 300px;
   overflow: hidden;
-  background: #fff;
-  border: var(--ds-border-width) solid var(--ds-color-border);
-  border-radius: var(--ds-radius-md);
+  border-radius: 7px;
+}
+
+.avail__type--slot .avail__crop {
+  background: var(--avail-slot-bg);
+}
+
+.avail__type--flex .avail__crop {
+  background: var(--avail-flex-bg);
 }
 
 .avail__crop-img {

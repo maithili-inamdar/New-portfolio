@@ -11,14 +11,14 @@ const BOOKING_TYPES = [
     label: 'Reserved slot',
     tone: 'slot',
     text: 'A fixed weekly time, schedulable now. Staff need to see whether that time holds across the whole requested period, not just on its first date.',
-    crop: { x: 870, y: 361, w: 345, h: 44 },
+    crop: { x: 877, y: 353, w: 330, h: 29 },
     alt: 'Results pill: 02:00-03:00 PM Slot, 8/8 weeks',
   },
   {
     label: 'Flexible fill',
     tone: 'flex',
     text: "Openings most weeks, with the clinician confirming. Staff need a way to explore workable windows when the booking isn't tied to one fixed time.",
-    crop: { x: 1600, y: 361, w: 345, h: 44 },
+    crop: { x: 1607, y: 353, w: 330, h: 29 },
     alt: 'Results pill: 09:30-11:00 AM Flexible, 3/8 weeks',
   },
 ]
