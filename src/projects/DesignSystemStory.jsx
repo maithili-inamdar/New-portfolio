@@ -62,25 +62,6 @@ function TypeTile() {
   )
 }
 
-function GridTile() {
-  return (
-    <div className="dsys__grid">
-      <div className="dsys__canvas" role="img" aria-label="Desktop layout: a top header, a side nav and twelve columns">
-        <div className="dsys__canvas-header" />
-        <div className="dsys__canvas-side" />
-        <div className="dsys__canvas-cols">
-          {Array.from({ length: 12 }, (_, i) => (
-            <span key={i} />
-          ))}
-        </div>
-      </div>
-      <p className="dsys__grid-spec">
-        <strong>12 columns</strong> · 16px gutter · 1440px desktop
-      </p>
-    </div>
-  )
-}
-
 function ButtonsTile() {
   return (
     <div className="dsys__buttons">
@@ -272,19 +253,16 @@ function DesignSystemStory() {
             <Tile kind="foundation" title="Typography" className="dsys__t-type" index={1}>
               <TypeTile />
             </Tile>
-            <Tile kind="foundation" title="Layout grid" className="dsys__t-grid" index={2}>
-              <GridTile />
-            </Tile>
-            <Tile kind="component" title="Buttons" className="dsys__t-small" index={3}>
+            <Tile kind="component" title="Buttons" className="dsys__t-small" index={2}>
               <ButtonsTile />
             </Tile>
-            <Tile kind="component" title="Inputs" className="dsys__t-small" index={4}>
+            <Tile kind="component" title="Inputs" className="dsys__t-small" index={3}>
               <InputsTile />
             </Tile>
-            <Tile kind="component" title="Selection" className="dsys__t-small" index={5}>
+            <Tile kind="component" title="Selection" className="dsys__t-small" index={4}>
               <SelectionTile />
             </Tile>
-            <Tile kind="component" title="Tabs/Table" className="dsys__t-small" index={6}>
+            <Tile kind="component" title="Tabs/Table" className="dsys__t-small" index={5}>
               <TabsTableTile />
             </Tile>
           </div>
