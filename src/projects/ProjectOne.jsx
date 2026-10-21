@@ -26,7 +26,6 @@ const SECTIONS = [
   { id: 'clinical', label: 'Clinical Documentation' },
   { id: 'patient', label: 'Patient Journey' },
   { id: 'design-system', label: 'Design System' },
-  { id: 'system', label: 'Cross-Product UX' },
   { id: 'impact', label: 'Impact' },
   { id: 'reflection', label: 'Reflection' },
 ]
@@ -75,22 +74,6 @@ function LineIcon({ children }) {
     </svg>
   )
 }
-
-const SHARED_FOUNDATION = [
-  'Navigation patterns',
-  'Components and interaction conventions',
-  'Status and action patterns',
-  'Visual language',
-  'Underlying care data',
-]
-
-const ROLE_ADAPTATION = [
-  'Different priority areas by role',
-  'Different information density',
-  'Different primary actions',
-  'Different content hierarchy',
-  'Different mental models',
-]
 
 const IMPACT_STATEMENTS = [
   'Connected experiences across Admin/front-desk, Provider, and Patient roles on one underlying care system',
@@ -237,36 +220,6 @@ function ProjectOne() {
               <section id="design-system" className="case-study__section">
                 <DesignSystemStory />
               </section>
-
-              <Divider />
-
-              <Reveal as="section" id="system" className="case-study__section">
-                <h2 className="ds-text-h3">Cross-product UX</h2>
-                <p className="ds-text-body">
-                  Consistency didn't mean sameness. Providers, front-desk users, and patients are
-                  performing fundamentally different jobs on the same underlying data - the
-                  product needed to feel like one system without forcing every role through the
-                  same density of information.
-                </p>
-                <div className="case-study__compare">
-                  <div className="case-study__compare-col">
-                    <p className="ds-text-label case-study__compare-label">Shared foundation</p>
-                    <ul className="case-study__list">
-                      {SHARED_FOUNDATION.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="case-study__compare-col">
-                    <p className="ds-text-label case-study__compare-label">Role-specific adaptation</p>
-                    <ul className="case-study__list">
-                      {ROLE_ADAPTATION.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Reveal>
 
               <Divider />
 
