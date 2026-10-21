@@ -249,7 +249,7 @@ function ValetLoop() {
                   ratio="4:3"
                   radius="lg"
                   fit="cover"
-                  src="/images/projects/valet-loop/ValetLoop Image.png"
+                  src="/images/projects/valet-loop/valet-loop-cover.webp"
                   alt="Valet Loop operations dashboard on a laptop alongside the mobile Services screen with trash collection and dog walking"
                   className="case-study__cover"
                 />
