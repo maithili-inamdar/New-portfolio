@@ -20,7 +20,6 @@ const ASSET_PATH = '/images/projects/envera-health'
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'roles', label: 'Three Different Jobs' },
-  { id: 'ecosystem', label: 'The Ecosystem' },
   { id: 'availability', label: 'Front-Desk Availability' },
   { id: 'clinical', label: 'Clinical Documentation' },
   { id: 'patient', label: 'Patient Journey' },
@@ -73,27 +72,6 @@ function LineIcon({ children }) {
     </svg>
   )
 }
-
-const PROVIDER_WORKSPACE = [
-  'Patient listing and onboarding',
-  'Encounter notes and patient charting',
-  'Episode management',
-  'Appointment scheduling',
-  'Communication',
-  'Billing',
-  'AI-assisted workflows, including AI scrubbing',
-]
-
-const PATIENT_MODULES = [
-  'My Journey',
-  'Appointments',
-  'My Actions',
-  'Practice Tools',
-  'Progress',
-  'Billing',
-  'Documents',
-  'Settings',
-]
 
 const PATIENT_ELEMENTS = [
   'A journey-based progress model with a current stage and current focus',
@@ -223,43 +201,6 @@ function ProjectOne() {
                 <p className="ds-text-body">
                   Each experience presents a different view of care, shaped around the decisions
                   that user needs to make.
-                </p>
-              </Reveal>
-
-              <Divider />
-
-              <Reveal as="section" id="ecosystem" className="case-study__section">
-                <h2 className="ds-text-h3">The ecosystem</h2>
-                <p className="ds-text-body">
-                  Before any single screen, the product had to account for three experiences
-                  operating on one care system, each needing different information, actions, and
-                  mental models.
-                </p>
-
-                <div className="case-study__compare">
-                  <div className="case-study__compare-col">
-                    <p className="ds-text-label case-study__compare-label">Provider - Envera</p>
-                    <ul className="case-study__list">
-                      {PROVIDER_WORKSPACE.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="case-study__compare-col">
-                    <p className="ds-text-label case-study__compare-label">Patient portal</p>
-                    <ul className="case-study__list">
-                      {PATIENT_MODULES.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <p className="ds-text-body">
-                  Admin workflows sit alongside both, covering the operational side of running a
-                  behavioral-health practice. The three flagship stories below - front-desk
-                  availability, clinical documentation, and the patient journey - are where that
-                  breadth turned into the hardest design decisions.
                 </p>
               </Reveal>
 
