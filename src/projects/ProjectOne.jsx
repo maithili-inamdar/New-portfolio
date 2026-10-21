@@ -11,6 +11,7 @@ import {
 } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
 import NextProjects from './NextProjects.jsx'
+import AvailabilityStory from './AvailabilityStory.jsx'
 import './CaseStudy.css'
 
 const ASSET_PATH = '/images/projects/envera-health'
@@ -64,22 +65,6 @@ const PATIENT_MODULES = [
   'Billing',
   'Documents',
   'Settings',
-]
-
-const AVAILABILITY_CONSTRAINTS = [
-  'Patient and clinician criteria',
-  'Date/day and time range',
-  'Session length',
-  'Patient time zone',
-  'Scheduling preferences (reserved, flexible, or other rules)',
-  'Availability across clinicians and days',
-]
-
-const AVAILABILITY_WORKFLOW = [
-  'Search - define patient and appointment criteria',
-  'Results - compare availability across eligible clinicians and days',
-  'Edit search - adjust criteria without starting over',
-  'Book - move from a viable slot to a confirmed appointment',
 ]
 
 const ENCOUNTER_SECTIONS = [
@@ -263,53 +248,9 @@ function ProjectOne() {
 
               <Divider />
 
-              <Reveal as="section" id="availability" className="case-study__section">
-                <h2 className="ds-text-h3">Front-desk availability</h2>
-                <p className="ds-text-body">
-                  <strong>Context.</strong> Front-desk users need to find appointment
-                  opportunities across providers in a slot-based scheduling model - the entry
-                  point into care for every patient.
-                </p>
-                <p className="ds-text-body">
-                  <strong>Problem.</strong> Finding an appointment isn't a calendar-display
-                  problem. It's a constraint-matching problem: a viable slot only exists at the
-                  intersection of who the patient can see, when, for how long, and under what
-                  scheduling rules.
-                </p>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">Constraints the search model had to hold together</h4>
-                  <ul className="case-study__list">
-                    {AVAILABILITY_CONSTRAINTS.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Card>
-                <p className="ds-text-body">
-                  <strong>Solution.</strong> Rather than asking someone to check individual
-                  clinician calendars, the workflow puts criteria first: define the patient and
-                  appointment requirements once, then compare availability across eligible
-                  clinicians and days side by side.
-                </p>
-                <ol className="case-study__list case-study__list--numbered">
-                  {AVAILABILITY_WORKFLOW.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-                <Reveal>
-                  <ImageFrame
-                    ratio="21:4"
-                    fit="contain"
-                    src={`${ASSET_PATH}/Availability-search.png`}
-                    alt="Availability search flow: availability results across clinicians and days, an availability options panel for booking a slot, and an editable search criteria drawer"
-                    caption="Availability results across clinicians and days → bookable options → an editable search"
-                  />
-                </Reveal>
-                <p className="ds-text-body">
-                  <strong>Outcome.</strong> A dedicated, slot-based availability workflow that
-                  turns a multi-constraint search into a comparable set of bookable options,
-                  instead of leaving that comparison to whoever is checking calendars by hand.
-                </p>
-              </Reveal>
+              <section id="availability" className="case-study__section">
+                <AvailabilityStory />
+              </section>
 
               <Divider />
 
