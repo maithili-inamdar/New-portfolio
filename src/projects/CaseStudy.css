@@ -302,3 +302,19 @@
   height: 100%;
   aspect-ratio: auto !important;
 }
+
+/* Section breaks: each entry in the side nav is a distinct block. More
+   air and a slightly firmer rule around the dividers, and an anchor offset
+   so a nav click lands the section heading clear of the fixed header. */
+.case-study__content {
+  gap: var(--ds-space-80);
+}
+
+.case-study__content > .ds-divider {
+  background-color: var(--ds-color-border);
+  background-color: color-mix(in srgb, var(--ds-color-text-muted) 45%, transparent);
+}
+
+.case-study__content > section[id] {
+  scroll-margin-top: var(--ds-space-96);
+}

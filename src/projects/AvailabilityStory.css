@@ -398,3 +398,16 @@
     transition: none;
   }
 }
+
+/* Sub-headings inside a story sit one step below the section title, and the
+   parts within a section are closer together than the breaks between
+   sections. */
+.avail {
+  gap: var(--ds-space-48);
+}
+
+.avail h3.ds-text-h4 {
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: var(--ds-weight-semibold);
+}
