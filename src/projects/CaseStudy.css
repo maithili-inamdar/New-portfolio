@@ -318,3 +318,32 @@
 .case-study__content > section[id] {
   scroll-margin-top: var(--ds-space-96);
 }
+
+/* Sections as cards: each nav section is its own rounded panel and the next
+   one starts below it, instead of being split by a rule. The panel's solid
+   page-colour fill also keeps the grid out from behind the copy, so the
+   column scrim is no longer needed. */
+.case-study__content {
+  gap: var(--ds-space-24);
+}
+
+.case-study__content::before {
+  display: none;
+}
+
+.case-study__content > .ds-divider {
+  display: none;
+}
+
+.case-study__content > section[id] {
+  padding: var(--ds-space-24);
+  background-color: var(--ds-color-background);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-xl);
+}
+
+@media (min-width: 1024px) {
+  .case-study__content > section[id] {
+    padding: var(--ds-space-48);
+  }
+}
