@@ -347,3 +347,8 @@
     padding: var(--ds-space-48);
   }
 }
+
+/* Inside a section card the flex gap already spaces the label from its copy. */
+.case-study__section > .case-study__eyebrow {
+  margin-bottom: 0;
+}

@@ -198,6 +198,22 @@ function ProjectOne() {
 
               <Divider />
 
+              <section id="flows" className="case-study__section">
+                <p className="ds-text-label case-study__eyebrow">Selected flows</p>
+                <p className="ds-text-body">
+                  Envera covered multiple workflows across front-desk operations, clinical care,
+                  and the patient experience. Rather than showing every screen, I&apos;ve
+                  highlighted a few flows that best demonstrate my design approach, the problems I
+                  worked through, and the decisions behind the experience.
+                </p>
+                <p className="ds-text-body">
+                  These examples offer a closer look at how I approached different user needs
+                  within one product.
+                </p>
+              </section>
+
+              <Divider />
+
               <section id="availability" className="case-study__section">
                 <AvailabilityStory />
               </section>
