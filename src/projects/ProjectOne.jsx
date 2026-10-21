@@ -28,23 +28,50 @@ const SECTIONS = [
   { id: 'reflection', label: 'Reflection' },
 ]
 
-const ROLE_JOBS = [
-  {
-    role: 'Front desk / Admin',
-    job: 'Find and act on viable appointment opportunities',
-    priority: 'Availability, comparison, operational actionability',
-  },
-  {
-    role: 'Provider',
-    job: 'Deliver care and document the encounter',
-    priority: 'Clinical context, information density, documentation efficiency',
-  },
-  {
-    role: 'Patient',
-    job: 'Understand and participate in care',
-    priority: 'Clarity, progress, next steps, reassurance',
-  },
+const SYSTEM_ROLES = [
+  { key: 'frontdesk', label: 'Front desk', text: 'Scheduling · Availability · Operations' },
+  { key: 'provider', label: 'Provider', text: 'Patient chart · Encounters · Clinical care' },
+  { key: 'patient', label: 'Patient', text: 'Appointments · Journey · Actions' },
 ]
+
+const ROLE_ICONS = {
+  frontdesk: (
+    <>
+      <path d="M8 2v4M16 2v4M3 10h18M21 12V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7" />
+      <circle cx="17" cy="18" r="4" />
+      <path d="M17 16v2l1 1" />
+    </>
+  ),
+  provider: (
+    <>
+      <path d="M5 3v6a4 4 0 0 0 8 0V3M9 13v2a5 5 0 0 0 10 0v-2" />
+      <circle cx="19" cy="11" r="2" />
+    </>
+  ),
+  patient: (
+    <>
+      <path d="M19.5 13.5 12 21l-7.5-7.5a5 5 0 0 1 7.5-6.6 5 5 0 0 1 7.5 6.6Z" />
+      <path d="M8 12h2l1.5-2 2 4 1.5-2h1" />
+    </>
+  ),
+}
+
+function LineIcon({ children }) {
+  return (
+    <svg
+      className="case-study__system-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  )
+}
 
 const PROVIDER_WORKSPACE = [
   'Patient listing and onboarding',
@@ -123,23 +150,20 @@ function ProjectOne() {
         <Container size="wide">
           <Grid columns={12} gap="lg" className="case-study__hero-grid">
             <GridItem span={6} className="case-study__hero-text">
-              <p className="ds-text-label case-study__eyebrow">Behavioral-Health EHR · 0→1</p>
+              <p className="ds-text-label case-study__eyebrow">Envera · Behavioral-Health EHR · 0→1</p>
               <h1 className="ds-text-h1 case-study__title">
-                Designing a behavioral-health EHR from the ground up.
+                One care system. Three very different experiences.
               </h1>
               <p className="ds-text-body-large case-study__intro">
-                Envera brings clinical, operational, and patient experiences into one
-                behavioral-health care ecosystem. The product spans front-desk operations,
-                provider workflows in Envera, and patient-facing care across web and
-                mobile - built for individual and couples therapy.
+                I designed Envera from the ground up, connecting front-desk operations, provider workflows, and patient-facing care for individual and couples therapy.
               </p>
               <MetaRow
                 className="case-study__meta"
                 items={[
                   { label: 'Role', value: 'UX/UI Designer' },
-                  { label: 'Project type', value: '0→1, scratch-to-finish' },
-                  { label: 'Scope', value: 'Admin, Provider (Envera), Patient' },
-                  { label: 'Care model', value: 'Individual and couples therapy' },
+                  { label: 'Project type', value: '0→1 · Built from scratch' },
+                  { label: 'Scope', value: 'Admin · Provider · Patient' },
+                  { label: 'Platforms', value: 'Web · Mobile' },
                 ]}
               />
             </GridItem>
@@ -168,45 +192,54 @@ function ProjectOne() {
 
             <GridItem span={9} className="case-study__content">
               <Reveal as="section" id="overview" className="case-study__section">
-                <h2 className="ds-text-h3">Overview</h2>
+                <h2 className="ds-text-h3">The challenge behind the product</h2>
                 <p className="ds-text-body">
-                  Behavioral health runs on relationships - between a patient and a therapist,
-                  and often between two people in a relationship being treated together. Envera
-                  needed a system that could hold that clinical reality alongside the operational
-                  reality of running a practice: front-desk staff finding appointment slots,
-                  providers documenting sessions and managing caseloads, and patients trying to
-                  understand where they are in their own care.
+                  Behavioral healthcare involves more than the session itself. Front-desk teams
+                  coordinate appointments, providers manage clinical care, and patients need
+                  clarity on their progress and next steps.
                 </p>
                 <p className="ds-text-body">
-                  UX/UI design across the clinical, operational, scheduling, and patient-facing
-                  workflows described below, as part of the broader product team building Envera.
+                  The challenge was to bring these different workflows into one coherent system
+                  without making every user navigate the same experience.
+                </p>
+                <p className="ds-text-body">
+                  My role was to design across these clinical, operational, and patient-facing
+                  workflows as part of the broader product team.
                 </p>
               </Reveal>
 
               <Divider />
 
               <Reveal as="section" id="roles" className="case-study__section">
-                <h2 className="ds-text-h3">One care system. Three very different jobs.</h2>
-                <p className="ds-text-body">
-                  The three roles share the same underlying care system, but they don't share the
-                  same mental model. The design challenge was keeping that system coherent while
-                  giving each role the information hierarchy and actions its job actually needed.
-                </p>
-                <div className="case-study__compare case-study__compare--three">
-                  {ROLE_JOBS.map(({ role, job, priority }) => (
-                    <div className="case-study__compare-col" key={role}>
-                      <p className="ds-text-label case-study__compare-label">{role}</p>
-                      <p className="ds-text-body">
-                        <strong>Job: </strong>
-                        {job}
-                      </p>
-                      <p className="ds-text-body-small case-study__source">
-                        <strong>UX priority: </strong>
-                        {priority}
-                      </p>
-                    </div>
-                  ))}
+                <h2 className="ds-text-h3">One care system. Connected workflows.</h2>
+                <div className="case-study__system">
+                  <div className="case-study__system-roles">
+                    {SYSTEM_ROLES.map(({ key, label, text }) => (
+                      <div className="case-study__system-role" key={key}>
+                        <LineIcon>{ROLE_ICONS[key]}</LineIcon>
+                        <p className="case-study__system-title">{label}</p>
+                        <p className="ds-text-body-small case-study__source">{text}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="case-study__system-core">
+                    <LineIcon>
+                      <path d="M8 4v16M8 20l-3-3M8 20l3-3M16 20V4M16 4l-3 3M16 4l3 3" />
+                    </LineIcon>
+                    <LineIcon>
+                      <ellipse cx="12" cy="5" rx="8" ry="3" />
+                      <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+                    </LineIcon>
+                    <p className="case-study__system-title">Shared care system</p>
+                    <p className="ds-text-body-small case-study__source">
+                      Connected patient, appointment, and care information
+                    </p>
+                  </div>
                 </div>
+                <p className="ds-text-body">
+                  Each experience presents a different view of care, shaped around the decisions
+                  that user needs to make.
+                </p>
               </Reveal>
 
               <Divider />
