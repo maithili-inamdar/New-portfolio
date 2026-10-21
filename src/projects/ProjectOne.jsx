@@ -13,6 +13,7 @@ import Reveal from '../components/Reveal.jsx'
 import NextProjects from './NextProjects.jsx'
 import AvailabilityStory from './AvailabilityStory.jsx'
 import ClinicalStory from './ClinicalStory.jsx'
+import PatientStory from './PatientStory.jsx'
 import './CaseStudy.css'
 
 const ASSET_PATH = '/images/projects/envera-health'
@@ -72,15 +73,6 @@ function LineIcon({ children }) {
     </svg>
   )
 }
-
-const PATIENT_ELEMENTS = [
-  'A journey-based progress model with a current stage and current focus',
-  'Clear next-appointment information',
-  'Pending actions surfaced as tasks, not buried in records',
-  'Care-team visibility',
-  'Patient-facing financial status and a payment action',
-  'Dedicated assessments, such as anxiety check-ins',
-]
 
 const SHARED_FOUNDATION = [
   'Navigation patterns',
@@ -218,67 +210,9 @@ function ProjectOne() {
 
               <Divider />
 
-              <Reveal as="section" id="patient" className="case-study__section">
-                <h2 className="ds-text-h3">Patient journey</h2>
-                <p className="ds-text-body">
-                  <strong>Context.</strong> The same care system that gives a provider fourteen
-                  documentation sections needs to hand a patient something almost the opposite.
-                </p>
-                <p className="ds-text-body">
-                  <strong>Problem.</strong> Clinical complexity that helps a provider deliver care
-                  would only overwhelm a patient. The patient needs one clear answer to "where am
-                  I, and what do I need to do next" - not a record.
-                </p>
-                <p className="ds-text-body">
-                  <strong>Solution.</strong> The patient portal reframes the clinical process as a
-                  journey - a current stage, a current focus, and overall progress - surfaced
-                  alongside next-appointment information, pending actions, care-team visibility,
-                  and financial status.
-                </p>
-                <Reveal className="case-study__image-pair">
-                  <ImageFrame
-                    ratio="16:10"
-                    fit="contain"
-                    src={`${ASSET_PATH}/07-patient-journey.png`}
-                    alt="Patient journey dashboard showing the Compass Journey stage tracker, next appointment, financials, pending actions, and care team"
-                    caption="My Journey - stage tracker, next appointment, financials, pending actions, and care team in one view"
-                  />
-                  <ImageFrame
-                    ratio="16:10"
-                    fit="contain"
-                    src={`${ASSET_PATH}/06-anxiety-checkin.png`}
-                    alt="Patient-facing GAD-7 anxiety check-in assessment with a warm, illustrated header"
-                    caption="A GAD-7 anxiety check-in, framed as a two-minute check-in rather than a clinical instrument"
-                  />
-                </Reveal>
-                <Reveal>
-                  <ImageFrame
-                    ratio="21:9"
-                    fit="contain"
-                    src={`${ASSET_PATH}/08-patient-appointments.png`}
-                    alt="Patient appointments screen with the next session highlighted, upcoming sessions, and past sessions"
-                    caption="Appointments - the next session gets its own moment before the list"
-                  />
-                </Reveal>
-                <p className="ds-text-body">
-                  My Journey sits alongside a separate Relational Journey, reflecting Envera's
-                  individual and couples care models - a distinction the patient experience
-                  surfaces directly in its navigation rather than folding into one generic view.
-                </p>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">What the patient dashboard surfaces</h4>
-                  <ul className="case-study__list">
-                    {PATIENT_ELEMENTS.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Card>
-                <p className="ds-text-body">
-                  <strong>Outcome.</strong> A journey-oriented view that gives patients clarity
-                  and next steps, in direct contrast to the clinical density the same system
-                  exposes to providers.
-                </p>
-              </Reveal>
+              <section id="patient" className="case-study__section">
+                <PatientStory />
+              </section>
 
               <Divider />
 

@@ -192,7 +192,7 @@ export function Annotated({ screen, layout = 'stack' }) {
         </div>
       </div>
 
-      <ol className="avail__notes">
+      <ol className={`avail__notes avail__notes--n${screen.notes.length}`}>
         {screen.notes.map((note, i) => (
           <li
             key={note.title}
@@ -215,11 +215,11 @@ export function Annotated({ screen, layout = 'stack' }) {
   )
 }
 
-export function Decision({ n, title, lead, children }) {
+export function Decision({ n, kicker, title, lead, children }) {
   return (
     <div className="avail__decision">
       <header className="avail__decision-head">
-        <p className="ds-text-label avail__kicker">Step {n}</p>
+        <p className="ds-text-label avail__kicker">{kicker ?? `Step ${n}`}</p>
         <h3 className="ds-text-h4">{title}</h3>
         <p className="ds-text-body avail__lead-sm">{lead}</p>
       </header>
