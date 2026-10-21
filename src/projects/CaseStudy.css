@@ -267,3 +267,38 @@
 .case-study .case-study__hero + .ds-section {
   padding-top: var(--ds-space-48);
 }
+
+/* Hero: the text panel and the cover image share one row height. The grid
+   stretches both items; the panel centres its copy, and the image fills
+   whatever height the row ends up with. */
+.case-study__hero-grid {
+  align-items: stretch;
+}
+
+.case-study__hero-text {
+  justify-content: center;
+  padding: var(--ds-space-24) var(--ds-space-24) var(--ds-space-24) 0;
+}
+
+.case-study__hero-text::before {
+  inset: 0 0 0 calc(-1 * var(--ds-space-24));
+}
+
+.case-study__hero-image {
+  display: flex;
+}
+
+.case-study__hero-image > .reveal {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+
+.case-study__hero-image .ds-image-frame {
+  flex: 1;
+}
+
+.case-study__hero-image .ds-image-frame__box {
+  height: 100%;
+  aspect-ratio: auto !important;
+}
