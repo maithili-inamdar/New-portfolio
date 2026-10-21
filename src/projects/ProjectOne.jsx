@@ -14,6 +14,7 @@ import NextProjects from './NextProjects.jsx'
 import AvailabilityStory from './AvailabilityStory.jsx'
 import ClinicalStory from './ClinicalStory.jsx'
 import PatientStory from './PatientStory.jsx'
+import DesignSystemStory from './DesignSystemStory.jsx'
 import './CaseStudy.css'
 
 const ASSET_PATH = '/images/projects/envera-health'
@@ -24,6 +25,7 @@ const SECTIONS = [
   { id: 'availability', label: 'Front-Desk Availability' },
   { id: 'clinical', label: 'Clinical Documentation' },
   { id: 'patient', label: 'Patient Journey' },
+  { id: 'design-system', label: 'Design System' },
   { id: 'system', label: 'Cross-Product UX' },
   { id: 'impact', label: 'Impact' },
   { id: 'reflection', label: 'Reflection' },
@@ -228,6 +230,12 @@ function ProjectOne() {
 
               <section id="patient" className="case-study__section">
                 <PatientStory />
+              </section>
+
+              <Divider />
+
+              <section id="design-system" className="case-study__section">
+                <DesignSystemStory />
               </section>
 
               <Divider />
