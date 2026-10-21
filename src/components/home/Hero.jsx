@@ -92,7 +92,15 @@ function Hero() {
                     </svg>
                   ))}
                   <div className="home-hero__portrait-frame">
-                    <img src={visual.src} alt={visual.alt} className="home-hero__portrait-img" />
+                    <img
+                      src={visual.src}
+                      alt={visual.alt}
+                      className="home-hero__portrait-img"
+                      width="720"
+                      height="960"
+                      fetchPriority="high"
+                      decoding="async"
+                    />
                   </div>
                   <span className="home-hero__hello" aria-hidden="true">
                     {visual.hello} <span className="home-hero__hello-wave">👋</span>
