@@ -5,24 +5,6 @@ import './ClinicalStory.css'
 
 const ASSET_PATH = '/images/projects/envera-health'
 
-/* The section list as it appears in the encounter note's left navigation. */
-const NOTE_SECTIONS = [
-  'Treatment Context',
-  'Emotional Vitals',
-  'Patient Check-In',
-  'Session Summary',
-  'Treatment Focus',
-  'Interventions',
-  'Patient Response',
-  'Progress',
-  'Functional Impact',
-  'Action Plan',
-  'Risk Assessment',
-  'Mental Status',
-  'Medical Necessity',
-  'Plan',
-]
-
 const CHALLENGES = [
   {
     title: 'A long documentation workflow',
@@ -100,14 +82,6 @@ function ClinicalStory() {
             </div>
           ))}
         </div>
-        <ol className="clin__chips" aria-label="The 14 sections of a session note">
-          {NOTE_SECTIONS.map((label, i) => (
-            <li key={label}>
-              <span className="clin__chip-n">{String(i + 1).padStart(2, '0')}</span>
-              {label}
-            </li>
-          ))}
-        </ol>
       </Reveal>
 
       <Reveal>

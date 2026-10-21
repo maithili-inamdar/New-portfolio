@@ -227,3 +227,26 @@
   font-weight: var(--ds-weight-medium);
   color: var(--ds-color-text-primary);
 }
+
+/* Soft scrim behind the reading columns. The page grid is decorative and
+   its lines (and cursor glow) run straight through body text, so the text
+   columns get a mostly opaque page-colour backing: the grid stays visible
+   in the margins and faintly through the scrim, but never competes with
+   the copy. Shared by every project page. */
+.case-study__content,
+.case-study__hero-text {
+  position: relative;
+  isolation: isolate;
+}
+
+.case-study__content::before,
+.case-study__hero-text::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--ds-space-24));
+  z-index: -1;
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-color-background);
+  background: color-mix(in srgb, var(--ds-color-background) 84%, transparent);
+  pointer-events: none;
+}
