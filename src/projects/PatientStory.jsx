@@ -4,7 +4,6 @@ import './AvailabilityStory.css'
 import './PatientStory.css'
 
 const ASSET_PATH = '/images/projects/envera-health'
-const HERO_SRC = `${ASSET_PATH}/envera-hero.png`
 
 const FOCUS = [
   "Making the patient's current stage of care easy to understand",
@@ -12,7 +11,7 @@ const FOCUS = [
   'Keeping important information accessible on both web and mobile',
 ]
 
-/* Marker positions are percentages of the exported screenshot. */
+/* Marker positions are percentages of each exported screenshot. */
 const DASHBOARD = {
   src: `${ASSET_PATH}/07-patient-journey.png`,
   width: 1440,
@@ -46,6 +45,60 @@ const DASHBOARD = {
   ],
 }
 
+const WEB = {
+  src: `${ASSET_PATH}/08-patient-appointments.png`,
+  width: 1440,
+  height: 900,
+  alt: 'Web appointments screen: the next session highlighted, then upcoming and past sessions',
+  notes: [
+    {
+      x: 52.8,
+      y: 20.4,
+      title: 'The next session leads',
+      text: 'It gets its own panel, with date, duration, format and provider, plus Join video visit and Change/Cancel.',
+    },
+    {
+      x: 48.6,
+      y: 43.3,
+      title: 'Upcoming sessions',
+      text: 'The rest of the schedule follows as a list, each with its own Change/Cancel.',
+    },
+    {
+      x: 48.6,
+      y: 84.2,
+      title: 'Past sessions',
+      text: 'Earlier sessions sit below, marked Completed.',
+    },
+  ],
+}
+
+const MOBILE = {
+  src: `${ASSET_PATH}/patient-mobile.png`,
+  width: 306,
+  height: 672,
+  alt: 'Mobile appointments screen: your next session, upcoming sessions and a bottom tab bar',
+  notes: [
+    {
+      x: 88,
+      y: 42.4,
+      title: 'The same priority, on a phone',
+      text: 'The next session still leads, with duration, format and provider, and the two actions within reach.',
+    },
+    {
+      x: 49,
+      y: 67.4,
+      title: 'Upcoming sessions follow',
+      text: 'A compact list continues below the next session.',
+    },
+    {
+      x: 49,
+      y: 86.3,
+      title: 'Navigation moves to the bottom',
+      text: 'My Journey, Appointments, My Actions and More sit in a tab bar.',
+    },
+  ],
+}
+
 function PatientStory() {
   return (
     <div className="avail pat">
@@ -64,19 +117,20 @@ function PatientStory() {
       </header>
 
       <Reveal>
-        <p className="ds-text-label pat__label">What I focused on</p>
-        <ul className="avail__questions">
-          {FOCUS.map((item) => (
+        <h3 className="ds-text-h4">What I focused on.</h3>
+        <ol className="avail__rhythm">
+          {FOCUS.map((item, i) => (
             <li key={item}>
+              <span className="avail__rhythm-n">{String(i + 1).padStart(2, '0')}</span>
               <p className="ds-text-body-small pat__focus">{item}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </Reveal>
 
       <Reveal>
         <Decision
-          kicker="The dashboard"
+          n="01"
           title="The first screen should answer the questions patients come back with."
           lead="Where am I in my care journey? When is my next appointment? Is there anything I need to complete?"
         >
@@ -91,55 +145,12 @@ function PatientStory() {
 
       <Reveal>
         <Decision
-          kicker="Web and mobile"
+          n="02"
           title="The experience needed to work beyond the desktop."
           lead="The web and mobile experiences give patients access to their care information across devices. The key was to retain the information patients need most while adapting the layout to a smaller screen."
         >
-          <div className="avail__support pat__support">
-            <figure className="avail__support-item">
-              <div className="avail__support-frame pat__frame">
-                <a
-                  href={`${ASSET_PATH}/08-patient-appointments.png`}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Open the web appointments screen full size"
-                >
-                  <img
-                    src={`${ASSET_PATH}/08-patient-appointments.png`}
-                    alt="Web appointments screen: the next session highlighted, then upcoming and past sessions"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                  />
-                </a>
-              </div>
-              <figcaption>
-                <span className="avail__note-title">Web</span>
-                <span className="avail__note-text">
-                  Appointments: the next session gets its own moment before the list.
-                </span>
-              </figcaption>
-            </figure>
-
-            <figure className="avail__support-item">
-              <div className="avail__support-frame pat__frame">
-                <div className="pat__phone">
-                  <img
-                    src={HERO_SRC}
-                    alt="Mobile appointments screen: your next session, then upcoming sessions"
-                    loading="lazy"
-                    className="pat__phone-img"
-                  />
-                </div>
-              </div>
-              <figcaption>
-                <span className="avail__note-title">Mobile</span>
-                <span className="avail__note-text">
-                  The same appointment information, adapted to a phone screen.
-                </span>
-              </figcaption>
-            </figure>
-          </div>
+          <Annotated screen={WEB} />
+          <Annotated screen={MOBILE} layout="phone" />
         </Decision>
       </Reveal>
 

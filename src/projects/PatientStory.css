@@ -1,8 +1,3 @@
-.pat__label {
-  color: var(--ds-color-text-muted);
-  margin-bottom: calc(-1 * var(--ds-space-8));
-}
-
 .pat__focus {
   color: var(--ds-color-text-primary) !important;
 }
@@ -12,44 +7,22 @@
   max-width: 62ch;
 }
 
-/* Web screenshot beside a phone crop taken from the hero mockup. */
-.pat__support {
-  grid-template-columns: 1fr;
-}
-
+/* A phone screenshot is narrow, so it keeps its native width beside its
+   notes rather than stretching to fill the column. */
 @media (min-width: 640px) {
-  .pat__support {
-    grid-template-columns: 1.8fr 1fr;
+  .avail__annotated--phone {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--ds-space-32);
+  }
+
+  .avail__annotated--phone .avail__notes {
+    grid-template-columns: 1fr;
+    gap: var(--ds-space-16);
   }
 }
 
-.pat__frame {
-  padding: var(--ds-space-8);
-}
-
-.pat__frame a {
-  display: block;
-  cursor: zoom-in;
-}
-
-.pat__frame img {
-  width: 100%;
-}
-
-.pat__phone {
-  position: relative;
-  width: 100%;
-  max-width: 135px;
-  overflow: hidden;
-  aspect-ratio: 306 / 672;
-  border-radius: var(--ds-radius-md);
-}
-
-.pat__phone .pat__phone-img {
-  position: absolute;
-  max-width: none;
-  /* Region of the 1447x1087 hero image that holds the phone. */
-  width: calc(1447 / 306 * 100%);
-  left: calc(-1118 / 306 * 100%);
-  top: calc(-330 / 672 * 100%);
+.avail__annotated--phone .avail__shot {
+  max-width: 320px;
 }
