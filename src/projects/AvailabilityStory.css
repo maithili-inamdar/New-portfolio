@@ -86,28 +86,6 @@
   color: var(--avail-flex);
 }
 
-.avail__crop {
-  position: relative;
-  width: 100%;
-  max-width: 300px;
-  overflow: hidden;
-  border-radius: 7px;
-}
-
-.avail__type--slot .avail__crop {
-  background: var(--avail-slot-bg);
-}
-
-.avail__type--flex .avail__crop {
-  background: var(--avail-flex-bg);
-}
-
-.avail__crop-img {
-  position: absolute;
-  display: block;
-  max-width: none;
-}
-
 /* ---------- Questions + rhythm ---------- */
 
 .avail__questions,

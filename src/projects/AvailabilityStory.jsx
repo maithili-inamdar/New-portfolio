@@ -11,15 +11,11 @@ const BOOKING_TYPES = [
     label: 'Reserved slot',
     tone: 'slot',
     text: 'A fixed weekly time, schedulable now. Staff need to see whether that time holds across the whole requested period, not just on its first date.',
-    crop: { x: 877, y: 353, w: 330, h: 29 },
-    alt: 'Results pill: 02:00-03:00 PM Slot, 8/8 weeks',
   },
   {
     label: 'Flexible fill',
     tone: 'flex',
     text: "Openings most weeks, with the clinician confirming. Staff need a way to explore workable windows when the booking isn't tied to one fixed time.",
-    crop: { x: 1607, y: 353, w: 330, h: 29 },
-    alt: 'Results pill: 09:30-11:00 AM Flexible, 3/8 weeks',
   },
 ]
 
@@ -158,26 +154,6 @@ const SUPPORTING = [
   },
 ]
 
-/* Crops a region out of the results screenshot (measured on a 2000px-wide
-   render) so the booking-type cards show real UI rather than a drawing. */
-function Crop({ x, y, w, h, alt }) {
-  return (
-    <div className="avail__crop" style={{ aspectRatio: `${w} / ${h}` }}>
-      <img
-        src={RESULTS_SRC}
-        alt={alt}
-        loading="lazy"
-        className="avail__crop-img"
-        style={{
-          width: `${(2000 / w) * 100}%`,
-          left: `${(-x / w) * 100}%`,
-          top: `${(-y / h) * 100}%`,
-        }}
-      />
-    </div>
-  )
-}
-
 /* One annotated screenshot: numbered markers pinned on the image, with a
    matching numbered list. Hovering or focusing a note lights its marker. */
 function Annotated({ screen, layout = 'stack' }) {
@@ -269,7 +245,6 @@ function AvailabilityStory() {
         <div className="avail__types">
           {BOOKING_TYPES.map((type) => (
             <div className={`avail__type avail__type--${type.tone}`} key={type.label}>
-              <Crop {...type.crop} alt={type.alt} />
               <p className="avail__type-label">{type.label}</p>
               <p className="ds-text-body-small">{type.text}</p>
             </div>
