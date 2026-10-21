@@ -250,3 +250,20 @@
   background: color-mix(in srgb, var(--ds-color-background) 84%, transparent);
   pointer-events: none;
 }
+
+/* Soft edge on the scrim so the text panel reads as a deliberate surface. */
+.case-study__content::before,
+.case-study__hero-text::before {
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border: var(--ds-border-width) solid color-mix(in srgb, var(--ds-color-border) 55%, transparent);
+}
+
+/* Tighter hand-off from the hero into the case-study body: the two large
+   section paddings used to stack into a very tall gap. */
+.case-study .case-study__hero {
+  padding-bottom: var(--ds-space-32);
+}
+
+.case-study .case-study__hero + .ds-section {
+  padding-top: var(--ds-space-48);
+}
