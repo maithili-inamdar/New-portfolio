@@ -39,11 +39,19 @@ const PALETTES = [
 ]
 
 const TYPE_SCALE = [
-  { name: 'Page title', size: 56, line: '120%', weight: 600 },
-  { name: 'H1', size: 48, line: '120%', weight: 600 },
-  { name: 'H2', size: 40, line: '120%', weight: 600 },
-  { name: 'H3', size: 32, line: '120%', weight: 600 },
-  { name: 'Subtitle', size: 24, line: '120%', weight: 500 },
+  { name: 'Page title', size: '56px', line: '120%', weight: 600, preview: 28, sample: 'Patient care' },
+  { name: 'H1', size: '48px', line: '120%', weight: 600, preview: 24, sample: 'Patient care' },
+  { name: 'H2', size: '40px', line: '120%', weight: 600, preview: 20, sample: 'Patient care' },
+  { name: 'H3', size: '32px', line: '120%', weight: 600, preview: 16, sample: 'Patient care' },
+  { name: 'Subtitle', size: '24px', line: '120%', weight: 500, preview: 14, sample: 'Patient care' },
+  { name: 'Body', size: '24–10px', line: '150%', weight: 400, preview: 13, sample: 'Clear, readable body text' },
+  { name: 'Buttons', size: '18–12px', line: '100%', weight: 500, preview: 13, sample: 'Button label' },
+]
+
+const WEIGHTS = [
+  { label: 'Semibold', value: 600 },
+  { label: 'Medium', value: 500 },
+  { label: 'Regular', value: 400 },
 ]
 
 const TABS = [
@@ -164,32 +172,40 @@ function TypeStage() {
       <div className="dsys__specimen">
         <p className="dsys__specimen-label">Typeface</p>
         <p className="dsys__specimen-name">Poppins</p>
-        <p className="dsys__specimen-weights">
-          <span style={{ fontWeight: 600 }}>Semibold</span>
-          <span style={{ fontWeight: 500 }}>Medium</span>
-          <span style={{ fontWeight: 400 }}>Regular</span>
-        </p>
+        <div className="dsys__weights">
+          {WEIGHTS.map((w) => (
+            <div key={w.label}>
+              <span className="dsys__weight-aa" style={{ fontWeight: w.value }}>
+                Aa
+              </span>
+              <span className="dsys__weight-label">
+                {w.label}
+              </span>
+            </div>
+          ))}
+        </div>
         <p className="dsys__specimen-note">
           Clean letterforms that stay readable at small sizes, suited to data-dense screens like an EHR.
         </p>
       </div>
-      <div className="dsys__scale">
+
+      <div className="dsys__scale" role="table" aria-label="Type scale">
+        <div className="dsys__scale-head" role="row">
+          <span>Style</span>
+          <span>Preview (50%)</span>
+          <span>Size · Line height</span>
+        </div>
         {TYPE_SCALE.map((row) => (
-          <div className="dsys__scale-row" key={row.name}>
+          <div className="dsys__scale-row" role="row" key={row.name}>
             <span className="dsys__scale-meta">{row.name}</span>
-            <span className="dsys__scale-sample" style={{ fontSize: row.size * 0.5, fontWeight: row.weight }}>
-              Patient care
+            <span className="dsys__scale-sample" style={{ fontSize: row.preview, fontWeight: row.weight }}>
+              {row.sample}
             </span>
             <span className="dsys__scale-size">
-              {row.size}px · {row.line}
+              {row.size} · {row.line}
             </span>
           </div>
         ))}
-        <p className="dsys__scale-foot">
-          <span>Body 24 · 18 · 16 · 14 · 12 · 10</span>
-          <span>Buttons &amp; links 18 · 16 · 14 · 12</span>
-        </p>
-        <p className="dsys__scale-hint">Headings shown at 50%.</p>
       </div>
     </div>
   )
