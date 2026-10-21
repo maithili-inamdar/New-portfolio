@@ -326,14 +326,14 @@ function ProjectOne() {
                   <ImageFrame
                     ratio="4:3"
                     fit="contain"
-                    src={`${ASSET_PATH}/02-patient-listing.png`}
+                    src={`${ASSET_PATH}/02-patient-listing.webp`}
                     alt="Provider patient listing showing 199 rows of patients with MRN, insurance, assigned provider, and clinical status"
                     caption="Patient listing - the scale of a single provider workspace"
                   />
                   <ImageFrame
                     ratio="4:3"
                     fit="contain"
-                    src={`${ASSET_PATH}/04-task-management.png`}
+                    src={`${ASSET_PATH}/04-task-management.webp`}
                     alt="Provider task management view with open, due-today, overdue, and completed task counts, filterable by priority"
                     caption="Task management - operational work, prioritized"
                   />
@@ -363,7 +363,7 @@ function ProjectOne() {
                   <ImageFrame
                     ratio="4:3"
                     fit="contain"
-                    src={`${ASSET_PATH}/05-encounter-documentation.png`}
+                    src={`${ASSET_PATH}/05-encounter-documentation.webp`}
                     alt="Encounter documentation screen with left-side section navigation and patient header pinned above the note"
                     caption="Encounter - Session #4. Left-side navigation against a pinned patient header keeps context and detail visible together"
                   />

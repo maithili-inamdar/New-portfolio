@@ -12,23 +12,23 @@ const LINKS = [
 ]
 
 const SUMMARY =
-  'UX/UI Designer with 2+ years of experience designing complex enterprise SaaS products across healthcare, field service management, HRMS, POS, golf management, and AI. Experienced in 0 to 1 product design, multi-role workflows, and scalable product experiences, with a strong focus on balancing user needs, business requirements, and implementation feasibility. Currently serving notice period; available to join by 2 Nov, 2026.'
+  'UX/UI Designer with 2+ years of experience designing complex enterprise SaaS products across healthcare, field service management, HRMS, POS, golf management, and AI. Experienced in 0 to 1 product design, multi-role workflows, and scalable product experiences, with a strong focus on balancing user needs, business requirements, and implementation feasibility. Availability: Serving notice period | Available to join within 15 days.'
 
 const EXPERIENCE = {
   company: 'Thinkitive Technologies',
   location: 'Pune, Maharashtra',
   title: 'UI/UX Designer',
-  timeline: 'Aug 2024 - Oct 2026 (Serving Notice Period)',
+  timeline: 'Aug 2024 - Oct 2026',
   points: [
-    'Designed end-to-end product experiences - information architecture, workflows, multiple role-based portals for enterprise SaaS applications across healthcare, field service management, golf management, HR systems, AI-powered products and POS.',
-    'Designed a Behavioral Health EHR from scratch, translating business requirements and discovery inputs into structured information architecture, user flows, task flows, wireframes, prototypes, and high-fidelity interfaces.',
-    'Built an FSM SaaS platform and mobile application from scratch, streamlining task-management workflows and reducing manual processes by 40%.',
+    'Design end-to-end product experiences, including information architecture, workflows, and multiple role-based portals for enterprise SaaS applications across healthcare, field service management, golf management, HR systems, AI-powered products, and POS.',
+    'Designed a Behavioral Health EHR from scratch using Figma, translating business requirements and discovery inputs into structured information architecture, user flows, task flows, wireframes, prototypes, and high-fidelity interfaces.',
+    'Built an FSM SaaS platform and mobile application from scratch for 500+ field technicians and 200 service agents, reducing time spent on manual task-logging, paper-based scheduling, dispatch coordination, tracking task completion, and customer complaint management by 40%.',
     'Translated requirements gathered through stakeholder interviews, discovery calls, and requirement-gathering sessions, collaborating with Business Analysts to define actionable UX solutions.',
-    'Mapped user and task flows, defined interaction patterns, and prototyped product experiences from early concepts through high-fidelity UI design.',
-    'Conducted competitor research and validated design solutions through iterative feedback from cross functional teams.',
-    'Established reusable component libraries and standardized design patterns to improve consistency and scalability across product interfaces.',
+    'Applied interaction design principles to map user and task flows, define interaction patterns, and prototype product experiences from early concepts through high-fidelity UI design.',
+    'Conducted competitor research and validated design solutions through iterative feedback from cross-functional teams.',
+    'Established reusable component libraries and a scalable design system, standardizing patterns to improve consistency and efficiency across enterprise product interfaces.',
     'Optimized stakeholder alignment through interactive prototypes and micro-interactions, contributing to a 25% reduction in design review cycles.',
-    'Collaborated within Agile/Scrum teams throughout discovery, design, implementation, and design QA, balancing user needs, business requirements, and technical feasibility.',
+    'Executed user-centered design methodologies within Agile/Scrum teams throughout discovery, design, implementation, and design QA, effectively balancing user needs, business requirements, and technical feasibility.',
     'Applied responsive design and WCAG accessibility principles across web and application interfaces.',
   ],
 }
@@ -47,7 +47,7 @@ const SKILLS = [
   {
     label: 'Tools',
     items: [
-      'Figma', 'FigJam', 'Miro', 'Claude', 'Lovable', 'Bolt', 'Figma Make', 'Jira',
+      'Figma', 'FigJam', 'Miro', 'Claude', 'Claude Design', 'Lovable', 'Bolt', 'Figma Make', 'Jira',
       'Framer', 'XD', 'Illustrator',
     ],
   },
