@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
-import { Section, Container, ImageFrame } from '../design-system'
+import { Section, Container } from '../design-system'
 import { projects } from '../components/home/workContent.js'
 import Reveal from '../components/Reveal.jsx'
 import './NextProjects.css'
 
 /**
- * Shown at the end of every case study - the two other projects the
+ * Shown at the end of every case study - the other projects the
  * visitor can view next, so no one lands on a dead end.
  * currentId: id of the project currently being viewed (excluded from
  *   the list, e.g. 'envera')
@@ -23,18 +23,19 @@ function NextProjects({ currentId }) {
           {upNext.map((project, index) => (
             <Reveal key={project.id} delay={index * 80}>
               <Link to={project.href} className="next-projects__card">
-                <ImageFrame
-                  ratio="1:1"
+                <img
+                  className="next-projects__bg"
                   src={project.image.src}
-                  alt={project.image.alt}
-                  className="next-projects__image"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
                 />
-                <div className="next-projects__meta">
-                  <h3 className="ds-text-h4 next-projects__title">{project.heading}</h3>
-                </div>
                 <span className="next-projects__arrow" aria-hidden="true">
                   →
                 </span>
+                <div className="next-projects__meta">
+                  <h3 className="ds-text-h4 next-projects__title">{project.heading}</h3>
+                </div>
               </Link>
             </Reveal>
           ))}
