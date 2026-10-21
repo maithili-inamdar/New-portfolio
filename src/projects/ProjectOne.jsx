@@ -26,7 +26,6 @@ const SECTIONS = [
   { id: 'clinical', label: 'Clinical Documentation' },
   { id: 'patient', label: 'Patient Journey' },
   { id: 'design-system', label: 'Design System' },
-  { id: 'impact', label: 'Impact' },
   { id: 'reflection', label: 'Reflection' },
 ]
 
@@ -74,13 +73,6 @@ function LineIcon({ children }) {
     </svg>
   )
 }
-
-const IMPACT_STATEMENTS = [
-  'Connected experiences across Admin/front-desk, Provider, and Patient roles on one underlying care system',
-  'A dedicated, slot-based provider-availability workflow instead of a plain calendar view',
-  'Complex clinical documentation structured into a navigable provider workspace',
-  'A journey-oriented view for patients - care, appointments, actions, and progress in one place',
-]
 
 function ProjectOne() {
   return (
@@ -223,27 +215,13 @@ function ProjectOne() {
 
               <Divider />
 
-              <Reveal as="section" id="impact" className="case-study__section">
-                <h2 className="ds-text-h3">Impact - what the design enabled</h2>
-                <ul className="case-study__list">
-                  {IMPACT_STATEMENTS.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </Reveal>
-
-              <Divider />
-
               <Reveal as="section" id="reflection" className="case-study__section">
                 <h2 className="ds-text-h3">Reflection</h2>
                 <p className="ds-text-body">
-                  Enterprise consistency doesn't have to mean identical experiences. Envera's
-                  three roles run on one coherent care system, but the system only worked because
-                  each role got the information hierarchy its job actually needed - a dense
-                  clinical workspace for providers, a constraint-matching search for front desk,
-                  and a simplified journey view for patients. Designing for "one system" meant
-                  designing three different relationships to the same data, not one screen
-                  reused three times.
+                  Working on Envera taught me that consistency doesn't mean giving every user the
+                  same interface. Front-desk staff, providers, and patients interact with the same
+                  care system in very different ways. The challenge was to make each experience
+                  work for its user while keeping the product connected as a whole.
                 </p>
               </Reveal>
             </GridItem>
