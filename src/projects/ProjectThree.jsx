@@ -76,12 +76,12 @@ function ProjectThree() {
                 ]}
               />
             </GridItem>
-            <GridItem span={6} className="case-study__hero-image">
+            <GridItem span={6} className="case-study__hero-image case-study__hero-image--natural">
               <Reveal>
                 <ImageFrame
-                  ratio="4:3"
+                  ratio="1024:546"
                   radius="lg"
-                  fit="cover"
+                  fit="contain"
                   src={`${ASSET_PATH}/01-hero.webp`}
                   alt="3D virtual try-on concept cover - avatar creation and try-on screens on the Nykaa Fashion app"
                   className="case-study__cover"
