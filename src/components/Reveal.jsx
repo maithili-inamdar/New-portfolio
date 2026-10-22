@@ -24,12 +24,17 @@ function Reveal({ children, as: As = 'div', delay = 0, className = '', ...rest }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // Very tall elements (e.g. a long image-heavy section) can never be
+        // 15% visible, so also accept 15% of the viewport height.
+        const viewport = entry.rootBounds?.height ?? window.innerHeight
+        const seen =
+          entry.intersectionRatio >= 0.15 || entry.intersectionRect.height >= viewport * 0.15
+        if (entry.isIntersecting && seen) {
           setVisible(true)
           observer.disconnect()
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+      { threshold: [0, 0.01, 0.05, 0.1, 0.15], rootMargin: '0px 0px -10% 0px' }
     )
     observer.observe(node)
     return () => observer.disconnect()
