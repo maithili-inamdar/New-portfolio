@@ -154,11 +154,8 @@ const SUPPORTING = [
   },
 ]
 
-/* One annotated screenshot: numbered markers pinned on the image, with a
-   matching numbered list. Hovering or focusing a note lights its marker. */
+/* One screenshot with its short notes beneath or beside it. */
 export function Annotated({ screen, layout = 'stack' }) {
-  const [active, setActive] = useState(null)
-
   return (
     <div className={`avail__annotated avail__annotated--${layout}`}>
       <div className="avail__shot">
@@ -179,39 +176,20 @@ export function Annotated({ screen, layout = 'stack' }) {
             className="avail__shot-img"
           />
         </a>
-        {screen.notes.map((note, i) => (
-          <span
-            key={note.title}
-            aria-hidden="true"
-            className={`avail__marker ${active === i ? 'avail__marker--active' : ''}`}
-            style={{ left: `${note.x}%`, top: `${note.y}%` }}
-          >
-            {i + 1}
-          </span>
-        ))}
         </div>
       </div>
 
       {screen.notes.length > 0 && (
-      <ol className={`avail__notes avail__notes--n${screen.notes.length}`}>
-        {screen.notes.map((note, i) => (
-          <li
-            key={note.title}
-            className="avail__note"
-            tabIndex={0}
-            onMouseEnter={() => setActive(i)}
-            onMouseLeave={() => setActive(null)}
-            onFocus={() => setActive(i)}
-            onBlur={() => setActive(null)}
-          >
-            <span className="avail__note-n">{i + 1}</span>
+      <ul className={`avail__notes avail__notes--n${screen.notes.length}`}>
+        {screen.notes.map((note) => (
+          <li key={note.title} className="avail__note">
             <div>
               <p className="avail__note-title">{note.title}</p>
               <p className="avail__note-text">{note.text}</p>
             </div>
           </li>
         ))}
-      </ol>
+      </ul>
       )}
     </div>
   )

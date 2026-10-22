@@ -39,9 +39,4 @@
   padding-top: var(--ds-space-12);
 }
 
-.avail__annotated--mini .avail__marker {
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
-  font-size: 0.6875rem;
-}
+.avail__annotated--mini 

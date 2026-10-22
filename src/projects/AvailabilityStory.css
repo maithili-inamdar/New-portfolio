@@ -195,30 +195,6 @@
   box-shadow: var(--ds-shadow-sm);
 }
 
-/* Markers sit in .avail__shot-inner, which wraps the image exactly, so the
-   percentages map to the screenshot itself. */
-.avail__marker {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
-  border-radius: var(--ds-radius-full);
-  background-color: var(--ds-color-accent);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: var(--ds-weight-bold);
-  line-height: 1;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92), var(--ds-shadow-md);
-  pointer-events: none;
-  transition: transform var(--ds-transition-normal) var(--ds-ease-standard);
-}
-
-.avail__marker--active {
-  transform: scale(1.25);
-}
-
 .avail__notes {
   list-style: none;
   display: grid;
@@ -240,19 +216,6 @@
 
 .avail__note:hover {
   border-top-color: var(--ds-color-accent);
-}
-
-.avail__note-n {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--ds-radius-full);
-  background-color: var(--ds-color-accent);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: var(--ds-weight-bold);
 }
 
 .avail__note-title {
@@ -381,23 +344,13 @@
 }
 
 @media (max-width: 639px) {
-  .avail__marker {
-    width: 20px;
-    height: 20px;
-    margin: -10px 0 0 -10px;
-    font-size: 0.6875rem;
-  }
-
-  .avail__shot {
+    .avail__shot {
     padding: var(--ds-space-8);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .avail__marker {
-    transition: none;
   }
-}
 
 /* Sub-headings inside a story sit one step below the section title, and the
    parts within a section are closer together than the breaks between
