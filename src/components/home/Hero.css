@@ -376,30 +376,60 @@
   }
 }
 
-/* Keep tags inside the card on narrow screens. */
+/* Narrow screens: keep tags off the photo. Two stagger above the arch and two
+   below it, in the stage's vertical padding, so the portrait stays clear. */
 @media (max-width: 639px) {
+  .home-hero__stage {
+    padding-block: var(--ds-space-32);
+  }
+
   .home-hero__portrait {
     width: min(240px, 64%);
+    margin-block: 104px;
   }
 
   .home-hero__tag {
     font-size: var(--ds-caption-size);
+    padding: var(--ds-space-4) var(--ds-space-12) var(--ds-space-4) var(--ds-space-4);
   }
 
+  .home-hero__tag-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .home-hero__tag-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Top pair */
   .home-hero__tag--1 {
-    left: -10%;
-  }
-
-  .home-hero__tag--2 {
-    right: -10%;
-  }
-
-  .home-hero__tag--3 {
-    left: -8%;
+    top: -92px;
+    left: -12%;
   }
 
   .home-hero__tag--4 {
-    right: -8%;
+    top: -52px;
+    right: -12%;
+  }
+
+  /* Bottom pair (clear the offset backdrop) */
+  .home-hero__tag--2 {
+    top: auto;
+    bottom: -64px;
+    right: -12%;
+  }
+
+  .home-hero__tag--3 {
+    bottom: -100px;
+    left: -12%;
+  }
+
+  /* Dots/sparkles would sit under the tags; drop the busiest ones. */
+  .home-hero__portrait-dots,
+  .home-hero__sparkle--2 {
+    display: none;
   }
 }
 
