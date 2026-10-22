@@ -24,9 +24,8 @@ const SECTIONS = [
   { id: 'complexity', label: 'The Complexity' },
   { id: 'contexts', label: 'Working Contexts' },
   { id: 'on-site', label: 'On Site' },
-  { id: 'decisions', label: 'Decisions' },
   { id: 'design-system', label: 'Design System' },
-  { id: 'outcome', label: 'Outcome' },
+  { id: 'outcome', label: 'Takeaway' },
 ]
 
 const ROLES = [
@@ -97,42 +96,6 @@ const FLOW_STEPS = [
     check: 'Enabled only once every QR scan and task is complete.',
     exception: 'If a code cannot be scanned, the valet requests a manual clock-out with a reason.',
   },
-]
-
-const DECISIONS = [
-  {
-    title: 'Keep the context with the decision',
-    paragraphs: [
-      'When someone reviews an issue, they need enough around it to approve or reject with confidence. So I kept the relevant issue details and the review actions in the same workflow, instead of sending people between screens to piece it together.',
-      'The trade-off is a denser screen. I accepted it because fewer context switches mattered more.',
-    ],
-    alt: 'Valet Loop issue review screen with issue details and review actions together',
-    caption: 'Issue review: details and actions in one place',
-  },
-  {
-    title: 'Make operational data easy to scan',
-    paragraphs: [
-      'Operational users compare a lot of records, and tables compare better than cards. I used structured tables with search, filtering and clear status indicators, and placed actions next to the information they affect.',
-      'Dense tables only work with strong hierarchy and spacing, so that is where most of the effort went. The same patterns repeat across modules, which keeps unfamiliar screens familiar.',
-    ],
-    alt: 'Valet Loop web table with search, filters and status indicators',
-    caption: 'Operational tables: search, filters and status',
-  },
-  {
-    title: "Adapt the product to the user's responsibility",
-    paragraphs: [
-      'Showing everyone the same interface would have meant showing most people things they did not need. I shaped each role around the information and actions relevant to its responsibility.',
-      'The trade-off is that more role-specific experiences put more pressure on the shared patterns. They had to stay consistent for the product to feel like one system.',
-    ],
-    alt: 'Valet Loop screens for different roles side by side',
-    caption: 'The same system, shaped by role',
-  },
-]
-
-const OUTCOMES = [
-  'Connected workflows across different roles.',
-  'A clearer separation between field and desk-based experiences.',
-  'Consistent interaction patterns across the product.',
 ]
 
 const ROLE_NEEDS = Object.fromEntries(ROLES.map(({ role, need }) => [role, need]))
@@ -338,27 +301,6 @@ function ValetLoop() {
 
               <Divider />
 
-              <Reveal as="section" id="decisions" className="case-study__section">
-                <h2 className="ds-text-h3">The decisions that shaped the experience.</h2>
-                <p className="ds-text-body">Three decisions did most of the work.</p>
-                {DECISIONS.map(({ title, paragraphs, alt, caption }, index) => (
-                  <Card padding="lg" className="vl-decisions__card" key={title}>
-                    <p className="ds-text-label vl-challenges__index">
-                      {String(index + 1).padStart(2, '0')}
-                    </p>
-                    <h3 className="ds-text-h4 vl-decisions__title">{title}</h3>
-                    {paragraphs.map((text) => (
-                      <p className="ds-text-body" key={text}>
-                        {text}
-                      </p>
-                    ))}
-                    <ImageFrame ratio="16:9" fit="contain" alt={alt} caption={caption} />
-                  </Card>
-                ))}
-              </Reveal>
-
-              <Divider />
-
               <Reveal as="section" id="design-system" className="case-study__section">
                 <ValetSystem />
               </Reveal>
@@ -366,23 +308,22 @@ function ValetLoop() {
               <Divider />
 
               <Reveal as="section" id="outcome" className="case-study__section">
-                <h2 className="ds-text-h3">Designing how work moves through a product.</h2>
+                <p className="ds-text-label case-study__eyebrow">Final thoughts</p>
+                <h2 className="ds-text-h3">Designing beyond the screen.</h2>
                 <p className="ds-text-body">
-                  Looking back, the design gave ValetLoop a structure that follows the work rather
-                  than the org chart. These are design outcomes, not measured results.
+                  ValetLoop pushed me to think beyond individual interfaces. The same service
+                  involved people working in the field, managers overseeing operations, and clients
+                  keeping track of what was happening.
                 </p>
-                <ul className="case-study__list">
-                  {OUTCOMES.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                <p className="ds-text-body">
+                  The challenge was making those different experiences work as parts of one
+                  connected product, rather than treating each role as a separate design problem.
+                </p>
                 <Card padding="lg" className="case-study__callout">
                   <h4 className="ds-text-label">What I took away</h4>
                   <p className="ds-text-body-large">
-                    Designing ValetLoop meant thinking beyond individual interfaces. A task, an
-                    observation, and a review could involve different people using different
-                    devices. I learned to design around those handoffs, so each person could
-                    understand what needed their attention and what happened next.
+                    Good workflow design isn't just about making each step easier. It's about making
+                    sure the whole process makes sense.
                   </p>
                 </Card>
               </Reveal>

@@ -184,45 +184,6 @@
   color: var(--ds-color-text-secondary);
 }
 
-/* Design decision cards - Problem / Decision / Why / Trade-off rows. */
-.vl-decisions {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--ds-space-16);
-}
-
-@media (min-width: 900px) {
-  .vl-decisions {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.vl-decisions__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-8);
-}
-
-.vl-decisions__title {
-  margin: 0 0 var(--ds-space-8);
-}
-
-.vl-decisions__rows {
-  display: grid;
-  gap: var(--ds-space-4);
-  margin: 0;
-}
-
-.vl-decisions__rows dt {
-  margin-top: var(--ds-space-8);
-  color: var(--ds-color-text-muted);
-}
-
-.vl-decisions__rows dd {
-  margin: 0;
-  color: var(--ds-color-text-secondary);
-}
-
 /* Flow diagram - the valet's time on site as four connected steps, each
    with its failure path. One column on mobile, two from tablet, a single
    row on desktop. */
