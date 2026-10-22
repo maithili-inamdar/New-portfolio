@@ -110,7 +110,7 @@ function ProjectThree() {
                 </p>
                 <Reveal>
                   <ImageFrame
-                    ratio="21:9"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/02-design-process.webp`}
                     alt="Design thinking process: Empathize, Define, Ideate, Design, Test"
@@ -154,14 +154,14 @@ function ProjectThree() {
                 </p>
                 <Reveal className="case-study__image-pair">
                   <ImageFrame
-                    ratio="4:3"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/03-return-rate-stats.webp`}
                     alt="Coresight Research infographic on U.S. online apparel return rates"
                     caption="Coresight Research - U.S. online apparel return rates"
                   />
                   <ImageFrame
-                    ratio="4:3"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/04-fit-survey-stats.webp`}
                     alt="Consumer survey on reasons for returning online purchases"
@@ -181,14 +181,14 @@ function ProjectThree() {
                 </p>
                 <Reveal className="case-study__image-pair">
                   <ImageFrame
-                    ratio="16:10"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/05-persona-maya.webp`}
                     alt="User persona: Maya, a 28-year-old marketing manager in Mumbai"
                     caption="Persona - Maya"
                   />
                   <ImageFrame
-                    ratio="16:10"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/06-persona-pramod.webp`}
                     alt="User persona: Pramod, a 40-year-old architect in Mumbai"
@@ -197,14 +197,14 @@ function ProjectThree() {
                 </Reveal>
                 <Reveal className="case-study__image-pair" delay={100}>
                   <ImageFrame
-                    ratio="16:10"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/07-empathy-map-maya.webp`}
                     alt="Empathy map for Maya - what she thinks, does, says, and feels"
                     caption="Empathy map - Maya"
                   />
                   <ImageFrame
-                    ratio="16:10"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/08-empathy-map-pramod.webp`}
                     alt="Empathy map for Pramod - what he thinks, does, says, and feels"
@@ -233,7 +233,7 @@ function ProjectThree() {
                 </p>
                 <Reveal>
                   <ImageFrame
-                    ratio="21:9"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/09-competitive-analysis.webp`}
                     alt="Competitive analysis of VIUIBOX, YourFit by 3DLOOK.ai, and Styleme.ai"
@@ -270,7 +270,7 @@ function ProjectThree() {
 
                 <Reveal>
                   <ImageFrame
-                    ratio="4:3"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/10-user-flow.webp`}
                     alt="User flow through the virtual try-on feature, from home to add to bag"
@@ -279,7 +279,7 @@ function ProjectThree() {
                 </Reveal>
                 <Reveal delay={80}>
                   <ImageFrame
-                    ratio="4:3"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/11-low-fi-wireframes.webp`}
                     alt="Low-fidelity wireframes sketched by hand"
@@ -292,7 +292,7 @@ function ProjectThree() {
                 </p>
                 <Reveal>
                   <ImageFrame
-                    ratio="21:9"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/12-style-guide.webp`}
                     alt="Style guide - Nykaa Pink, black, and white"
