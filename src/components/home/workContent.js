@@ -37,7 +37,8 @@ const allProjects = [
   {
     id: 'virtual-try-on',
     heading: 'Virtual Try-On',
-    description: '3D Virtual Try-On for Better Fits.',
+    description:
+      'A concept for Nykaa Fashion that brings AR-based 3D virtual fitting to clothing, helping shoppers trust the fit before they buy and reducing returns.',
     href: '/work/virtual-try-on',
     image: {
       src: '/images/projects/virtual-try-on/01-hero.webp',
