@@ -213,7 +213,7 @@ function AvailabilityStory() {
     <div className="avail">
       <header className="avail__intro">
         <p className="ds-text-label avail__kicker">Front-desk availability</p>
-        <h2 className="ds-text-h3">Finding an appointment was only half the problem.</h2>
+        <h2 className="ds-text-h3">I started with how appointments are found.</h2>
         <p className="ds-text-body">
           A patient needs to book with a provider. But depending on the appointment type, finding
           a suitable time means more than checking whether a calendar has an opening.
@@ -221,7 +221,7 @@ function AvailabilityStory() {
       </header>
 
       <Reveal>
-        <h3 className="ds-text-h4">Two ways to book, two ways to read availability.</h3>
+        <h3 className="ds-text-h4">Not every appointment follows the same booking process.</h3>
         <div className="avail__types">
           {BOOKING_TYPES.map((type) => (
             <div className={`avail__type avail__type--${type.tone}`} key={type.label}>
@@ -233,7 +233,7 @@ function AvailabilityStory() {
       </Reveal>
 
       <Reveal>
-        <h3 className="ds-text-h4">An open slot didn&apos;t tell the whole story.</h3>
+        <h3 className="ds-text-h4">I wanted staff to see more than one available slot.</h3>
         <p className="ds-text-body">
           A clinician might be free at the start of a requested period, while existing bookings
           affect what is possible across the rest of it. Staff needed to understand those

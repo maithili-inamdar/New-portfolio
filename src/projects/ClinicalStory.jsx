@@ -64,7 +64,7 @@ function ClinicalStory() {
     <div className="avail clin">
       <header className="avail__intro">
         <p className="ds-text-label avail__kicker">Clinical documentation &amp; provider workspace</p>
-        <h2 className="ds-text-h3">Documenting a session shouldn&apos;t mean losing sight of the patient.</h2>
+        <h2 className="ds-text-h3">Next, I focused on the provider&apos;s session workflow.</h2>
         <p className="ds-text-body">
           Clinical encounter notes brought together 14 sections of information. The challenge was
           to make that complexity easier to navigate while keeping the patient&apos;s context

@@ -102,7 +102,7 @@ function PatientStory() {
     <div className="avail pat">
       <header className="avail__intro">
         <p className="ds-text-label avail__kicker">Patient experience</p>
-        <h2 className="ds-text-h3">Helping patients keep track of their care.</h2>
+        <h2 className="ds-text-h3">I approached the patient experience a little differently.</h2>
         <p className="ds-text-body">
           Patients need more than a place to view appointments. They also need to keep track of
           their progress, complete pending tasks, and know what&apos;s coming up next.
