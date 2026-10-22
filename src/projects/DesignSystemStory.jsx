@@ -267,8 +267,8 @@ function DesignSystemStory() {
             </Tile>
           </div>
           <p className="dsys__note">
-            <span aria-hidden="true">+</span>A small selection, rebuilt live from my component sheets. The library has many more
-            components.
+            <span aria-hidden="true">+</span>
+            These are a few of the components used throughout the designs. Try them out; the full library has many more.
           </p>
         </div>
       </Reveal>
