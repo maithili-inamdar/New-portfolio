@@ -304,6 +304,15 @@ function FieldPrototype() {
 
   return (
     <div className="fp">
+      <div className="fp__banner">
+        <p className="ds-text-label fp__badge">
+          <span className="fp__dot" aria-hidden="true" />
+          Interactive prototype
+        </p>
+        <p className="ds-text-body-small fp__instruction">
+          Tap the highlighted areas on the phone to move through the flow.
+        </p>
+      </div>
       <div className="fp__stage">
         <div className="fp__phone">
           <img className="fp__screen" src={BASE + baseImage(node)} alt="" />
