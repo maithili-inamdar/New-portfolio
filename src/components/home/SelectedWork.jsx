@@ -106,7 +106,7 @@ function SelectedWork() {
   }
 
   return (
-    <Section spacing="sm" className="home-selected-work">
+    <Section spacing="sm" id="work" className="home-selected-work">
       <Container size="wide">
         <SectionHeading
           eyebrow={selectedWorkIntro.eyebrow}

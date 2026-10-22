@@ -20,3 +20,8 @@
   justify-content: center;
   margin-top: var(--ds-space-48);
 }
+
+/* Landing spot for "Back to work" links from the case studies. */
+#work {
+  scroll-margin-top: var(--ds-space-32);
+}

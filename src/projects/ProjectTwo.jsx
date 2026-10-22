@@ -271,7 +271,7 @@ function ProjectTwo() {
         <Container size="wide">
           <Grid columns={12} gap="lg" className="case-study__layout">
             <GridItem span={3} className="case-study__nav-col">
-              <CaseStudyNav sections={SECTIONS} backHref="/work" backLabel="Back to work" />
+              <CaseStudyNav sections={SECTIONS} backHref="/#work" backLabel="Back to work" />
             </GridItem>
 
             <GridItem span={9} className="case-study__content">

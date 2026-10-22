@@ -39,6 +39,16 @@ function PageTransition({ children }) {
       }
       setDisplayLocation(location)
       setStage((current) => (current === 'exit' ? 'enter' : current))
+      // Cross-page hash links (e.g. "/#work"): the browser can't jump to the
+      // anchor itself because the target page mounts after navigation.
+      if (location.hash) {
+        // Two frames: wait for the new page to commit before looking for it.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+          })
+        )
+      }
     }
 
     if (prefersReducedMotion()) {
