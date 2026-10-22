@@ -245,11 +245,11 @@ const baseImage = (node) => (node.base ? NODES[node.base].img : node.img)
 const pct = (value, total) => `${(value / total) * 100}%`
 
 function Hotspots({ hot, width, height, onGo, visible }) {
-  return hot.map(({ box: [x, y, w, h], to, label }) => (
+  return hot.map(({ box: [x, y, w, h], to, label, quiet }) => (
     <button
       type="button"
       key={label}
-      className={`fp__hot${visible ? '' : ' fp__hot--hidden'}`}
+      className={`fp__hot${visible && !quiet ? '' : ' fp__hot--hidden'}`}
       style={{
         left: pct(x, width),
         top: pct(y, height),
@@ -300,7 +300,7 @@ function FieldPrototype() {
   }, [])
 
   const overlay = node.modal || node.sheet
-  const hot = overlay || !stack.length ? node.hot : [...node.hot, { box: BACK, to: BACK_ID, label: 'Back' }]
+  const hot = overlay || !stack.length ? node.hot : [...node.hot, { box: BACK, to: BACK_ID, label: 'Back', quiet: true }]
   const done = id === 'done'
 
   return (
