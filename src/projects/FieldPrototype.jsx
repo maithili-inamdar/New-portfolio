@@ -233,6 +233,11 @@ const NODES = {
 
 const PHASES = ['Arrive', 'Clock in', 'Scan', 'Clock out']
 const START = 'details'
+const BACK = [8, 50, 56, 46]
+const BACK_ID = '__back'
+
+// Full screens (not dialogs) that show a back arrow in their header.
+const screenOf = (id) => NODES[id].base || id
 
 // The screen drawn behind a node: either its own image or its base's.
 const baseImage = (node) => (node.base ? NODES[node.base].img : node.img)
@@ -259,8 +264,31 @@ function Hotspots({ hot, width, height, onGo, visible }) {
 
 function FieldPrototype() {
   const [id, setId] = useState(START)
+  const [stack, setStack] = useState([])
   const [showHints, setShowHints] = useState(true)
   const node = NODES[id]
+
+  // Moving to a full screen records where you came from, so the back arrow
+  // retraces the path. Returning to a screen already visited unwinds to it.
+  const go = (to) => {
+    if (!NODES[to].base) {
+      const from = screenOf(id)
+      const seen = stack.indexOf(to)
+      if (seen !== -1) setStack(stack.slice(0, seen))
+      else if (from !== to) setStack([...stack, from])
+    }
+    setId(to)
+  }
+
+  const back = () => {
+    setId(stack[stack.length - 1])
+    setStack(stack.slice(0, -1))
+  }
+
+  const restart = () => {
+    setId(START)
+    setStack([])
+  }
 
   // Preload every screen so taps never flash an empty frame.
   useEffect(() => {
@@ -272,6 +300,7 @@ function FieldPrototype() {
   }, [])
 
   const overlay = node.modal || node.sheet
+  const hot = overlay || !stack.length ? node.hot : [...node.hot, { box: BACK, to: BACK_ID, label: 'Back' }]
   const done = id === 'done'
 
   return (
@@ -280,7 +309,7 @@ function FieldPrototype() {
         <div className="fp__phone">
           <img className="fp__screen" src={BASE + baseImage(node)} alt="" />
           {!overlay && (
-            <Hotspots hot={node.hot} width={390} height={844} onGo={setId} visible={showHints} />
+            <Hotspots hot={hot} width={390} height={844} onGo={(to) => (to === BACK_ID ? back() : go(to))} visible={showHints} />
           )}
           {overlay && (
             <div className="fp__scrim">
@@ -291,7 +320,7 @@ function FieldPrototype() {
                     hot={node.modal.hot}
                     width={node.modal.size[0]}
                     height={node.modal.size[1]}
-                    onGo={setId}
+                    onGo={go}
                     visible={showHints}
                   />
                 </div>
@@ -303,7 +332,7 @@ function FieldPrototype() {
                     hot={node.sheet.hot}
                     width={node.sheet.size[0]}
                     height={node.sheet.size[1]}
-                    onGo={setId}
+                    onGo={go}
                     visible={showHints}
                   />
                 </div>
@@ -329,12 +358,12 @@ function FieldPrototype() {
           {node.hint}
         </p>
         {node.alts?.map(({ label, to }) => (
-          <button type="button" key={label} className="fp__link" onClick={() => setId(to)}>
+          <button type="button" key={label} className="fp__link" onClick={() => go(to)}>
             {label}
           </button>
         ))}
         <div className="fp__controls">
-          <button type="button" className="fp__link" onClick={() => setId(START)}>
+          <button type="button" className="fp__link" onClick={restart}>
             {done ? 'Play again' : 'Restart'}
           </button>
           <label className="ds-text-body-small fp__toggle">
