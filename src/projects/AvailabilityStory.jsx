@@ -192,6 +192,7 @@ export function Annotated({ screen, layout = 'stack' }) {
         </div>
       </div>
 
+      {screen.notes.length > 0 && (
       <ol className={`avail__notes avail__notes--n${screen.notes.length}`}>
         {screen.notes.map((note, i) => (
           <li
@@ -211,6 +212,7 @@ export function Annotated({ screen, layout = 'stack' }) {
           </li>
         ))}
       </ol>
+      )}
     </div>
   )
 }

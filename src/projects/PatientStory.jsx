@@ -79,60 +79,21 @@ const MOBILE = [
     width: 590,
     height: 1278,
     alt: 'Mobile My Journey screen: a welcome message, the Compass Journey card with stage tracker, and the next appointment',
-    notes: [
-      {
-        x: 92.4,
-        y: 29.1,
-        title: 'Journey progress first',
-        text: 'Current stage, focus and overall progress lead, followed by the stage tracker.',
-      },
-      {
-        x: 81.4,
-        y: 60.3,
-        title: 'Next appointment',
-        text: 'Date, time, duration and session type, stacked for a narrow screen.',
-      },
-    ],
+    notes: [],
   },
   {
     src: `${ASSET_PATH}/patient-mobile-appointments.png`,
     width: 590,
     height: 1278,
     alt: 'Mobile Appointments screen: your next session with duration, format and provider, then upcoming sessions',
-    notes: [
-      {
-        x: 55.9,
-        y: 26,
-        title: 'The next session leads',
-        text: 'Duration, format and provider, with Change/Cancel and Join video visit.',
-      },
-      {
-        x: 57.6,
-        y: 67.3,
-        title: 'Upcoming sessions',
-        text: 'A compact list follows, each with its own Change/Cancel.',
-      },
-    ],
+    notes: [],
   },
   {
     src: `${ASSET_PATH}/patient-mobile-assessment.png`,
     width: 590,
     height: 1278,
     alt: 'Mobile assessment screen: Emotional Vitals, 5 questions, takes about a minute, with a 0 to 10 scale for each item',
-    notes: [
-      {
-        x: 46,
-        y: 22.1,
-        title: 'A short task, framed',
-        text: 'Emotional Vitals states its length up front: 5 questions, about a minute.',
-      },
-      {
-        x: 55.9,
-        y: 40.7,
-        title: 'One item at a time',
-        text: 'Each item gets its own card with a 0 to 10 scale.',
-      },
-    ],
+    notes: [],
   },
 ]
 
