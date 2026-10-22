@@ -154,10 +154,6 @@ function PatientStory() {
               <Annotated screen={screen} layout="mini" key={screen.src} />
             ))}
           </div>
-          <p className="ds-text-body pat__body">
-            Across all three, navigation moves to a bottom tab bar: My Journey, Appointments, My
-            Actions and More.
-          </p>
         </Decision>
       </Reveal>
 
