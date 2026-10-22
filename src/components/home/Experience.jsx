@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Container, Section, SectionHeading, ImageFrame } from '../../design-system'
 import Reveal from '../Reveal.jsx'
 import './Experience.css'
@@ -47,6 +48,58 @@ const HIGHLIGHTS = [
   'Simplified complex, information-heavy workflows by identifying usability gaps and designing more intuitive solutions.',
 ]
 
+// Highlights hang off a vertical line that draws itself as the list scrolls
+// through the viewport; each dot lights up and pops when the line reaches it.
+function HighlightTimeline() {
+  const listRef = useRef(null)
+  const [progress, setProgress] = useState(0)
+  const [reached, setReached] = useState(0)
+
+  useEffect(() => {
+    const list = listRef.current
+    if (!list) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setProgress(1)
+      setReached(HIGHLIGHTS.length)
+      return undefined
+    }
+
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const rect = list.getBoundingClientRect()
+      // The line tip tracks a point 60% down the viewport.
+      const tip = window.innerHeight * 0.6 - rect.top
+      setProgress(Math.min(1, Math.max(0, tip / rect.height)))
+      setReached(Array.from(list.children).filter((item) => item.offsetTop + 10 <= tip).length)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return (
+    <ol className="experience__timeline" ref={listRef} style={{ '--progress': progress }}>
+      {HIGHLIGHTS.map((item, index) => (
+        <li
+          key={item}
+          className={`experience__step ${index < reached ? 'experience__step--reached' : ''}`}
+        >
+          {item}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 function Experience() {
   return (
     <Section spacing="md" className="experience">
@@ -72,11 +125,7 @@ function Experience() {
               </div>
             </div>
 
-            <ul className="experience__list">
-              {HIGHLIGHTS.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <HighlightTimeline />
 
             <div className="experience__recognition">
               <div className="experience__recognition-image-wrap">

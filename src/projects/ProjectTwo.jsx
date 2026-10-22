@@ -10,6 +10,7 @@ import {
   CaseStudyNav,
 } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
+import CompareSlider from '../components/CompareSlider.jsx'
 import NextProjects from './NextProjects.jsx'
 import './CaseStudy.css'
 
@@ -383,12 +384,12 @@ function ProjectTwo() {
                   The solution - one design language across the entire product
                 </h3>
                 <Reveal>
-                  <ImageFrame
-                    ratio="16:9"
-                    fit="contain"
-                    src={`${ASSET_PATH}/02-pos-after.png`}
-                    alt="After redesign: ClubCore Point of Sale interface with a persistent quick menu, clear typographic hierarchy, and elevated Pay action"
-                    caption="After - redesigned Point of Sale, v5.0"
+                  <CompareSlider
+                    before={`${ASSET_PATH}/01-pos-before.png`}
+                    after={`${ASSET_PATH}/02-pos-after.png`}
+                    beforeAlt="Before redesign: Point of Sale interface with inconsistent colours, weak hierarchy, and cluttered checkout panel"
+                    afterAlt="After redesign: ClubCore Point of Sale interface with a persistent quick menu, clear typographic hierarchy, and elevated Pay action"
+                    caption="Before and after - the Point of Sale redesign, v5.0"
                   />
                 </Reveal>
                 <p className="ds-text-body">
