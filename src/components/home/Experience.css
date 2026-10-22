@@ -318,3 +318,8 @@
     padding: var(--ds-space-48);
   }
 }
+
+/* Sits right under the work list, which already has its own bottom padding. */
+.ds-section.experience {
+  padding-top: var(--ds-space-32);
+}
