@@ -31,7 +31,7 @@
   aspect-ratio: 390 / 844;
   overflow: hidden;
   background-color: var(--ds-color-background);
-  border: 6px solid var(--ds-color-text-primary);
+  border: 6px solid color-mix(in srgb, var(--ds-color-accent) 35%, var(--ds-color-border));
   border-radius: 36px;
   box-sizing: content-box;
 }
@@ -64,10 +64,12 @@
   transform: translateY(-50%);
 }
 
+/* The sheet artwork carries 6px of transparent shadow margin on each side;
+   widen and shift it so the visible sheet meets the screen edges. */
 .fp__sheet {
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: calc(-6 / 390 * 100%);
+  width: calc(402 / 390 * 100%);
+  bottom: calc(-6 / 844 * 100%);
 }
 
 .fp__dialog img,
