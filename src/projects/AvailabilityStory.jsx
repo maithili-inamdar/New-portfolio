@@ -315,10 +315,6 @@ function AvailabilityStory() {
           lead="Once staff have reviewed the options, the interface keeps the next step understandable without losing the context of the search."
         >
           <Annotated screen={SCREENS.options} layout="side" />
-          <p className="avail__caveat">
-            <strong>Set expectations honestly.</strong> The panel states that choosing an option
-            does not hold the time, and that it is re-checked at CRM onboarding.
-          </p>
         </Decision>
       </Reveal>
 
