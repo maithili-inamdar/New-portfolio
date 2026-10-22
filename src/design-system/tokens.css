@@ -6,6 +6,9 @@
 */
 
 :root {
+  /* Declares the active scheme so browsers do not force-darken the page. */
+  color-scheme: light;
+
   /* ---------- Color (final palette) ---------- */
   --ds-color-background: #f7f6f2;
   --ds-color-surface: #fdfbf3;
@@ -171,6 +174,8 @@
   theme-independent and unchanged.
 */
 :root[data-theme='dark'] {
+  color-scheme: dark;
+
   --ds-color-background: #121212;
   --ds-color-surface: #1a1a1a;
   --ds-color-surface-subtle: #212121;
