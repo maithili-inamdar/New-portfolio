@@ -10,6 +10,7 @@ import {
   CaseStudyNav,
 } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
+import ReadingProgress from '../components/ReadingProgress.jsx'
 import CompareSlider from '../components/CompareSlider.jsx'
 import NextProjects from './NextProjects.jsx'
 import './CaseStudy.css'
@@ -227,6 +228,7 @@ const DESIGN_PRINCIPLES = [
 function ProjectTwo() {
   return (
     <article className="project-detail project-two case-study">
+      <ReadingProgress />
       <Section spacing="lg" className="case-study__hero">
         <Container size="wide">
           <Grid columns={12} gap="lg" className="case-study__hero-grid">

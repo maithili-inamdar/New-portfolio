@@ -1,0 +1,32 @@
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 4px;
+  pointer-events: none;
+}
+
+.reading-progress__fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--ds-color-accent), #f2a541);
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+  border-radius: 0 4px 4px 0;
+}
+
+/* Glowing dot riding the leading edge of the line. */
+.reading-progress__tip {
+  position: absolute;
+  top: 2px;
+  left: calc(var(--progress) * 100%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background-color: #f2a541;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #f2a541 30%, transparent),
+    0 0 14px color-mix(in srgb, #f2a541 70%, transparent);
+  opacity: calc(var(--progress) * 20);
+}

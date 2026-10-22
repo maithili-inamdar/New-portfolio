@@ -11,6 +11,7 @@ import {
   TextLink,
 } from '../design-system'
 import Reveal from '../components/Reveal.jsx'
+import ReadingProgress from '../components/ReadingProgress.jsx'
 import NextProjects from './NextProjects.jsx'
 import './CaseStudy.css'
 
@@ -51,6 +52,7 @@ const WORKFLOW_STEPS = [
 function ProjectThree() {
   return (
     <article className="project-detail project-three case-study">
+      <ReadingProgress />
       <Section spacing="lg" className="case-study__hero">
         <Container size="wide">
           <Grid columns={12} gap="lg" className="case-study__hero-grid">
