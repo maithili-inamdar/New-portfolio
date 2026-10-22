@@ -323,3 +323,7 @@
 .ds-section.experience {
   padding-top: var(--ds-space-32);
 }
+
+.ds-section.experience {
+  padding-bottom: var(--ds-space-64);
+}

@@ -88,3 +88,8 @@
     display: none;
   }
 }
+
+/* Sits right under Experience, which already has its own bottom padding. */
+.ds-section.personal-gallery {
+  padding-top: var(--ds-space-32);
+}
