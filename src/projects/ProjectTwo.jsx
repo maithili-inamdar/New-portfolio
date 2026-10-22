@@ -195,7 +195,7 @@ function ProjectTwo() {
                 <Chips items={MODULES} />
                 <Reveal>
                   <ImageFrame
-                    ratio="16:9"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/06-dashboard-reporting.png`}
                     alt="ClubCore dashboard showing a sales chart, department breakdown, and gross sales by category"
@@ -217,7 +217,7 @@ function ProjectTwo() {
                 </p>
                 <Reveal>
                   <ImageFrame
-                    ratio="16:9"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/01-pos-before.png`}
                     alt="Before redesign: Point of Sale interface with inconsistent colours, weak hierarchy, and cluttered checkout panel"
@@ -252,6 +252,7 @@ function ProjectTwo() {
                     after={`${ASSET_PATH}/02-pos-after.png`}
                     beforeAlt="Before redesign: Point of Sale interface with inconsistent colours, weak hierarchy, and cluttered checkout panel"
                     afterAlt="After redesign: ClubCore Point of Sale interface with a persistent quick menu, clear typographic hierarchy, and elevated Pay action"
+                    ratio="2250 / 1470"
                     caption="Drag to compare: the Point of Sale redesign, v5.0"
                   />
                 </Reveal>
@@ -271,7 +272,7 @@ function ProjectTwo() {
                 <Beats items={TEE_SHEET_CHANGES} />
                 <Reveal>
                   <ImageFrame
-                    ratio="16:9"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/04-tee-sheet-after.png`}
                     alt="Redesigned ClubCore Tee Sheet with colour-coded block types, simplified filter tabs, and a cleaner dual-course layout"
@@ -284,7 +285,7 @@ function ProjectTwo() {
                 <Chips items={TEE_SHEET_ACTIONS} />
                 <Reveal>
                   <ImageFrame
-                    ratio="16:9"
+                    ratio="auto"
                     fit="contain"
                     src={`${ASSET_PATH}/05-reservation-modal.png`}
                     alt="Tee time booking modal with structured player entry rows and a clear action hierarchy"
