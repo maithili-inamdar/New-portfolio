@@ -11,6 +11,7 @@ import {
 import Reveal from '../components/Reveal.jsx'
 import ReadingProgress from '../components/ReadingProgress.jsx'
 import NextProjects from './NextProjects.jsx'
+import FieldPrototype from './FieldPrototype.jsx'
 import './CaseStudy.css'
 import './ValetLoop.css'
 
@@ -70,8 +71,6 @@ const CONTEXTS = [
   },
 ]
 
-const FLOW_BASE = '/images/projects/valet-loop/field-flow'
-
 // The valet's time on site. `check` is what the product verifies at that
 // step; `exception` is what happens when the check fails.
 const FLOW_STEPS = [
@@ -95,45 +94,6 @@ const FLOW_STEPS = [
     title: 'Clock out',
     check: 'Enabled only once every QR scan and task is complete.',
     exception: 'If a code cannot be scanned, the valet requests a manual clock-out with a reason.',
-  },
-]
-
-const FLOW_SCREENS = [
-  {
-    label: 'Arrive',
-    items: [
-      { file: 'task-details-upcoming.png', alt: 'Task details screen for an upcoming task', caption: 'Task details' },
-      { file: 'map-outside-geofence.png', alt: 'Jobsite map with the valet outside the geofence', caption: 'Distance to the jobsite' },
-      { file: 'map-in-geofence-clock-in.png', alt: 'Jobsite map with the valet inside the geofence and Clock In enabled', caption: 'Inside the geofence' },
-      { file: 'geofence-not-entered.png', alt: 'Geo-fence not entered message', caption: 'Outside the geofence' },
-    ],
-  },
-  {
-    label: 'Clock in',
-    items: [
-      { file: 'clock-in-selfie.png', alt: 'Selfie capture screen with instructions', caption: 'Selfie capture' },
-      { file: 'clock-in-selfie-captured.jpg', alt: 'Captured selfie with retake and upload options', caption: 'Review before upload' },
-      { file: 'clock-in-bin-captured.jpg', alt: 'Captured compactor bin photo with retake and upload options', caption: 'Compactor bin photo' },
-      { file: 'clock-in-successful.png', alt: 'Clock-in successful message', caption: 'Clock-in confirmed' },
-    ],
-  },
-  {
-    label: 'Scan',
-    items: [
-      { file: 'qr-list-1-of-4.png', alt: 'List of four QR codes with one scanned', caption: 'Locations to scan' },
-      { file: 'qr-scan-002.jpg', alt: 'QR scanning screen with instructions and a Report Issue link', caption: 'Scan, with help close by' },
-      { file: 'qr-step-2-captured.jpg', alt: 'Step two of the scan, a captured photo of the area', caption: 'Step 2: photo' },
-      { file: 'qr-list-3-of-4.png', alt: 'QR code list with three scanned and Clock Out still disabled', caption: 'Clock-out still locked' },
-    ],
-  },
-  {
-    label: 'When something goes wrong',
-    items: [
-      { file: 'qr-scan-failed.png', alt: 'QR scan failed message with Try Again and Report Issue', caption: 'Scan failed' },
-      { file: 'report-issue-filled.png', alt: 'Report Issue form with issue, QR code, description and photos', caption: 'Report the issue' },
-      { file: 'qr-list-issue-reported.png', alt: 'QR code list with a reported issue and a Manual Clock-Out link', caption: 'Manual clock-out appears' },
-      { file: 'manual-clock-out-qr.png', alt: 'Request Manual Clock-Out form with reason, description and photo', caption: 'Manual clock-out request' },
-    ],
   },
 ]
 
@@ -363,25 +323,9 @@ function ValetLoop() {
                   and then the completed tasks. The harder design question was what happens when a
                   check fails, because a broken QR code should not leave someone stuck on site.
                 </p>
-                {FLOW_SCREENS.map(({ label, items }) => (
-                  <div className="vl-screens" key={label}>
-                    <h3 className="ds-text-label case-study__compare-label vl-screens__label">
-                      {label}
-                    </h3>
-                    <div className="vl-screens__grid">
-                      {items.map(({ file, alt, caption }) => (
-                        <ImageFrame
-                          key={file}
-                          ratio="auto"
-                          fit="contain"
-                          src={`${FLOW_BASE}/${file}`}
-                          alt={alt}
-                          caption={caption}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                <Reveal>
+                  <FieldPrototype />
+                </Reveal>
                 <p className="ds-text-body">
                   Clock-out stays locked until the work is done, and a reported issue is the way
                   around it: the valet explains what went wrong, attaches photos, and the manager

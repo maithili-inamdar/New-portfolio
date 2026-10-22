@@ -1,0 +1,188 @@
+/* Click-through prototype: a phone on the left, the current step on the
+   right. Stacks on narrow screens. */
+.fp {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-space-24);
+  align-items: center;
+  padding: var(--ds-space-24);
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+@media (min-width: 900px) {
+  .fp {
+    grid-template-columns: auto 1fr;
+    gap: var(--ds-space-48);
+    padding: var(--ds-space-32) var(--ds-space-48);
+  }
+}
+
+.fp__stage {
+  display: flex;
+  justify-content: center;
+}
+
+.fp__phone {
+  position: relative;
+  width: 300px;
+  max-width: calc(100% - 12px);
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  background-color: var(--ds-color-background);
+  border: 6px solid var(--ds-color-text-primary);
+  border-radius: 36px;
+  box-sizing: content-box;
+}
+
+.fp__screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fp__scrim {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 0.45);
+  animation: fp-fade 160ms ease-out;
+}
+
+.fp__dialog,
+.fp__sheet {
+  position: absolute;
+}
+
+.fp__dialog {
+  left: calc(16 / 390 * 100%);
+  width: calc(358 / 390 * 100%);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.fp__sheet {
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.fp__dialog img,
+.fp__sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fp__dialog img {
+  border-radius: 12px;
+}
+
+/* Tappable areas. Outlined and gently pulsing so people find them. */
+.fp__hot {
+  position: absolute;
+  padding: 0;
+  cursor: pointer;
+  background-color: color-mix(in srgb, var(--ds-color-accent) 14%, transparent);
+  border: 2px solid var(--ds-color-accent);
+  border-radius: 10px;
+  animation: fp-pulse 1.8s ease-in-out infinite;
+}
+
+.fp__hot--hidden {
+  background-color: transparent;
+  border-color: transparent;
+  animation: none;
+}
+
+.fp__hot:focus-visible {
+  outline: 3px solid var(--ds-color-accent);
+  outline-offset: 2px;
+}
+
+@keyframes fp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ds-color-accent) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@keyframes fp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp__hot,
+  .fp__scrim {
+    animation: none;
+  }
+}
+
+.fp__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-16);
+}
+
+.fp__phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fp__phase {
+  padding: var(--ds-space-4) var(--ds-space-12);
+  color: var(--ds-color-text-muted);
+  border: var(--ds-border-width) solid var(--ds-color-border);
+  border-radius: var(--ds-radius-full);
+}
+
+.fp__phase--on {
+  color: var(--ds-color-accent);
+  border-color: var(--ds-color-accent);
+  background-color: color-mix(in srgb, var(--ds-color-accent) 10%, var(--ds-color-background));
+}
+
+.fp__hint {
+  margin: 0;
+  min-height: 3.5em;
+  color: var(--ds-color-text-primary);
+}
+
+.fp__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-8) var(--ds-space-24);
+}
+
+.fp__link {
+  align-self: flex-start;
+  padding: 0;
+  font: inherit;
+  color: var(--ds-color-accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fp__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-8);
+  color: var(--ds-color-text-muted);
+  cursor: pointer;
+}

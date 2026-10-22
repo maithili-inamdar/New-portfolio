@@ -272,27 +272,3 @@
 .vl-flow__exception .ds-text-label {
   color: var(--ds-color-text-muted);
 }
-
-/* Screen strips - phone screens and small dialogs, shown at natural size. */
-.vl-screens {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-12);
-}
-
-.vl-screens__label {
-  margin: 0;
-}
-
-.vl-screens__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--ds-space-16);
-  align-items: start;
-}
-
-@media (min-width: 900px) {
-  .vl-screens__grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
