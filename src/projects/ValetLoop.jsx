@@ -12,6 +12,7 @@ import Reveal from '../components/Reveal.jsx'
 import ReadingProgress from '../components/ReadingProgress.jsx'
 import NextProjects from './NextProjects.jsx'
 import FieldPrototype from './FieldPrototype.jsx'
+import ValetSystem from './ValetSystem.jsx'
 import './CaseStudy.css'
 import './ValetLoop.css'
 
@@ -24,6 +25,7 @@ const SECTIONS = [
   { id: 'contexts', label: 'Working Contexts' },
   { id: 'on-site', label: 'On Site' },
   { id: 'decisions', label: 'Decisions' },
+  { id: 'design-system', label: 'Design System' },
   { id: 'outcome', label: 'Outcome' },
 ]
 
@@ -353,6 +355,12 @@ function ValetLoop() {
                     <ImageFrame ratio="16:9" fit="contain" alt={alt} caption={caption} />
                   </Card>
                 ))}
+              </Reveal>
+
+              <Divider />
+
+              <Reveal as="section" id="design-system" className="case-study__section">
+                <ValetSystem />
               </Reveal>
 
               <Divider />
