@@ -47,7 +47,7 @@ function TypeTile() {
   return (
     <div className="dsys__type">
       <p className="dsys__type-aa">Aa</p>
-      <p className="dsys__type-name">Poppins</p>
+      <p className="dsys__type-name">Manrope</p>
       <p className="dsys__type-weights">
         <span style={{ fontWeight: 600 }}>Semibold</span>
         <span style={{ fontWeight: 500 }}>Medium</span>

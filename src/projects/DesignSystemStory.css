@@ -34,7 +34,7 @@
   background: var(--dsys-board, #f2f2f7);
   border: 1px solid var(--ds-color-border);
   border-radius: 20px;
-  font-family: 'Poppins', var(--ds-font-family-base);
+  font-family: var(--ds-font-family-base);
 }
 
 /* ---------- Tiles ---------- */
