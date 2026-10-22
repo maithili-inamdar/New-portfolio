@@ -46,7 +46,7 @@ const DASHBOARD = {
 }
 
 const WEB = {
-  src: `${ASSET_PATH}/08-patient-appointments.png`,
+  src: `${ASSET_PATH}/Appointments.png`,
   width: 1440,
   height: 900,
   alt: 'Web appointments screen: the next session highlighted, then upcoming and past sessions',
