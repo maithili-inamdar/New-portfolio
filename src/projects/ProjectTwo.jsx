@@ -161,11 +161,11 @@ function ProjectTwo() {
             <GridItem span={6} className="case-study__hero-image">
               <Reveal>
                 <ImageFrame
-                  ratio="4:3"
+                  ratio="2:1"
                   radius="lg"
                   fit="cover"
-                  src={`${ASSET_PATH}/07-event-calendar.png`}
-                  alt="ClubCore event calendar showing golf league, banquet, and outing events across a month view"
+                  src={`${ASSET_PATH}/00-hero-calendar-showcase.png`}
+                  alt="ClubCore event calendar shown on a laptop beside a golf ball, month view with golf league, banquet and outing events"
                   className="case-study__cover"
                 />
               </Reveal>
