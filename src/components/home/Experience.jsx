@@ -49,7 +49,7 @@ const HIGHLIGHTS = [
 
 function Experience() {
   return (
-    <Section spacing="lg" className="experience">
+    <Section spacing="md" className="experience">
       <Container>
         <Reveal>
           <SectionHeading
