@@ -282,10 +282,11 @@ function ValetLoop() {
                 </div>
                 <Reveal>
                   <ImageFrame
-                    ratio="16:9"
-                    fit="contain"
-                    alt="Valet Loop web and mobile screens side by side"
-                    caption="Web for oversight, mobile for the job in hand"
+                    ratio="8:5"
+                    fit="cover"
+                    src="/images/projects/valet-loop/web-dashboard.jpg"
+                    alt="Valet Loop web dashboard with totals for clients, jobsites, tasks and valets, task overview, clock-out requests, concerns, CSAT score and budget usage"
+                    caption="Web dashboard: operational summary at a glance"
                   />
                 </Reveal>
                 <p className="ds-text-body">
