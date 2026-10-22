@@ -1,5 +1,5 @@
 /* ValetLoop design system: led by the primary blue, then colour meaning,
-   buttons and the shared dialog. */
+   buttons and small controls. */
 .vls__primary {
   display: grid;
   gap: var(--ds-space-24);
@@ -158,31 +158,6 @@
   background: none;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* The dialog screenshots are only ~360px wide, so they stay large: one per
-   row on phones, two per row beyond that (never four tiny, unreadable ones). */
-.vls__dialogs {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--ds-space-24) var(--ds-space-16);
-  align-items: start;
-}
-
-@media (min-width: 560px) {
-  .vls__dialogs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* One shared frame so every caption lines up whatever the image's height. */
-.vls__dialogs .ds-image-frame__box {
-  aspect-ratio: 358 / 242;
-  border-radius: var(--ds-radius-md);
-}
-
-.vls__dialogs .ds-image-frame__img {
-  height: 100%;
 }
 
 /* Small controls - a light artboard like the product screens. */
