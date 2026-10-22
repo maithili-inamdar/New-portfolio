@@ -1,15 +1,28 @@
+/* Mobile / tablet first: a horizontal chip bar pinned under the navbar. */
 .ds-case-nav {
   position: sticky;
-  top: var(--ds-space-32);
+  top: 76px;
+  z-index: 30;
+  grid-column: 1 / -1;
   display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-24);
+  align-items: center;
+  gap: var(--ds-space-8);
+  padding: var(--ds-space-4);
+  background-color: color-mix(in srgb, var(--ds-color-surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  border-radius: var(--ds-radius-full);
 }
 
 .ds-case-nav__back {
+  flex-shrink: 0;
+  padding: var(--ds-space-8) var(--ds-space-12);
   color: var(--ds-color-text-muted);
   text-decoration: none;
-  width: fit-content;
+  white-space: nowrap;
+  border-radius: var(--ds-radius-full);
+  transition: color var(--ds-transition-fast) var(--ds-ease-standard);
 }
 
 .ds-case-nav__back:hover {
@@ -17,24 +30,52 @@
 }
 
 .ds-case-nav__list {
-  list-style: none;
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-16);
-  border-left: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  flex: 1;
+  min-width: 0;
+  gap: var(--ds-space-4);
   margin: 0;
   padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Fade the edges so it's clear the chips scroll. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+
+.ds-case-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ds-case-nav__list > li {
+  flex-shrink: 0;
+}
+
+/* One shared indicator that glides to the current item. */
+.ds-case-nav__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ind-w);
+  height: var(--ind-h);
+  transform: translate(var(--ind-x), var(--ind-y));
+  border-radius: var(--ds-radius-full);
+  background-color: color-mix(in srgb, var(--ds-color-accent) 18%, transparent);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .ds-case-nav__link {
+  position: relative;
   display: block;
-  padding: var(--ds-space-4) 0 var(--ds-space-4) var(--ds-space-16);
-  margin-left: calc(var(--ds-border-width) * -1);
+  padding: var(--ds-space-8) var(--ds-space-16);
   color: var(--ds-color-text-muted);
   text-decoration: none;
-  border-left: var(--ds-border-width-thick) var(--ds-border-style) transparent;
-  transition: color var(--ds-transition-fast) var(--ds-ease-standard),
-    border-color var(--ds-transition-fast) var(--ds-ease-standard);
+  white-space: nowrap;
+  border-radius: var(--ds-radius-full);
+  transition: color var(--ds-transition-fast) var(--ds-ease-standard);
 }
 
 .ds-case-nav__link:hover {
@@ -44,11 +85,65 @@
 .ds-case-nav__link--active {
   color: var(--ds-color-text-primary);
   font-weight: var(--ds-weight-medium);
-  border-left-color: var(--ds-color-accent);
 }
 
 .ds-case-nav__link:focus-visible,
 .ds-case-nav__back:focus-visible {
   outline: 2px solid var(--ds-color-focus-ring);
   outline-offset: 2px;
+}
+
+/* Desktop: vertical rail pinned below the floating navbar. */
+@media (min-width: 1024px) {
+  .ds-case-nav {
+    top: 112px;
+    z-index: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ds-space-24);
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .ds-case-nav__back {
+    width: fit-content;
+    padding: 0;
+  }
+
+  .ds-case-nav__list {
+    flex-direction: column;
+    flex: none;
+    gap: var(--ds-space-8);
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    border-left: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  }
+
+  .ds-case-nav__list > li {
+    flex-shrink: 1;
+  }
+
+  /* Rail marker: a thin accent bar the height of the current item. */
+  .ds-case-nav__indicator {
+    width: var(--ds-border-width-thick);
+    margin-left: calc(var(--ds-border-width) * -1);
+    border-radius: 2px;
+    background-color: var(--ds-color-accent);
+  }
+
+  .ds-case-nav__link {
+    padding: var(--ds-space-8) 0 var(--ds-space-8) var(--ds-space-16);
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-case-nav__indicator {
+    transition: none;
+  }
 }

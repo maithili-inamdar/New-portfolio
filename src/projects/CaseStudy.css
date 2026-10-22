@@ -37,6 +37,19 @@
   position: relative;
 }
 
+/* Below desktop the section nav is a chip bar pinned under the navbar. Its
+   column wrapper steps aside so the bar can stay pinned for the whole page
+   instead of only inside its own (nav-height) grid cell. */
+@media (max-width: 1023px) {
+  .case-study__nav-col {
+    display: contents;
+  }
+
+  .case-study .case-study__content > section[id] {
+    scroll-margin-top: 164px;
+  }
+}
+
 .case-study__content {
   display: flex;
   flex-direction: column;
