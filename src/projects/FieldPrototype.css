@@ -180,11 +180,3 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-
-.fp__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-space-8);
-  color: var(--ds-color-text-muted);
-  cursor: pointer;
-}

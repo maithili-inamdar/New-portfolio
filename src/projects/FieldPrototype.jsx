@@ -265,7 +265,6 @@ function Hotspots({ hot, width, height, onGo, visible }) {
 function FieldPrototype() {
   const [id, setId] = useState(START)
   const [stack, setStack] = useState([])
-  const [showHints, setShowHints] = useState(true)
   const node = NODES[id]
 
   // Moving to a full screen records where you came from, so the back arrow
@@ -309,7 +308,7 @@ function FieldPrototype() {
         <div className="fp__phone">
           <img className="fp__screen" src={BASE + baseImage(node)} alt="" />
           {!overlay && (
-            <Hotspots hot={hot} width={390} height={844} onGo={(to) => (to === BACK_ID ? back() : go(to))} visible={showHints} />
+            <Hotspots hot={hot} width={390} height={844} onGo={(to) => (to === BACK_ID ? back() : go(to))} visible />
           )}
           {overlay && (
             <div className="fp__scrim">
@@ -321,7 +320,7 @@ function FieldPrototype() {
                     width={node.modal.size[0]}
                     height={node.modal.size[1]}
                     onGo={go}
-                    visible={showHints}
+                    visible
                   />
                 </div>
               )}
@@ -333,7 +332,7 @@ function FieldPrototype() {
                     width={node.sheet.size[0]}
                     height={node.sheet.size[1]}
                     onGo={go}
-                    visible={showHints}
+                    visible
                   />
                 </div>
               )}
@@ -366,14 +365,6 @@ function FieldPrototype() {
           <button type="button" className="fp__link" onClick={restart}>
             {done ? 'Play again' : 'Restart'}
           </button>
-          <label className="ds-text-body-small fp__toggle">
-            <input
-              type="checkbox"
-              checked={showHints}
-              onChange={(event) => setShowHints(event.target.checked)}
-            />
-            Highlight tappable areas
-          </label>
         </div>
       </div>
     </div>
