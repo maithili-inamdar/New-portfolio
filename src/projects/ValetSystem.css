@@ -3,7 +3,7 @@
 .vls__primary {
   display: grid;
   gap: var(--ds-space-24);
-  padding: var(--ds-space-32);
+  padding: var(--ds-space-24) var(--ds-space-32);
   color: #fff;
   background-color: var(--vls-primary);
   border-radius: var(--ds-radius-lg);
@@ -30,7 +30,7 @@
 }
 
 .vls__primary-hex {
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -55,7 +55,7 @@
 .vls__group {
   display: flex;
   flex-direction: column;
-  gap: var(--ds-space-16);
+  gap: var(--ds-space-12);
 }
 
 .vls__label {
@@ -65,35 +65,31 @@
 
 .vls__meanings {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: var(--ds-space-12);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 900px) {
   .vls__meanings {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
 .vls__meaning {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas:
-    'chip use'
-    'hex hex';
-  align-items: center;
-  gap: var(--ds-space-8) var(--ds-space-16);
-  padding: var(--ds-space-16) var(--ds-space-24);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-16);
   background-color: var(--ds-color-surface);
   border: var(--ds-border-width) solid var(--ds-color-border);
   border-radius: var(--ds-radius-lg);
 }
 
 .vls__chip {
-  grid-area: chip;
   padding: var(--ds-space-4) var(--ds-space-12);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -101,12 +97,11 @@
 }
 
 .vls__use {
-  grid-area: use;
+  margin-top: var(--ds-space-4);
   color: var(--ds-color-text-secondary);
 }
 
 .vls__hex {
-  grid-area: hex;
   color: var(--ds-color-text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -116,7 +111,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ds-space-12);
-  padding: var(--ds-space-24);
+  padding: var(--ds-space-16) var(--ds-space-24);
   /* A light artboard, like the product screens, whatever the site theme. */
   color-scheme: light;
   background-color: #f2f7f9;
@@ -124,9 +119,9 @@
 }
 
 .vls__btn {
-  min-width: 120px;
+  min-width: 100px;
   height: 44px;
-  padding: 0 var(--ds-space-24);
+  padding: 0 var(--ds-space-16);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 500;

@@ -30,11 +30,11 @@ const DIALOGS = [
 function ValetSystem() {
   return (
     <>
-      <h2 className="ds-text-h3">One blue, a few rules, the same patterns everywhere.</h2>
+      <h2 className="ds-text-h3">A few shared pieces, used everywhere.</h2>
       <p className="ds-text-body">
-        With this many roles across web and mobile, the shared parts had to be dependable. I kept
-        the system small, so differences between roles came from the information and actions they
-        see, not from the interface changing under them.
+        With eight roles, the screens could easily have drifted apart. So I kept the shared
+        pieces few and fixed. Roles differ in what they see and do, never in how the product
+        behaves.
       </p>
 
       <div className="vls__primary" style={{ '--vls-primary': PRIMARY }}>
@@ -59,7 +59,7 @@ function ValetSystem() {
               </span>
               <span className="ds-text-body-small vls__use">{use}</span>
               <span className="ds-text-caption vls__hex">
-                {fg} on {bg}
+                {fg}
               </span>
             </li>
           ))}
@@ -102,8 +102,8 @@ function ValetSystem() {
           ))}
         </div>
         <p className="ds-text-body">
-          Every message uses the same shape: an icon, a short title, one line of guidance and a
-          clear action. Once someone has seen one, they can read all of them.
+          Every message has the same shape: an icon, a short title, one line of help and one clear
+          action. Once you have seen one, you can read them all.
         </p>
       </div>
     </>
