@@ -12,8 +12,8 @@ const FULL_BTN = [20, 746, 350, 48]
 // above the bottom edge.
 const dialogOk = (h, to, label) => [{ box: [28, h - 68, 302, 40], to, label }]
 const SHEET_ACTIONS = (cancelTo, submitTo, submitLabel) => [
-  { box: [26, 533, 169, 39], to: cancelTo, label: 'Cancel' },
-  { box: [207, 533, 169, 39], to: submitTo, label: submitLabel },
+  { box: [26, 532, 169, 40], to: cancelTo, label: 'Cancel' },
+  { box: [207, 532, 169, 40], to: submitTo, label: submitLabel },
 ]
 
 const NODES = {
@@ -21,7 +21,7 @@ const NODES = {
     phase: 0,
     img: 'task-details-upcoming.png',
     hint: 'Review the task, then open the Map tab to see where the jobsite is.',
-    hot: [{ box: [200, 105, 170, 50], to: 'mapOut', label: 'Open Map tab' }],
+    hot: [{ box: [196, 118, 170, 40], to: 'mapOut', label: 'Open Map tab' }],
   },
   mapOut: {
     phase: 0,
@@ -94,7 +94,7 @@ const NODES = {
     phase: 1,
     img: 'task-details-in-progress.png',
     hint: 'The task is now In Progress. Try Clock Out before any work is done.',
-    hot: [{ box: [20, 705, 350, 60], to: 'outLocked', label: 'Clock Out' }],
+    hot: [{ box: [20, 741, 350, 48], to: 'outLocked', label: 'Clock Out' }],
   },
   outLocked: {
     phase: 3,
@@ -106,7 +106,7 @@ const NODES = {
     phase: 2,
     img: 'qr-list-1-of-4.png',
     hint: 'Each location has a QR code. Open QR Code 002.',
-    hot: [{ box: [20, 195, 350, 72], to: 'scan2', label: 'QR Code 002' }],
+    hot: [{ box: [20, 219, 350, 73], to: 'scan2', label: 'QR Code 002' }],
   },
   scan2: {
     phase: 2,
@@ -124,13 +124,13 @@ const NODES = {
     phase: 2,
     img: 'qr-list-2-of-4.png',
     hint: 'Next, open QR Code 003.',
-    hot: [{ box: [20, 278, 350, 72], to: 'scan3', label: 'QR Code 003' }],
+    hot: [{ box: [20, 326, 350, 73], to: 'scan3', label: 'QR Code 003' }],
   },
   scan3: {
     phase: 2,
     img: 'qr-scan-003.jpg',
     hint: 'This location has two steps: scan the code, then upload a photo.',
-    hot: [{ box: [20, 186, 350, 400], to: 'step1', label: 'Scan the QR code' }],
+    hot: [{ box: [20, 174, 350, 414], to: 'step1', label: 'Scan the QR code' }],
   },
   step1: {
     phase: 2,
@@ -164,7 +164,7 @@ const NODES = {
     img: 'qr-list-3-of-4.png',
     hint: 'Three of four are done and Clock Out is still locked. Open QR Code 004.',
     hot: [
-      { box: [20, 361, 350, 72], to: 'scan4', label: 'QR Code 004' },
+      { box: [20, 433, 350, 73], to: 'scan4', label: 'QR Code 004' },
       { box: FULL_BTN, to: 'list3Locked', label: 'Clock Out' },
     ],
   },
@@ -189,7 +189,7 @@ const NODES = {
       size: [358, 234],
       hot: [
         { box: [28, 166, 142, 40], to: 'report', label: 'Report Issue' },
-        { box: [187, 166, 143, 40], to: 'scan4', label: 'Try Again' },
+        { box: [185, 166, 145, 40], to: 'scan4', label: 'Try Again' },
       ],
     },
   },
@@ -209,7 +209,7 @@ const NODES = {
     phase: 3,
     img: 'qr-list-issue-reported.png',
     hint: 'The code is now marked as reported, and a manual clock-out is available.',
-    hot: [{ box: [100, 712, 190, 40], to: 'manual', label: 'Manual Clock-Out' }],
+    hot: [{ box: [110, 690, 170, 30], to: 'manual', label: 'Manual Clock-Out' }],
   },
   manual: {
     phase: 3,
