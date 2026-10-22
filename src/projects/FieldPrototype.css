@@ -31,7 +31,7 @@
   aspect-ratio: 390 / 844;
   overflow: hidden;
   background-color: var(--ds-color-background);
-  border: 6px solid color-mix(in srgb, var(--ds-color-accent) 35%, var(--ds-color-border));
+  border: 6px solid #000;
   border-radius: 36px;
   box-sizing: content-box;
 }
