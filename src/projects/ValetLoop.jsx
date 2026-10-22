@@ -21,6 +21,7 @@ import './ValetLoop.css'
 const SECTIONS = [
   { id: 'complexity', label: 'The Complexity' },
   { id: 'contexts', label: 'Working Contexts' },
+  { id: 'on-site', label: 'On Site' },
   { id: 'decisions', label: 'Decisions' },
   { id: 'outcome', label: 'Outcome' },
 ]
@@ -66,6 +67,73 @@ const CONTEXTS = [
   {
     title: 'Mobile',
     body: 'Immediate service context, location and task information, quick updates and actions suited to field work.',
+  },
+]
+
+const FLOW_BASE = '/images/projects/valet-loop/field-flow'
+
+// The valet's time on site. `check` is what the product verifies at that
+// step; `exception` is what happens when the check fails.
+const FLOW_STEPS = [
+  {
+    title: 'Arrive',
+    check: 'Task details and a jobsite map with its geofence.',
+    exception: 'Outside the geofence, clock-in is blocked and the valet is told to move closer.',
+  },
+  {
+    title: 'Clock in',
+    check: 'A selfie, then a photo of the compactor bin.',
+    exception: 'If the selfie cannot be verified, the valet is told how to retake it.',
+  },
+  {
+    title: 'Scan',
+    check: 'Scan the QR code at each location, then upload a photo.',
+    exception:
+      'If a scan fails, the valet can try again or report the issue. The manager is notified.',
+  },
+  {
+    title: 'Clock out',
+    check: 'Enabled only once every QR scan and task is complete.',
+    exception: 'If a code cannot be scanned, the valet requests a manual clock-out with a reason.',
+  },
+]
+
+const FLOW_SCREENS = [
+  {
+    label: 'Arrive',
+    items: [
+      { file: 'task-details-upcoming.png', alt: 'Task details screen for an upcoming task', caption: 'Task details' },
+      { file: 'map-outside-geofence.png', alt: 'Jobsite map with the valet outside the geofence', caption: 'Distance to the jobsite' },
+      { file: 'map-in-geofence-clock-in.png', alt: 'Jobsite map with the valet inside the geofence and Clock In enabled', caption: 'Inside the geofence' },
+      { file: 'geofence-not-entered.png', alt: 'Geo-fence not entered message', caption: 'Outside the geofence' },
+    ],
+  },
+  {
+    label: 'Clock in',
+    items: [
+      { file: 'clock-in-selfie.png', alt: 'Selfie capture screen with instructions', caption: 'Selfie capture' },
+      { file: 'clock-in-selfie-captured.jpg', alt: 'Captured selfie with retake and upload options', caption: 'Review before upload' },
+      { file: 'clock-in-bin-captured.jpg', alt: 'Captured compactor bin photo with retake and upload options', caption: 'Compactor bin photo' },
+      { file: 'clock-in-successful.png', alt: 'Clock-in successful message', caption: 'Clock-in confirmed' },
+    ],
+  },
+  {
+    label: 'Scan',
+    items: [
+      { file: 'qr-list-1-of-4.png', alt: 'List of four QR codes with one scanned', caption: 'Locations to scan' },
+      { file: 'qr-scan-002.jpg', alt: 'QR scanning screen with instructions and a Report Issue link', caption: 'Scan, with help close by' },
+      { file: 'qr-step-2-captured.jpg', alt: 'Step two of the scan, a captured photo of the area', caption: 'Step 2: photo' },
+      { file: 'qr-list-3-of-4.png', alt: 'QR code list with three scanned and Clock Out still disabled', caption: 'Clock-out still locked' },
+    ],
+  },
+  {
+    label: 'When something goes wrong',
+    items: [
+      { file: 'qr-scan-failed.png', alt: 'QR scan failed message with Try Again and Report Issue', caption: 'Scan failed' },
+      { file: 'report-issue-filled.png', alt: 'Report Issue form with issue, QR code, description and photos', caption: 'Report the issue' },
+      { file: 'qr-list-issue-reported.png', alt: 'QR code list with a reported issue and a Manual Clock-Out link', caption: 'Manual clock-out appears' },
+      { file: 'manual-clock-out-qr.png', alt: 'Request Manual Clock-Out form with reason, description and photo', caption: 'Manual clock-out request' },
+    ],
   },
 ]
 
@@ -263,6 +331,61 @@ function ValetLoop() {
                 <p className="ds-text-body">
                   Mobile shows less of the operation on purpose. It carries what a valet needs in
                   the moment and leaves the rest to the web.
+                </p>
+              </Reveal>
+
+              <Divider />
+
+              <Reveal as="section" id="on-site" className="case-study__section">
+                <h2 className="ds-text-h3">Following the work from clock-in to clock-out.</h2>
+                <p className="ds-text-body">
+                  The valet's time on site is where the product meets the work most directly. I
+                  mapped it as a flow before drawing any screens: arrive, clock in, scan each
+                  location, clock out.
+                </p>
+                <ol className="vl-flow">
+                  {FLOW_STEPS.map(({ title, check, exception }, index) => (
+                    <li className="vl-flow__step" key={title}>
+                      <span className="ds-text-label vl-challenges__index">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <p className="ds-text-h4 vl-challenges__title">{title}</p>
+                      <p className="ds-text-body-small vl-challenges__body">{check}</p>
+                      <p className="ds-text-body-small vl-flow__exception">
+                        <span className="ds-text-label">If it fails</span>
+                        {exception}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+                <p className="ds-text-body">
+                  Every step checks that the work really happened: the place, the person, the site
+                  and then the completed tasks. The harder design question was what happens when a
+                  check fails, because a broken QR code should not leave someone stuck on site.
+                </p>
+                {FLOW_SCREENS.map(({ label, items }) => (
+                  <div className="vl-screens" key={label}>
+                    <h3 className="ds-text-label case-study__compare-label vl-screens__label">
+                      {label}
+                    </h3>
+                    <div className="vl-screens__grid">
+                      {items.map(({ file, alt, caption }) => (
+                        <ImageFrame
+                          key={file}
+                          ratio="auto"
+                          fit="contain"
+                          src={`${FLOW_BASE}/${file}`}
+                          alt={alt}
+                          caption={caption}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                <p className="ds-text-body">
+                  Clock-out stays locked until the work is done, and a reported issue is the way
+                  around it: the valet explains what went wrong, attaches photos, and the manager
+                  is notified and can review the manual clock-out request.
                 </p>
               </Reveal>
 
