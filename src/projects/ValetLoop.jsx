@@ -14,48 +14,15 @@ import NextProjects from './NextProjects.jsx'
 import './CaseStudy.css'
 import './ValetLoop.css'
 
-// Only the hero visual exists so far - ImageFrame renders
-// a neutral placeholder block wherever src is omitted. Drop files into
+// Product screens are still to come - ImageFrame renders a neutral
+// placeholder block wherever src is omitted. Drop files into
 // /images/projects/valet-loop and add src props when they're ready.
 
 const SECTIONS = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'challenge', label: 'The Challenge' },
-  { id: 'system', label: 'The System' },
-  { id: 'mobile', label: 'Mobile' },
-  { id: 'web', label: 'Web' },
-  { id: 'design-decisions', label: 'Design Decisions' },
-  { id: 'design-system', label: 'Design System' },
+  { id: 'complexity', label: 'The Complexity' },
+  { id: 'contexts', label: 'Working Contexts' },
+  { id: 'decisions', label: 'Decisions' },
   { id: 'outcome', label: 'Outcome' },
-  { id: 'reflection', label: 'Reflection' },
-]
-
-const SCOPE = [
-  'Service and jobsite management',
-  'Workforce and employee workflows',
-  'Scheduling and dispatching',
-  'Client management and issue resolution',
-  'Resident-facing service experiences',
-  'Web and mobile product experiences',
-]
-
-const CHALLENGES = [
-  {
-    title: 'Role complexity',
-    body: 'Each role needed a different view of the same operational system.',
-  },
-  {
-    title: 'Workflow continuity',
-    body: 'Work could move from a field worker to an internal manager and then to a client-side owner.',
-  },
-  {
-    title: 'Information density',
-    body: 'Operational users needed to scan, compare and act on large amounts of information.',
-  },
-  {
-    title: 'Context of use',
-    body: 'Desktop users could work with richer information, while field users needed fast, focused mobile interactions.',
-  },
 ]
 
 const ROLES = [
@@ -72,100 +39,70 @@ const ROLES = [
   },
 ]
 
-const MOBILE_PRIORITIES = [
-  'Surface current service and status early.',
-  'Keep location and jobsite context close to the task.',
-  'Make service information scannable in the field.',
-  'Support quick updates and issue reporting.',
-  'Use mobile patterns that reduce unnecessary navigation.',
-]
-
-const WEB_ROLES = [
+const CHALLENGES = [
   {
-    title: 'Regional Manager',
-    body: 'The Regional Manager experience brings jobsites, operational status and field context into one place so regional work can be monitored and acted on.',
+    title: 'Role complexity',
+    body: 'Each role needed a different view of the same operation.',
   },
   {
-    title: 'Super Admin / System Admin',
-    body: 'At the platform and operational level, the interface provides broader visibility across the entities, workflows and service information being managed.',
+    title: 'Workflow continuity',
+    body: 'One piece of work could pass from the field to a manager to a client.',
   },
   {
-    title: 'HR',
-    body: 'HR workflows focus on people-related information such as employee records, attendance and leave rather than service execution itself.',
+    title: 'Information density',
+    body: 'Operational users had to scan, compare and act on a lot at once.',
   },
   {
-    title: 'Client team',
-    body: 'Client-side workflows shift the focus from internal operations to service visibility, ownership and resolution.',
+    title: 'Context of use',
+    body: 'Desk users could take in more; field users needed fast, focused interactions.',
   },
 ]
 
-const OPERATIONAL_PATTERNS = [
-  'Clear hierarchy between summary and detail.',
-  'Tables for structured, comparable data.',
-  'Search and filtering for large datasets.',
-  'Status indicators for workflow progression.',
-  'Contextual actions near affected information.',
-  'Consistent layouts across modules.',
+const CONTEXTS = [
+  {
+    title: 'Web',
+    body: 'Operational visibility, information-heavy workflows, management responsibilities and role-specific actions.',
+  },
+  {
+    title: 'Mobile',
+    body: 'Immediate service context, location and task information, quick updates and actions suited to field work.',
+  },
 ]
 
 const DECISIONS = [
   {
-    title: 'Preserve workflow context',
-    problem: 'Users reviewing an issue needed enough context to make a decision.',
-    decision: 'Keep relevant issue details and review actions within the same workflow.',
-    why: 'Reduces unnecessary navigation and preserves context during approval or rejection.',
-    tradeoff: 'The screen carries more information, but the user has fewer context switches.',
+    title: 'Keep the context with the decision',
+    paragraphs: [
+      'When someone reviews an issue, they need enough around it to approve or reject with confidence. So I kept the relevant issue details and the review actions in the same workflow, instead of sending people between screens to piece it together.',
+      'The trade-off is a denser screen. I accepted it because fewer context switches mattered more.',
+    ],
+    alt: 'Valet Loop issue review screen with issue details and review actions together',
+    caption: 'Issue review: details and actions in one place',
   },
   {
-    title: 'Make operational data scannable',
-    problem: 'Users need to scan and compare operational records quickly.',
-    decision: 'Use structured tables with search, filtering and clear status information.',
-    why: 'Tables support comparison better than cards for high-volume operational data.',
-    tradeoff: 'The interface becomes information-dense, so hierarchy and spacing become critical.',
+    title: 'Make operational data easy to scan',
+    paragraphs: [
+      'Operational users compare a lot of records, and tables compare better than cards. I used structured tables with search, filtering and clear status indicators, and placed actions next to the information they affect.',
+      'Dense tables only work with strong hierarchy and spacing, so that is where most of the effort went. The same patterns repeat across modules, which keeps unfamiliar screens familiar.',
+    ],
+    alt: 'Valet Loop web table with search, filters and status indicators',
+    caption: 'Operational tables: search, filters and status',
   },
   {
-    title: 'Adapt information to the role',
-    problem:
-      'Different users interact with the same operational system but have different responsibilities.',
-    decision:
-      'Prioritize role-specific information and actions instead of exposing the same interface to everyone.',
-    why: 'Reduces irrelevant information and makes the next action clearer.',
-    tradeoff: 'More role-specific experiences require stronger consistency in shared patterns.',
-  },
-  {
-    title: 'Design for field context',
-    problem:
-      'Field users cannot interact with the product in the same way as desk-based operational users.',
-    decision: 'Prioritize immediate service, location and task context on mobile.',
-    why: 'Supports quick action while users are performing work in the field.',
-    tradeoff: 'Mobile surfaces less operational information and relies on focused task flows.',
+    title: "Adapt the product to the user's responsibility",
+    paragraphs: [
+      'Showing everyone the same interface would have meant showing most people things they did not need. I shaped each role around the information and actions relevant to its responsibility.',
+      'The trade-off is that more role-specific experiences put more pressure on the shared patterns. They had to stay consistent for the product to feel like one system.',
+    ],
+    alt: 'Valet Loop screens for different roles side by side',
+    caption: 'The same system, shaped by role',
   },
 ]
 
-const DESIGN_PATTERNS = [
-  'Navigation and sidebar patterns',
-  'Tables, filters and search',
-  'Forms and validation',
-  'Status and workflow states',
-  'Cards and summary metrics',
-  'Maps and geofencing',
-  'Buttons and action hierarchy',
-  'Mobile service and status components',
-]
-
-const OUTCOME_THEMES = [
-  'Connected workflows across different user roles.',
-  'Clearer separation between field and desk-based experiences.',
-  'Consistent interaction patterns across a growing product.',
-  'Role-specific information and actions within a shared product ecosystem.',
-]
-
-const TAKEAWAYS = [
-  'Model the system before designing individual screens.',
-  'Treat role and permission differences as UX problems, not only technical requirements.',
-  'Design for the context in which the work happens - not just for the device.',
-  'Use reusable patterns to maintain consistency as product complexity grows.',
-  'Make every screen prove a user need, workflow requirement or design decision.',
+const OUTCOMES = [
+  'Connected workflows across different roles.',
+  'A clearer separation between field and desk-based experiences.',
+  'Consistent interaction patterns across the product.',
 ]
 
 const ROLE_NEEDS = Object.fromEntries(ROLES.map(({ role, need }) => [role, need]))
@@ -231,18 +168,17 @@ function ValetLoop() {
         <Container size="wide">
           <Grid columns={12} gap="lg" className="case-study__hero-grid">
             <GridItem span={6} className="case-study__hero-text">
-              <p className="ds-text-label case-study__eyebrow">
-                Field Service Management · Web + Mobile
-              </p>
+              <p className="ds-text-label case-study__eyebrow">Field Service Management</p>
               <h1 className="ds-text-h1 case-study__title">
-                Designing a multi-role field-service ecosystem
+                One service ecosystem. Different ways of working.
               </h1>
               <p className="ds-text-body-large case-study__intro">
-                Valet Loop connects field workers, operations teams, clients and residents through
-                one service-management ecosystem.
+                ValetLoop connects field teams, operations, clients and residents through a shared
+                service-management ecosystem. My challenge was to make their different workflows
+                work together without treating every user the same.
               </p>
               <p className="ds-text-body case-study__source">
-                UX/UI Designer · Nov 2024 – Mar 2025 · Web + Mobile
+                Role: UX/UI Designer · Timeline: Nov 2024 – Mar 2025 · Platforms: Web + Mobile
               </p>
             </GridItem>
             <GridItem span={6} className="case-study__hero-image">
@@ -269,57 +205,19 @@ function ValetLoop() {
             </GridItem>
 
             <GridItem span={9} className="case-study__content">
-              <Reveal as="section" id="overview" className="case-study__section">
-                <h2 className="ds-text-h3">A service operation with many moving parts</h2>
+              <Reveal as="section" id="complexity" className="case-study__section">
+                <h2 className="ds-text-h3">One service operation. Different responsibilities.</h2>
                 <p className="ds-text-body">
-                  Valet Loop supports doorstep service operations for multifamily communities. The
-                  platform brings together the people, locations, schedules, tasks and service
-                  information needed to deliver those services consistently.
+                  Before I designed anything, I wanted to see who touches a single piece of service
+                  work. It can start with a valet in the field, move to a regional manager, and end
+                  with a client-side owner. Each of them needs something different from it.
                 </p>
+                <Reveal>
+                  <RoleHierarchy />
+                </Reveal>
                 <p className="ds-text-body">
-                  The product spans multiple roles and environments - from administrators and
-                  regional managers working on desktop to field workers and residents using mobile
-                  experiences.
+                  Four challenges came out of that map, and they were tied to each other.
                 </p>
-                <p className="ds-text-body">
-                  My focus was to translate this operational complexity into clear, role-specific
-                  workflows while maintaining a consistent product experience across the
-                  ecosystem.
-                </p>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">What I worked across</h4>
-                  <ul className="case-study__list">
-                    {SCOPE.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Card>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">The product in one sentence</h4>
-                  <p className="ds-text-body-large">
-                    Valet Loop connects field execution, operational management, client
-                    communication and resident-facing services within one service-management
-                    ecosystem.
-                  </p>
-                </Card>
-              </Reveal>
-
-              <Divider />
-
-              <Reveal as="section" id="challenge" className="case-study__section">
-                <h2 className="ds-text-h3">
-                  The complexity was in the workflow, not the number of screens
-                </h2>
-                <p className="ds-text-body">
-                  As the product expanded across operations, workforce management, client
-                  communication and resident services, the design challenge became increasingly
-                  interconnected. Different users needed different information, actions and levels
-                  of visibility - while the underlying service process still had to remain
-                  coherent.
-                </p>
-                <h3 className="ds-text-label case-study__compare-label">
-                  Four connected challenges
-                </h3>
                 <div className="vl-challenges">
                   {CHALLENGES.map(({ title, body }, index) => (
                     <div className="vl-challenges__item" key={title}>
@@ -331,87 +229,23 @@ function ValetLoop() {
                     </div>
                   ))}
                 </div>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">Design question</h4>
-                  <p className="ds-text-body-large">
-                    How might we create a consistent service-management experience while adapting
-                    information, actions and interaction patterns to each role and working
-                    environment?
-                  </p>
-                </Card>
-              </Reveal>
-
-              <Divider />
-
-              <Reveal as="section" id="system" className="case-study__section">
-                <h2 className="ds-text-h3">One service operation, different perspectives</h2>
                 <p className="ds-text-body">
-                  The same service operation looks very different depending on who is using the
-                  product. A regional manager needs operational visibility, a valet needs immediate
-                  field context, a client team needs accountability, and a resident needs a simple
-                  service experience.
-                </p>
-                <p className="ds-text-body">
-                  Instead of treating these as separate products, I approached them as connected
-                  experiences within the same operational ecosystem.
-                </p>
-                <Reveal>
-                  <RoleHierarchy />
-                </Reveal>
-                <h3 className="ds-text-label case-study__compare-label">The system model</h3>
-                <p className="ds-text-body">
-                  The experience was structured around responsibility: what each role needs to see,
-                  what each role is allowed to do, and what information needs to travel with the
-                  work as it moves through the system.
+                  Every role needed its own perspective, but the operation had to stay connected as
+                  work moved between them. That tension is what I kept designing against.
                 </p>
               </Reveal>
 
               <Divider />
 
-              <Reveal as="section" id="mobile" className="case-study__section">
-                <h2 className="ds-text-h3">
-                  Designing for users who are moving, not sitting at a desk
-                </h2>
+              <Reveal as="section" id="contexts" className="case-study__section">
+                <h2 className="ds-text-h3">The same service, experienced in different ways.</h2>
                 <p className="ds-text-body">
-                  The mobile experience had a different job from the administrative web interfaces.
-                  Field users needed to understand their current work quickly, access relevant
-                  location and service context, and complete actions without navigating through a
-                  desktop-style information structure.
-                </p>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">Mobile design priorities</h4>
-                  <ul className="case-study__list">
-                    {MOBILE_PRIORITIES.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Card>
-                <p className="ds-text-body">
-                  The mobile experience prioritizes the information needed during service execution
-                  rather than exposing the full operational complexity of the platform.
-                </p>
-                <Reveal>
-                  <ImageFrame
-                    ratio="16:9"
-                    fit="contain"
-                    alt="Valet Loop mobile screens for field service execution"
-                    caption="Mobile field experience"
-                  />
-                </Reveal>
-              </Reveal>
-
-              <Divider />
-
-              <Reveal as="section" id="web" className="case-study__section">
-                <h2 className="ds-text-h3">The interface changes with the user's responsibility</h2>
-                <p className="ds-text-body">
-                  The web product had to support users who make operational decisions, manage
-                  people, oversee jobsites and communicate with clients. Rather than giving every
-                  role the same dashboard, I structured the experience around the information and
-                  actions relevant to each role.
+                  A regional manager at a desk and a valet at a jobsite are looking at the same
+                  service, but they are not doing the same job. So I stopped treating web and mobile
+                  as one product at two sizes, and designed each around where the work happens.
                 </p>
                 <div className="vl-challenges">
-                  {WEB_ROLES.map(({ title, body }) => (
+                  {CONTEXTS.map(({ title, body }) => (
                     <div className="vl-challenges__item" key={title}>
                       <p className="ds-text-h4 vl-challenges__title">{title}</p>
                       <p className="ds-text-body-small vl-challenges__body">{body}</p>
@@ -422,129 +256,57 @@ function ValetLoop() {
                   <ImageFrame
                     ratio="16:9"
                     fit="contain"
-                    alt="Role-based Valet Loop web screens"
-                    caption="Role-based web experiences"
+                    alt="Valet Loop web and mobile screens side by side"
+                    caption="Web for oversight, mobile for the job in hand"
                   />
                 </Reveal>
-
-                <h3 className="ds-text-label case-study__compare-label">
-                  Operational information design
-                </h3>
                 <p className="ds-text-body">
-                  Valet Loop contains information-heavy workflows where the goal is not to remove
-                  complexity, but to make the complexity easier to scan and act on.
-                </p>
-                <ul className="case-study__list">
-                  {OPERATIONAL_PATTERNS.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p className="ds-text-body">
-                  The design separates information users need to scan from information they need to
-                  act on, reducing the effort required to find the next relevant decision.
+                  Mobile shows less of the operation on purpose. It carries what a valet needs in
+                  the moment and leaves the rest to the web.
                 </p>
               </Reveal>
 
               <Divider />
 
-              <Reveal as="section" id="design-decisions" className="case-study__section">
-                <h2 className="ds-text-h3">The decisions behind the interface</h2>
-                <div className="vl-decisions">
-                  {DECISIONS.map(({ title, problem, decision, why, tradeoff }, index) => (
-                    <Card padding="lg" className="vl-decisions__card" key={title}>
-                      <p className="ds-text-label vl-challenges__index">
-                        {String(index + 1).padStart(2, '0')}
+              <Reveal as="section" id="decisions" className="case-study__section">
+                <h2 className="ds-text-h3">The decisions that shaped the experience.</h2>
+                <p className="ds-text-body">Three decisions did most of the work.</p>
+                {DECISIONS.map(({ title, paragraphs, alt, caption }, index) => (
+                  <Card padding="lg" className="vl-decisions__card" key={title}>
+                    <p className="ds-text-label vl-challenges__index">
+                      {String(index + 1).padStart(2, '0')}
+                    </p>
+                    <h3 className="ds-text-h4 vl-decisions__title">{title}</h3>
+                    {paragraphs.map((text) => (
+                      <p className="ds-text-body" key={text}>
+                        {text}
                       </p>
-                      <h3 className="ds-text-h4 vl-decisions__title">{title}</h3>
-                      <dl className="vl-decisions__rows">
-                        <dt className="ds-text-label">Problem</dt>
-                        <dd className="ds-text-body-small">{problem}</dd>
-                        <dt className="ds-text-label">Decision</dt>
-                        <dd className="ds-text-body-small">{decision}</dd>
-                        <dt className="ds-text-label">Why</dt>
-                        <dd className="ds-text-body-small">{why}</dd>
-                        <dt className="ds-text-label">Trade-off</dt>
-                        <dd className="ds-text-body-small">{tradeoff}</dd>
-                      </dl>
-                    </Card>
-                  ))}
-                </div>
-              </Reveal>
-
-              <Divider />
-
-              <Reveal as="section" id="design-system" className="case-study__section">
-                <h2 className="ds-text-h3">
-                  Consistency across multiple roles, workflows and platforms
-                </h2>
-                <p className="ds-text-body">
-                  With multiple portals and workflows, reusable patterns helped keep the experience
-                  coherent while allowing individual roles to have different information and
-                  actions.
-                </p>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">Reusable patterns</h4>
-                  <ul className="case-study__list">
-                    {DESIGN_PATTERNS.map((item) => (
-                      <li key={item}>{item}</li>
                     ))}
-                  </ul>
-                </Card>
-                <p className="ds-text-body">
-                  The design system was not a separate visual exercise. It became a way to maintain
-                  consistency across a product with different portals, workflows and levels of
-                  information density.
-                </p>
+                    <ImageFrame ratio="16:9" fit="contain" alt={alt} caption={caption} />
+                  </Card>
+                ))}
               </Reveal>
 
               <Divider />
 
               <Reveal as="section" id="outcome" className="case-study__section">
-                <h2 className="ds-text-h3">What the design achieved</h2>
+                <h2 className="ds-text-h3">Designing how work moves through a product.</h2>
                 <p className="ds-text-body">
-                  The resulting experience established a consistent product language across
-                  multiple roles and connected field execution, operational management and
-                  client-side resolution within one service ecosystem.
+                  Looking back, the design gave ValetLoop a structure that follows the work rather
+                  than the org chart. These are design outcomes, not measured results.
                 </p>
-                <p className="ds-text-body">
-                  Rather than designing isolated screens for different users, the product was
-                  structured around the movement of work through the system - from service
-                  execution to review, ownership and resolution.
-                </p>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">Outcome themes</h4>
-                  <ul className="case-study__list">
-                    {OUTCOME_THEMES.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Card>
-              </Reveal>
-
-              <Divider />
-
-              <Reveal as="section" id="reflection" className="case-study__section">
-                <h2 className="ds-text-h3">
-                  I learned to design how work moves through a product - not just how individual
-                  screens look
-                </h2>
-                <p className="ds-text-body">
-                  The biggest shift for me was moving from designing screens to designing how work
-                  moves through a product - who acts, what they need to know, and what happens
-                  next.
-                </p>
-                <p className="ds-text-body">
-                  Valet Loop reinforced that enterprise UX is often about making complexity
-                  understandable rather than trying to remove complexity entirely. The quality of
-                  the experience depends on how well roles, permissions, information and actions
-                  connect across the workflow.
-                </p>
-                <h3 className="ds-text-label case-study__compare-label">What I took away</h3>
-                <ol className="case-study__list case-study__list--numbered">
-                  {TAKEAWAYS.map((item) => (
+                <ul className="case-study__list">
+                  {OUTCOMES.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
-                </ol>
+                </ul>
+                <Card padding="lg" className="case-study__callout">
+                  <h4 className="ds-text-label">What I took away</h4>
+                  <p className="ds-text-body-large">
+                    I learned to design how work moves through a product, not just how individual
+                    screens look.
+                  </p>
+                </Card>
               </Reveal>
             </GridItem>
           </Grid>
