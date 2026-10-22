@@ -371,8 +371,10 @@ function ValetLoop() {
                 <Card padding="lg" className="case-study__callout">
                   <h4 className="ds-text-label">What I took away</h4>
                   <p className="ds-text-body-large">
-                    I learned to design how work moves through a product, not just how individual
-                    screens look.
+                    Designing ValetLoop meant thinking beyond individual interfaces. A task, an
+                    observation, and a review could involve different people using different
+                    devices. I learned to design around those handoffs, so each person could
+                    understand what needed their attention and what happened next.
                   </p>
                 </Card>
               </Reveal>
