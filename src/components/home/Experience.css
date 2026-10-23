@@ -39,85 +39,14 @@
   margin: var(--ds-space-4) 0 0;
 }
 
-/* Scroll-drawn timeline: a track, a fill that grows with --progress (0-1),
-   and a dot per highlight that pops once the fill reaches it. */
-.experience__timeline {
-  --line-x: 7px;
-  position: relative;
+.experience__highlights {
   display: flex;
   flex-direction: column;
-  gap: var(--ds-space-24);
+  gap: var(--ds-space-16);
   margin: var(--ds-space-24) 0 0;
-  padding: 0 0 0 var(--ds-space-32);
+  padding: 0;
   list-style: none;
   color: var(--ds-color-text-secondary);
-}
-
-.experience__timeline::before,
-.experience__timeline::after {
-  content: '';
-  position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: var(--line-x);
-  width: 2px;
-  margin-left: -1px;
-  border-radius: 2px;
-}
-
-.experience__timeline::before {
-  background-color: var(--ds-color-border);
-}
-
-.experience__timeline::after {
-  background: linear-gradient(to bottom, var(--ds-color-accent), #f2a541);
-  transform-origin: top;
-  transform: scaleY(var(--progress));
-}
-
-.experience__step {
-  position: relative;
-}
-
-.experience__step::before {
-  content: '';
-  position: absolute;
-  top: 0.45em;
-  left: calc(var(--ds-space-32) * -1 + var(--line-x));
-  width: 14px;
-  height: 14px;
-  margin-left: -7px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  background-color: var(--ds-color-surface);
-  border: 2px solid var(--ds-color-border);
-  transition: background-color 0.3s var(--ds-ease-standard), border-color 0.3s var(--ds-ease-standard);
-}
-
-.experience__step--reached::before {
-  background-color: var(--ds-color-accent);
-  border-color: var(--ds-color-accent);
-  animation: experience-dot-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes experience-dot-pop {
-  0% {
-    transform: scale(0.6);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ds-color-accent) 50%, transparent);
-  }
-  60% {
-    transform: scale(1.5);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 10px transparent;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .experience__step--reached::before {
-    animation: none;
-  }
 }
 
 .experience__recognition {
