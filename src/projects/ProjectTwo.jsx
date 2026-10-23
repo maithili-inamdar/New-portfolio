@@ -185,7 +185,7 @@ function ProjectTwo() {
               <Reveal as="section" id="overview" className="case-study__section">
                 <h2 className="ds-text-h3">A platform clubs run their day on</h2>
                 <p className="cc-lede">
-                  ClubCore is the software a golf club runs on, from the first tee time to the
+                  ClubCore is the software behind everything a golf club does, from the first tee time to the
                   last bar tab. The people using it have done so for years, and they know it by
                   heart.
                 </p>

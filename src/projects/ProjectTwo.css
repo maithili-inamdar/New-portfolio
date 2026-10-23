@@ -1,10 +1,21 @@
 /* ClubCore story beats: short ledes, chip rows and numbered "what changed"
    cards that replace the long bullet lists. */
+.project-two .case-study__section {
+  gap: var(--ds-space-16);
+}
+
+.project-two .case-study__section > .reveal,
+.project-two .case-study__section > .case-study__compare,
+.project-two .case-study__section > .case-study__callout,
+.project-two .case-study__section > .cc-beats {
+  margin-block: var(--ds-space-8);
+}
+
 .cc-lede {
   font-size: var(--ds-h4-size);
   line-height: 1.4;
   color: var(--ds-color-text-primary);
-  max-width: 44ch;
+  max-width: 62ch;
 }
 
 .cc-chips {
