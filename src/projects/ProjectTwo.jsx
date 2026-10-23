@@ -30,6 +30,7 @@ const MODULES = [
   'Dashboard',
   'Point of Sale',
   'Tee Sheet',
+  'Starter Sheet',
   'Event Calendar',
   'Memberships & reservations',
 ]
