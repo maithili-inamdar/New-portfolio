@@ -52,8 +52,8 @@ const allProjects = [
       'A product-wide UX/UI redesign focused on modernising an enterprise desktop application for golf clubs while preserving familiar daily workflows.',
     href: '/work/clubcore',
     image: {
-      src: '/images/projects/clubcore/07-event-calendar.png',
-      alt: 'ClubCore event calendar preview',
+      src: '/images/projects/clubcore/00-hero-calendar-showcase.png',
+      alt: 'ClubCore event calendar on a laptop beside a golf ball',
     },
   },
 ]
