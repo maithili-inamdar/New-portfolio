@@ -37,46 +37,46 @@ const MODULES = [
 // The six audit issues, grouped into the three things staff actually felt.
 const POS_PROBLEMS = [
   {
-    title: 'Nothing leads',
-    body: 'Every tile, colour and button carries the same weight, so staff scan everything to find anything.',
+    title: 'Nothing led the eye',
+    body: 'Every tile, colour and button had the same weight, so staff had to scan everything just to find anything.',
   },
   {
-    title: 'Space is wasted',
-    body: 'Wide gaps between categories mean more scrolling and fewer products on screen.',
+    title: 'Space was wasted',
+    body: 'Wide gaps between categories meant more scrolling and fewer products on screen.',
   },
   {
-    title: 'Checkout is a pile',
-    body: 'Totals, discounts, tax, payment and notes share one corner, and Pay looks like every other button.',
+    title: 'Checkout was a pile',
+    body: 'Totals, discounts, tax, payment and notes were crammed into one corner, and Pay looked like every other button.',
   },
 ]
 
 const POS_CHANGES = [
   {
     title: 'A quick menu for the usual',
-    body: 'The 20 most-ordered items sit one tap away, so most orders never enter a category.',
+    body: 'I put the 20 most-ordered items one tap away, so most orders never have to enter a category.',
   },
   {
     title: 'Two zones, two jobs',
-    body: 'Browsing and the active order now look different, so staff always know which one they are in.',
+    body: 'I made browsing and the active order look different, so staff always know which one they are in.',
   },
   {
     title: 'Pay stands out',
-    body: 'One primary action leads and the rest step back. The next move is obvious when speed matters most.',
+    body: 'Checkout got one clear primary action and the rest stepped back, so the next move is obvious right when speed matters most.',
   },
 ]
 
 const TEE_SHEET_CHANGES = [
   {
     title: 'Easier to scan',
-    body: 'Refined type, spacing and hierarchy make a busy day readable at a glance, at the same information density.',
+    body: 'I refined the type, spacing and hierarchy so a busy day reads at a glance, at the same information density.',
   },
   {
     title: 'Extras step aside',
-    body: 'Heat Map and Rate Map moved to a right-hand panel: still close, no longer competing with the grid.',
+    body: 'I moved Heat Map and Rate Map into a right-hand panel. They are still close by, but no longer fighting the grid.',
   },
   {
     title: 'Booking where you look',
-    body: 'Inline "+" actions put reservations exactly where staff already are, with no change to the workflow.',
+    body: 'I added inline "+" actions so a reservation starts right where staff are already looking, with no change to the workflow.',
   },
 ]
 
@@ -93,15 +93,15 @@ const TEE_SHEET_ACTIONS = [
 const FOUNDATIONS = [
   {
     title: 'Type',
-    body: 'Display and heading styles, regular body text, and a mono caption for details like tee times.',
+    body: 'I set display and heading styles, regular body text, and a mono caption for details like tee times.',
   },
   {
     title: 'Colour',
-    body: 'Every colour has a job (brand, success, warning, error), never a screen.',
+    body: 'I gave every colour a job (brand, success, warning, error) instead of tying it to a screen.',
   },
   {
     title: 'Spacing',
-    body: 'One 2-32px spacing scale and one 4-16px radius scale, used everywhere.',
+    body: 'One spacing scale from 2 to 32px and one radius scale from 4 to 16px, used everywhere.',
   },
 ]
 
@@ -145,8 +145,8 @@ function ProjectTwo() {
                 Modernising a platform without moving anything staff rely on.
               </h1>
               <p className="ds-text-body-large case-study__intro">
-                A UX/UI redesign of a desktop application golf clubs use all day, built to feel
-                new while every workflow stayed familiar.
+                I redesigned the desktop software golf clubs use all day. The brief was to make it
+                feel new without changing how anyone works.
               </p>
               <MetaRow
                 className="case-study__meta"
@@ -185,13 +185,16 @@ function ProjectTwo() {
               <Reveal as="section" id="overview" className="case-study__section">
                 <h2 className="ds-text-h3">A platform clubs run their day on</h2>
                 <p className="cc-lede">
-                  ClubCore is the software behind a golf club&apos;s day. Staff have used it for
-                  years and know it by heart.
+                  ClubCore is the software a golf club runs on, from the first tee time to the
+                  last bar tab. The people using it have done so for years, and they know it by
+                  heart.
                 </p>
                 <p className="ds-text-body">
-                  That made the brief delicate: make it modern, clear and consistent, and do not
-                  move a single thing people depend on.
+                  So when I took on the redesign, I knew the real challenge was not making it look
+                  better. It was making it better without taking anything away from people who
+                  already worked fast: modern, clear and consistent, with nothing out of place.
                 </p>
+                <p className="ds-text-body">It covers a lot of ground:</p>
                 <Chips items={MODULES} />
                 <Reveal>
                   <ImageFrame
@@ -203,7 +206,8 @@ function ProjectTwo() {
                   />
                 </Reveal>
                 <p className="ds-text-body">
-                  Two screens carry the whole approach: the register and the tee sheet.
+                  I will walk you through two places where this played out: the register, and the tee
+                  sheet.
                 </p>
               </Reveal>
 
@@ -212,8 +216,9 @@ function ProjectTwo() {
               <Reveal as="section" id="pos" className="case-study__section">
                 <h2 className="ds-text-h3">The register, mid-rush</h2>
                 <p className="cc-lede">
-                  Picture the busiest hour of the day: a line at the counter, and a screen that
-                  treats every button as equally important.
+                  Imagine the busiest hour of the day. There is a line at the counter, someone is
+                  waiting on a drink, and the screen in front of you treats every button as
+                  equally important.
                 </p>
                 <Reveal>
                   <ImageFrame
@@ -221,9 +226,12 @@ function ProjectTwo() {
                     fit="contain"
                     src={`${ASSET_PATH}/01-pos-before.png`}
                     alt="Before redesign: Point of Sale interface with inconsistent colours, weak hierarchy, and cluttered checkout panel"
-                    caption="Before: the audit found six issues, which came down to three"
+                    caption="Before: the original register screen"
                   />
                 </Reveal>
+                <p className="ds-text-body">
+                  I audited it and found six problems. Looking closer, they came down to three.
+                </p>
                 <div className="case-study__compare case-study__compare--three">
                   {POS_PROBLEMS.map(({ title, body }) => (
                     <div className="case-study__compare-col" key={title}>
@@ -233,19 +241,22 @@ function ProjectTwo() {
                   ))}
                 </div>
                 <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">The rule</h4>
+                  <h4 className="ds-text-label">My one rule</h4>
                   <p className="ds-text-body">
-                    No workflow could be removed, renamed or re-sequenced. Only the visual layer
-                    changed; the data model stayed untouched.
+                    Nothing could be removed, renamed or re-sequenced. I could change how the screen
+                    looked, never how it worked, and the data underneath stayed untouched.
                   </p>
                 </Card>
 
-                <h3 className="ds-text-label case-study__compare-label">What changed</h3>
+                <h3 className="ds-text-label case-study__compare-label">
+                  So here is what I changed
+                </h3>
                 <Beats items={POS_CHANGES} />
                 <p className="ds-text-body-small case-study__source">
-                  Underneath: a three-level type scale, an 8px spacing grid, and a right-aligned
-                  price column that reads in one downward scan.
+                  Underneath, I added a three-level type scale, an 8px spacing grid and a
+                  right-aligned price column, so an order total reads in one glance down.
                 </p>
+                <p className="ds-text-body">Here is the difference. Drag the handle to see it.</p>
                 <Reveal>
                   <CompareSlider
                     before={`${ASSET_PATH}/01-pos-before.png`}
@@ -253,7 +264,7 @@ function ProjectTwo() {
                     beforeAlt="Before redesign: Point of Sale interface with inconsistent colours, weak hierarchy, and cluttered checkout panel"
                     afterAlt="After redesign: ClubCore Point of Sale interface with a persistent quick menu, clear typographic hierarchy, and elevated Pay action"
                     ratio="2250 / 1470"
-                    caption="Drag to compare: the Point of Sale redesign, v5.0"
+                    caption="The register before and after (v5.0)"
                   />
                 </Reveal>
               </Reveal>
@@ -263,11 +274,11 @@ function ProjectTwo() {
               <Reveal as="section" id="tee-sheet" className="case-study__section">
                 <h2 className="ds-text-h3">The tee sheet: change less, say more</h2>
                 <p className="cc-lede">
-                  Here the job was the opposite. Staff know this screen cold, so the layout, the
-                  calendar and the actions stayed exactly where they were.
+                  The tee sheet was the opposite kind of job. Staff know this screen cold, so I left
+                  the layout, the calendar and the actions exactly where they were.
                 </p>
                 <p className="ds-text-body">
-                  The redesign worked on the surface instead: clarity, consistency and calm.
+                  What I could work on was the surface: clarity, consistency and calm.
                 </p>
                 <Beats items={TEE_SHEET_CHANGES} />
                 <Reveal>
@@ -280,7 +291,7 @@ function ProjectTwo() {
                   />
                 </Reveal>
                 <p className="ds-text-body">
-                  It is more than a booking screen. It is the hub staff use to run the whole day.
+                  And it is more than a booking screen. It is where staff run the whole day from:
                 </p>
                 <Chips items={TEE_SHEET_ACTIONS} />
                 <Reveal>
@@ -289,7 +300,7 @@ function ProjectTwo() {
                     fit="contain"
                     src={`${ASSET_PATH}/05-reservation-modal.png`}
                     alt="Tee time booking modal with structured player entry rows and a clear action hierarchy"
-                    caption="Reservation entry: structured player rows, clear action hierarchy"
+                    caption="Reservation entry: structured player rows and a clear order of actions"
                   />
                 </Reveal>
               </Reveal>
@@ -299,10 +310,10 @@ function ProjectTwo() {
               <Reveal as="section" id="design-system" className="case-study__section">
                 <h2 className="ds-text-h3">Making many screens feel like one product</h2>
                 <p className="cc-lede">
-                  By the second module the pattern was clear: polishing screens one by one would
-                  never add up to a product.
+                  Somewhere around the second module, I realised that polishing screens one by one
+                  would never add up to a product.
                 </p>
-                <p className="ds-text-body">So the pieces underneath became shared.</p>
+                <p className="ds-text-body">So I started building the shared pieces underneath.</p>
                 <div className="case-study__compare case-study__compare--three">
                   {FOUNDATIONS.map(({ title, body }) => (
                     <div className="case-study__compare-col" key={title}>
@@ -312,12 +323,12 @@ function ProjectTwo() {
                   ))}
                 </div>
                 <p className="ds-text-body">
-                  One button system, one set of status chips (Active, Reserved, Cancelled, No
-                  Show, Checked In, Expired), one table, one set of form controls and one
-                  information card, reused in every module.
+                  From there it was one button system, one set of status chips (Active, Reserved,
+                  Cancelled, No Show, Checked In, Expired), one table, one set of form controls
+                  and one information card, reused in every module.
                 </p>
                 <p className="ds-text-label case-study__compare-label">
-                  Four ideas behind every call
+                  Four ideas I kept coming back to
                 </p>
                 <Chips items={PRINCIPLES} />
               </Reveal>
@@ -325,12 +336,13 @@ function ProjectTwo() {
               <Divider />
 
               <Reveal as="section" id="outcome" className="case-study__section">
-                <h2 className="ds-text-h3">What it adds up to</h2>
-                <p className="cc-lede">Not a set of nicer screens, but one product.</p>
+                <h2 className="ds-text-h3">Where it landed</h2>
+                <p className="cc-lede">I did not end up with nicer screens. I ended up with one product.</p>
                 <p className="ds-text-body">
-                  Staff meet the same patterns whether they are booking a tee time or taking a
-                  payment, and the next module will not need a new visual language.
+                  Whether staff are booking a tee time or taking a payment, they meet the same
+                  patterns, and the next module will not need a new visual language.
                 </p>
+                <p className="ds-text-body-small case-study__source">Applied across</p>
                 <Chips items={['Point of Sale', 'Tee Sheet', 'Reservations']} />
               </Reveal>
             </GridItem>
