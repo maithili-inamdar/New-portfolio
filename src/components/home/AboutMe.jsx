@@ -5,11 +5,15 @@ import './AboutMe.css'
 
 // embedded: render just the block (no Section/Container) so it can sit
 // inside another section, e.g. the footer.
-function AboutMe({ embedded = false }) {
+// afterHeading: content shown between the heading and the paragraphs.
+// extraActions: extra buttons shown next to "More about me".
+function AboutMe({ embedded = false, afterHeading = null, extraActions = null }) {
   const content = (
     <Reveal>
       <div className={`about-me__inner${embedded ? ' about-me__inner--start' : ''}`}>
         <SectionHeading align={embedded ? 'left' : 'center'} heading="Hi, I'm Maithili." />
+
+        {afterHeading}
 
         <div className="about-me__text">
           <p className="ds-text-body-large">
@@ -22,10 +26,13 @@ function AboutMe({ embedded = false }) {
           </p>
         </div>
 
-        <Link to="/about" className="ds-btn ds-btn--secondary ds-btn--md about-me__button">
-          More about me
-          <span aria-hidden="true">&#8599;</span>
-        </Link>
+        <div className="about-me__actions">
+          <Link to="/about" className="ds-btn ds-btn--secondary ds-btn--md about-me__button">
+            More about me
+            <span aria-hidden="true">&#8599;</span>
+          </Link>
+          {extraActions}
+        </div>
       </div>
     </Reveal>
   )
