@@ -39,7 +39,7 @@ function prefersReducedMotion() {
 }
 
 function Hero() {
-  const { roleLabel, greeting, headline, description, visual, focusTags } = heroContent
+  const { roleLabel, headline, description, visual, focusTags } = heroContent
   const stageRef = useRef(null)
 
   // Portrait parallax: publish the cursor position as -1..1 CSS vars so
@@ -66,7 +66,6 @@ function Hero() {
           <Grid columns={12} gap="lg" className="home-hero__grid">
             <GridItem span={7} className="home-hero__content">
               <Badge variant="outline">{roleLabel}</Badge>
-              <p className="ds-text-h4 home-hero__greeting">{greeting}</p>
               <h1 className="ds-text-display home-hero__headline">{headline}</h1>
               <p className="ds-text-body-large home-hero__description">{description}</p>
             </GridItem>

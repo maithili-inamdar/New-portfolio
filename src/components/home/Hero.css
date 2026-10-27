@@ -17,11 +17,6 @@
   animation: fade-in var(--ds-transition-slow) var(--ds-ease-standard);
 }
 
-.home-hero__greeting {
-  color: var(--ds-color-text-secondary);
-  margin: 0;
-}
-
 .home-hero__headline {
   color: var(--ds-color-text-primary);
   margin: 0;
