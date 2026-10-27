@@ -9,11 +9,6 @@ const PRIMARY = '#086CEE'
 
 const PRIMARY_USES = ['Primary actions', 'Active tabs and navigation', 'Links', 'Sheet headers']
 
-const STATUS = {
-  progress: { label: 'In Progress', fg: '#086CEE', bg: '#D7F0FF' },
-  upcoming: { label: 'Upcoming', fg: '#793EF0', bg: '#F0E9FF' },
-}
-
 const MEANINGS = [
   { name: 'Underway', fg: '#086CEE', bg: '#D7F0FF' },
   { name: 'Upcoming', fg: '#793EF0', bg: '#F0E9FF' },
@@ -61,179 +56,111 @@ const PhoneIcon = () => (
   </svg>
 )
 
-// The rules behind each part of the card. `id` links a rule to its pin.
-const RULES = [
-  {
-    id: 'tab',
-    title: 'Blue marks where you are',
-    body: 'The active tab, the active nav item and the main action all use the same blue, so one colour does one job.',
-  },
-  {
-    id: 'status',
-    title: 'Colour means something',
-    body: 'Tap the status. Blue is work underway, purple is upcoming, green is done and red is a problem.',
-    chips: true,
-  },
-  {
-    id: 'details',
-    title: 'Small label, strong value',
-    body: 'People scan the values first and only read a label when they are unsure.',
-  },
-  {
-    id: 'call',
-    title: 'Contact sits beside the person',
-    body: 'Calling the regional manager is one tap, right next to their name.',
-  },
-  {
-    id: 'action',
-    title: 'One main action, sometimes locked',
-    body: 'Tap the button. When the work is not ready, the action greys out instead of disappearing.',
-  },
-]
-
 const DETAILS = [
   ['Task ID', 'T-001-20250221'],
-  ['Jobsite', 'Salão de festas'],
   ['Task type', 'One day task'],
-  ['Client name', 'Client 1'],
 ]
 
-// A real task card built from the system. Pins and the rule list point at
-// the same parts, so either one can explain the other.
-function Anatomy() {
-  const [active, setActive] = useState(null)
-  const [tab, setTab] = useState('details')
-  const [status, setStatus] = useState('progress')
-  const [locked, setLocked] = useState(false)
-
-  const part = (id) => `vls__part${active === id ? ' is-active' : ''}${active && active !== id ? ' is-dim' : ''}`
-  const focus = (id) => ({
-    onMouseEnter: () => setActive(id),
-    onMouseLeave: () => setActive(null),
-    onFocus: () => setActive(id),
-    onBlur: () => setActive(null),
-  })
-  const pin = (n) => (
-    <span className="vls__pin" aria-hidden="true">
-      {n}
-    </span>
+// The pieces a task card is made of, shown on their own with the rule that
+// governs each one. No numbered callouts: each piece sits next to its rule.
+function Piece({ span, title, body, children }) {
+  return (
+    <li className={`vls__piece vls__piece--${span}`}>
+      <div className="vls__specimen" style={{ '--vls-primary': PRIMARY }}>
+        {children}
+      </div>
+      <h4 className="vls__piece-title">{title}</h4>
+      <p className="vls__piece-body">{body}</p>
+    </li>
   )
-  const { label, fg, bg } = STATUS[status]
+}
+
+function TaskCardParts() {
+  const [tab, setTab] = useState('details')
 
   return (
-    <div className="vls__anatomy">
-      <div className="vls__card-wrap">
-        <div className="vls__task" style={{ '--vls-primary': PRIMARY }}>
-          <div className={part('tab')} {...focus('tab')}>
-            {pin(1)}
-            <div className="vls__tabs" role="tablist">
-              {['details', 'map'].map((id) => (
-                <button
-                  type="button"
-                  key={id}
-                  role="tab"
-                  aria-selected={tab === id}
-                  className={tab === id ? 'is-on' : ''}
-                  onClick={() => setTab(id)}
-                >
-                  {id === 'details' ? 'Details' : 'Map'}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="vls__title-row">
-            <div>
-              <p className="vls__task-title">Pet waste Collection</p>
-              <p className="vls__task-by">Assigned by: Marvin McKinney</p>
-            </div>
-            <div className={part('status')}>
-              {pin(2)}
-              <button
-                type="button"
-                className="vls__status"
-                style={{ color: fg, backgroundColor: bg }}
-                onClick={() => setStatus(status === 'progress' ? 'upcoming' : 'progress')}
-                {...focus('status')}
-              >
-                {label}
-              </button>
-            </div>
-          </div>
-
-          <div className={part('details')} {...focus('details')} tabIndex={0}>
-            {pin(3)}
-            <dl className="vls__details">
-              {DETAILS.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="vls__manager">
-            <div>
-              <p className="vls__label-sm">Regional Manager</p>
-              <p className="vls__value">Jacob Jones</p>
-            </div>
-            <div className={part('call')}>
-              {pin(4)}
-              <button type="button" className="vls__call" aria-label="Call Jacob Jones" {...focus('call')}>
-                <PhoneIcon />
-              </button>
-            </div>
-          </div>
-
-          <div className={part('action')}>
-            {pin(5)}
+    <ul className="vls__pieces">
+      <Piece
+        span="third"
+        title="Blue marks where you are"
+        body="The active tab, the active nav item and the main action all use the same blue, so one colour does one job."
+      >
+        <div className="vls__tabs" role="tablist">
+          {['details', 'map'].map((id) => (
             <button
               type="button"
-              className="vls__main"
-              disabled={locked}
-              aria-pressed={locked}
-              onClick={() => setLocked(true)}
-              {...focus('action')}
+              key={id}
+              role="tab"
+              aria-selected={tab === id}
+              className={tab === id ? 'is-on' : ''}
+              onClick={() => setTab(id)}
             >
-              {locked ? 'Clock Out' : 'Clock In'}
+              {id === 'details' ? 'Details' : 'Map'}
             </button>
-          </div>
-          {locked && (
-            <button type="button" className="vls__reset" onClick={() => setLocked(false)}>
-              Reset
-            </button>
-          )}
+          ))}
         </div>
-      </div>
+      </Piece>
 
-      <ol className="vls__rules">
-        {RULES.map(({ id, title, body, chips }, index) => (
-          <li key={id}>
-            <button
-              type="button"
-              className={`vls__rule${active === id ? ' is-active' : ''}`}
-              {...focus(id)}
-            >
-              <span className="vls__rule-n">{index + 1}</span>
-              <span className="vls__rule-text">
-                <span className="vls__rule-title">{title}</span>
-                <span className="vls__rule-body">{body}</span>
-                {chips && (
-                  <span className="vls__chips">
-                    {MEANINGS.map(({ name, fg: f, bg: b }) => (
-                      <span key={name} style={{ color: f, backgroundColor: b }}>
-                        {name}
-                      </span>
-                    ))}
-                  </span>
-                )}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </div>
+      <Piece
+        span="third"
+        title="Colour means something"
+        body="Blue is work underway, purple is upcoming, green is done and red is a problem."
+      >
+        <div className="vls__chips vls__chips--specimen">
+          {MEANINGS.map(({ name, fg, bg }) => (
+            <span key={name} style={{ color: fg, backgroundColor: bg }}>
+              {name}
+            </span>
+          ))}
+        </div>
+      </Piece>
+
+      <Piece
+        span="third"
+        title="Small label, strong value"
+        body="People scan the values first and only read a label when they are unsure."
+      >
+        <dl className="vls__details">
+          {DETAILS.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </Piece>
+
+      <Piece
+        span="half"
+        title="Contact sits beside the person"
+        body="Calling the regional manager is one tap, right next to their name."
+      >
+        <div className="vls__manager">
+          <div>
+            <p className="vls__label-sm">Regional Manager</p>
+            <p className="vls__value">Jacob Jones</p>
+          </div>
+          <button type="button" className="vls__call" aria-label="Call Jacob Jones">
+            <PhoneIcon />
+          </button>
+        </div>
+      </Piece>
+
+      <Piece
+        span="half"
+        title="One main action, sometimes locked"
+        body="When the work is not ready, the action greys out instead of disappearing."
+      >
+        <div className="vls__actions">
+          <button type="button" className="vls__main">
+            Clock In
+          </button>
+          <button type="button" className="vls__main" disabled>
+            Clock Out
+          </button>
+        </div>
+      </Piece>
+    </ul>
   )
 }
 
@@ -369,8 +296,8 @@ function ValetSystem() {
       </div>
 
       <div className="vls__group">
-        <h3 className="ds-text-label vls__label">Take a task card apart</h3>
-        <Anatomy />
+        <h3 className="ds-text-label vls__label">The pieces a task card is built from</h3>
+        <TaskCardParts />
       </div>
 
       <div className="vls__group">
