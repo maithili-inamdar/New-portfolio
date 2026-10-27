@@ -16,6 +16,7 @@ const GALLERY_ITEMS = [
   { src: `${GALLERY_PATH}/gallery-05-ink-sketch.jpg`, alt: 'Ink pen sketch of an eye in a sketchbook' },
   { src: `${GALLERY_PATH}/gallery-06-painting-portrait.jpg`, alt: 'Round canvas painting of two women against sunflowers' },
   { src: `${GALLERY_PATH}/gallery-07-workspace.jpg`, alt: 'A desk with a laptop, wireframe sketches, and glasses by a window' },
+  { src: `${GALLERY_PATH}/24530.jpeg`, alt: 'Marker and ink sketch of an old balcony house with two birds on power lines, held up in the grass' },
 ]
 
 function PersonalGallery() {
