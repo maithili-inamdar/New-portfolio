@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
-import Footer from './components/Footer.jsx'
 import PageTransition from './components/PageTransition.jsx'
 import GridBackground from './components/GridBackground.jsx'
 import ScrollBlur from './components/ScrollBlur.jsx'
@@ -43,7 +42,6 @@ function App() {
                   </Routes>
                 )}
               </PageTransition>
-              <Footer />
             </>
           }
         />

@@ -81,8 +81,8 @@ function Footer() {
               className="site-footer__heading"
               align="center"
               eyebrow="Let's connect"
-              heading="Have a project in mind or just want to say hello?"
-              description="I'm always open to new opportunities, interesting conversations and collaborating on meaningful products."
+              heading="Let's talk design."
+              description="Open to new opportunities, fresh perspectives, and ideas worth exploring."
             />
           </div>
 
