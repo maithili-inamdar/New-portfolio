@@ -69,7 +69,7 @@ function Experience() {
               <div className="experience__role">
                 <h3 className="ds-text-h4 experience__title">UX/UI Designer</h3>
                 <p className="ds-text-body-small experience__company">Thinkitive Technologies &middot; Full-time</p>
-                <p className="ds-text-caption experience__meta">August 2024 - November 2026 &middot; On-site</p>
+                <p className="ds-text-caption experience__meta">August 2024 - October 2026 &middot; On-site</p>
               </div>
             </div>
 
