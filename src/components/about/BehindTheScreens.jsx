@@ -121,7 +121,6 @@ function BehindTheScreens() {
       <Container>
         <Reveal>
           <SectionHeading
-            eyebrow="How I think"
             heading="Things you’ll probably notice about me"
             description="A few habits, opinions, and slightly obsessive design tendencies."
           />
