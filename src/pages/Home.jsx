@@ -3,7 +3,6 @@ import SelectedWork from '../components/home/SelectedWork.jsx'
 import Experience from '../components/home/Experience.jsx'
 import Process from '../components/home/Process.jsx'
 import PersonalGallery from '../components/home/PersonalGallery.jsx'
-import AboutMe from '../components/home/AboutMe.jsx'
 import Footer from '../components/Footer.jsx'
 
 function Home() {
@@ -15,9 +14,8 @@ function Home() {
         <Experience />
         <Process />
         <PersonalGallery />
-        <AboutMe />
       </main>
-      {/* The footer lives on the home page only. */}
+      {/* The footer (about blurb + contact) lives on the home page only. */}
       <Footer />
     </>
   )

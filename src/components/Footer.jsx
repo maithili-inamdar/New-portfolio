@@ -1,4 +1,5 @@
 import { Container, Section, SectionHeading, Divider, useSpotlight } from '../design-system'
+import AboutMe from './home/AboutMe.jsx'
 import './Footer.css'
 
 const RESUME_HREF = '/Resume/Maithili_Inamdar_UXUI_Designer_Resume.pdf'
@@ -76,6 +77,12 @@ function Footer() {
     <Section as="footer" spacing="lg" background="surface" className="site-footer">
       <Container>
         <div className="site-footer__inner">
+          <div className="site-footer__about">
+            <AboutMe embedded />
+          </div>
+
+          <Divider className="site-footer__section-divider" />
+
           <div className="site-footer__hero">
             <SectionHeading
               className="site-footer__heading"

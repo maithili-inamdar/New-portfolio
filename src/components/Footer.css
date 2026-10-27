@@ -147,3 +147,13 @@
     justify-content: space-between;
   }
 }
+
+/* ---------- About blurb (top of the closing section) ---------- */
+
+.site-footer__about {
+  position: relative;
+}
+
+.site-footer__section-divider {
+  margin: var(--ds-space-64) 0;
+}
