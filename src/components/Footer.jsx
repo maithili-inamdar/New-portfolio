@@ -119,9 +119,6 @@ function Footer() {
 
           <div className="site-footer__bottom">
             <div>
-              <a href="/" className="site-footer__brand">
-                Maithili
-              </a>
               <p className="ds-text-body-small site-footer__tagline">
                 Product Designer &middot; Building better digital experiences
               </p>
