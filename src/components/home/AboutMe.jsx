@@ -1,0 +1,36 @@
+import { Link } from 'react-router-dom'
+import { Container, Section, SectionHeading } from '../../design-system'
+import Reveal from '../Reveal.jsx'
+import './AboutMe.css'
+
+function AboutMe() {
+  return (
+    <Section spacing="md" className="about-me">
+      <Container>
+        <Reveal>
+          <div className="about-me__inner">
+            <SectionHeading align="center" eyebrow="About" heading="A little about me" />
+
+            <div className="about-me__text">
+              <p className="ds-text-body-large">
+                I find inspiration in everyday life - how people interact, the problems they solve,
+                and the little things we often overlook. That curiosity is what drew me to design.
+              </p>
+              <p className="ds-text-body-large">
+                Working across healthcare, enterprise platforms, and business tools has taught me to
+                look beyond the interface, understand the people behind the workflows, and turn
+                complexity into experiences that feel clear and intuitive.
+              </p>
+            </div>
+
+            <Link to="/about" className="ds-btn ds-btn--secondary ds-btn--md about-me__button">
+              More about me <span aria-hidden="true">&#8599;</span>
+            </Link>
+          </div>
+        </Reveal>
+      </Container>
+    </Section>
+  )
+}
+
+export default AboutMe
