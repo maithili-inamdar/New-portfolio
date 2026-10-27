@@ -110,7 +110,15 @@
   gap: var(--ds-space-16);
 }
 
-.site-footer__brand {  color: var(--ds-color-text-primary);  text-decoration: none;  white-space: nowrap;  font-family: 'Caveat', cursive;  font-weight: var(--ds-weight-medium, 600);  font-size: 2.25rem;  line-height: 1;}
+.site-footer__brand {
+  color: var(--ds-color-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: 'Caveat', cursive;
+  font-weight: var(--ds-weight-medium, 600);
+  font-size: 2.25rem;
+  line-height: 1;
+}
 
 .site-footer__tagline {
   margin-top: var(--ds-space-4);
