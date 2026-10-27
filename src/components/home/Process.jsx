@@ -87,7 +87,7 @@ function Process() {
                 </span>
 
                 <h3 className="ds-text-h4 process__title">{step.title}</h3>
-                <p className="ds-text-caption process__mantra">&ldquo;{step.mantra}&rdquo;</p>
+                <p className="ds-text-body process__mantra">{step.mantra}</p>
                 <p className="ds-text-body-small process__subtitle">{step.subtitle}</p>
                 <p className="ds-text-body-small process__body">{step.body}</p>
 
