@@ -1,4 +1,4 @@
-import { Badge, Container } from '../design-system'
+import { Container } from '../design-system'
 import BehindTheScreens from '../components/about/BehindTheScreens.jsx'
 import PersonalGallery from '../components/home/PersonalGallery.jsx'
 import './About.css'
@@ -8,7 +8,10 @@ function About() {
     <main className="page page-about">
       <Container>
         <div className="page-about__greeting">
-          <Badge variant="outline">Hey, Glad you are here...</Badge>
+          <p className="page-about__hello">
+            <span className="page-about__wave" aria-hidden="true">👋</span>
+            <span>Hey, glad you are here!</span>
+          </p>
         </div>
       </Container>
       <BehindTheScreens />
