@@ -109,6 +109,7 @@ function SelectedWork() {
     <Section spacing="sm" id="work" className="home-selected-work">
       <Container size="wide">
         <SectionHeading
+          align="center"
           eyebrow={selectedWorkIntro.eyebrow}
           heading={selectedWorkIntro.heading}
           description={selectedWorkIntro.description}
