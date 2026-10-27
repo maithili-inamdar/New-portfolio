@@ -69,16 +69,6 @@ function SpotlightLink({ children, className = '', ...rest }) {
   )
 }
 
-function ScribbleIcon() {
-  return (
-    <svg width="24" height="40" viewBox="0 0 24 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <path d="M14 2 6 10" />
-      <path d="M20 14 8 20" />
-      <path d="M18 26 6 30" />
-    </svg>
-  )
-}
-
 function Footer() {
   const year = new Date().getFullYear()
 
@@ -87,13 +77,6 @@ function Footer() {
       <Container>
         <div className="site-footer__inner">
           <div className="site-footer__hero">
-            <span className="site-footer__note site-footer__note--right" aria-hidden="true">
-              <span className="site-footer__note-icon">
-                <ScribbleIcon />
-              </span>
-              {"Let's build something\ngood"}
-            </span>
-
             <SectionHeading
               className="site-footer__heading"
               align="center"

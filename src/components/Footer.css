@@ -32,46 +32,6 @@
   position: relative;
 }
 
-/* ---------- Handwritten notes ---------- */
-
-.site-footer__note {
-  position: absolute;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ds-space-8);
-  font-family: 'Caveat', cursive;
-  font-size: 1.75rem;
-  font-weight: var(--ds-weight-medium);
-  line-height: 1.25;
-  color: var(--ds-color-text-secondary);
-  pointer-events: none;
-  white-space: pre-line;
-}
-
-.site-footer__note--right {
-  bottom: 0;
-  right: 0;
-  text-align: right;
-  flex-direction: row-reverse;
-  transform: rotate(3deg);
-}
-
-.site-footer__note-icon {
-  flex-shrink: 0;
-  color: var(--ds-color-text-muted);
-  margin-top: var(--ds-space-8);
-}
-
-.site-footer__note--right .site-footer__note-icon {
-  color: var(--ds-color-accent);
-}
-
-@media (max-width: 900px) {
-  .site-footer__note {
-    display: none;
-  }
-}
-
 /* ---------- Heading block ---------- */
 
 .site-footer__heading {
