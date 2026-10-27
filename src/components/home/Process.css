@@ -96,8 +96,7 @@
 .process__mantra {
   position: relative;
   color: color-mix(in srgb, var(--ds-color-accent) 55%, white);
-  font-style: italic;
-  margin: var(--ds-space-4) 0 0;
+  margin: var(--ds-space-8) 0 0;
 }
 
 .process__subtitle {

@@ -31,7 +31,7 @@ const STEPS = [
   {
     icon: 'target',
     title: 'Frame the right problem',
-    mantra: 'Pixels can wait. Why first.',
+    mantra: "I don't open Figma until I can explain the problem in a sentence or two.",
     subtitle: 'Understand before designing',
     body: 'Define user needs, business goals, constraints, and the actual problem worth solving.',
     tags: ['Problem statements', 'User stories', 'Success criteria'],
@@ -39,7 +39,7 @@ const STEPS = [
   {
     icon: 'system',
     title: 'Think in systems',
-    mantra: 'Zoom out, then zoom in.',
+    mantra: "I check how a change affects the rest of the product, not just the screen I'm on.",
     subtitle: 'Design beyond individual screens',
     body: 'Understand workflows, dependencies, edge cases, and how decisions affect the wider product.',
     tags: ['Information architecture', 'Workflows', 'Design systems'],
@@ -47,7 +47,7 @@ const STEPS = [
   {
     icon: 'loop',
     title: 'Iterate with intent',
-    mantra: 'Test it. Tweak it. Repeat.',
+    mantra: "I test early, listen to feedback, and change the design when it's wrong.",
     subtitle: 'Improve through evidence and feedback',
     body: 'Evaluate trade-offs, validate assumptions, incorporate feedback, and refine solutions as requirements evolve.',
     tags: ['Feedback loops', 'Trade-offs', 'Validation', 'Refinement'],
@@ -87,7 +87,7 @@ function Process() {
                 </span>
 
                 <h3 className="ds-text-h4 process__title">{step.title}</h3>
-                <p className="ds-text-caption process__mantra">&ldquo;{step.mantra}&rdquo;</p>
+                <p className="ds-text-body-small process__mantra">{step.mantra}</p>
                 <p className="ds-text-body-small process__subtitle">{step.subtitle}</p>
                 <p className="ds-text-body-small process__body">{step.body}</p>
 
