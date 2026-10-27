@@ -145,6 +145,7 @@
 
 .site-footer__columns {
   display: grid;
+  align-items: stretch; /* equal-height cards, bottom edges line up */
   grid-template-columns: 1fr;
   gap: var(--ds-space-24);
 }
@@ -160,7 +161,6 @@
 .site-footer__connect {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: var(--ds-space-32);
   border-radius: var(--ds-radius-lg);
   border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
@@ -183,4 +183,21 @@
 .site-footer__cards {
   justify-content: flex-start;
   margin-top: var(--ds-space-32);
+}
+
+/* About content stays top-aligned; connect content is vertically centered. */
+.site-footer__about {
+  justify-content: flex-start;
+}
+
+.site-footer__connect {
+  justify-content: center;
+}
+
+/* Same arrow spacing as the About button: the spotlight wrapper holds the
+   text and arrow, so the gap has to live on it. */
+.site-footer__resume-link .ds-spotlight__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-8);
 }
