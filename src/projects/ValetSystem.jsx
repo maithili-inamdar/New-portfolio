@@ -1,8 +1,5 @@
 import { useState } from 'react'
-import { ImageFrame } from '../design-system'
 import './ValetSystem.css'
-
-const BASE = '/images/projects/valet-loop/field-flow/'
 
 // Colours sampled from the final screens.
 const PRIMARY = '#086CEE'
@@ -14,13 +11,6 @@ const MEANINGS = [
   { name: 'Upcoming', fg: '#793EF0', bg: '#F0E9FF' },
   { name: 'Done', fg: '#049B22', bg: '#CDF9CA' },
   { name: 'Problem', fg: '#CE0718', bg: '#FFF2F3' },
-]
-
-const DIALOGS = [
-  { file: 'clock-in-successful.png', alt: 'Success dialog: clock-in successful', caption: 'Success' },
-  { file: 'selfie-failed.png', alt: 'Error dialog: selfie verification failed', caption: 'Error' },
-  { file: 'geofence-not-entered.png', alt: 'Blocked dialog: geofence not entered', caption: 'Blocked' },
-  { file: 'qr-scan-failed.png', alt: 'Error dialog with two actions: QR scan failed', caption: 'Two actions' },
 ]
 
 const stroke = {
@@ -303,26 +293,6 @@ function ValetSystem() {
       <div className="vls__group">
         <h3 className="ds-text-label vls__label">Small controls, clear states</h3>
         <Controls />
-      </div>
-
-      <div className="vls__group">
-        <h3 className="ds-text-label vls__label">One dialog, every state</h3>
-        <div className="vls__dialogs">
-          {DIALOGS.map(({ file, alt, caption }) => (
-            <ImageFrame
-              key={file}
-              ratio="auto"
-              fit="contain"
-              src={BASE + file}
-              alt={alt}
-              caption={caption}
-            />
-          ))}
-        </div>
-        <p className="ds-text-body">
-          Every message has the same shape: an icon, a short title, one line of help and one clear
-          action. Once you have seen one, you can read them all.
-        </p>
       </div>
     </>
   )

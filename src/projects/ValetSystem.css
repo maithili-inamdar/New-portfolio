@@ -258,19 +258,6 @@
   }
 }
 
-.vls__dialogs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--ds-space-16);
-  align-items: start;
-}
-
-@media (min-width: 900px) {
-  .vls__dialogs {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .vls__switch,
   .vls__switch span {
