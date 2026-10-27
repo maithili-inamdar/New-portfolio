@@ -201,3 +201,28 @@
   align-items: center;
   gap: var(--ds-space-8);
 }
+
+/* "More about me" matches "Download Resume": same height, pill shape,
+   padding, weight, colors and hover lift. */
+.site-footer .about-me__button {
+  height: 56px;
+  padding: 0 var(--ds-space-24);
+  gap: var(--ds-space-8);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-surface-subtle);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  color: var(--ds-color-text-primary);
+  font-size: inherit;
+  font-weight: var(--ds-weight-medium);
+  transition: color var(--ds-transition-fast) var(--ds-ease-standard),
+    background-color var(--ds-transition-fast) var(--ds-ease-standard),
+    border-color var(--ds-transition-fast) var(--ds-ease-standard),
+    transform var(--ds-transition-fast) var(--ds-ease-standard);
+}
+
+.site-footer .about-me__button:hover {
+  color: var(--ds-color-accent);
+  background-color: var(--ds-color-surface);
+  border-color: var(--ds-color-accent);
+  transform: translateY(-2px);
+}
