@@ -19,12 +19,11 @@
   border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
   border-radius: var(--ds-radius-xl);
   padding: var(--ds-space-24);
-  transition: transform var(--ds-transition-normal) var(--ds-ease-standard),
-    border-color var(--ds-transition-normal) var(--ds-ease-standard),
-    box-shadow var(--ds-transition-normal) var(--ds-ease-standard);
+  transition: transform var(--ds-transition-normal) var(--ds-ease-standard);
 }
 
-/* Cards sit at a playful slight tilt; hover straightens and lifts them. */
+/* Cards sit at a slight tilt and straighten on hover. They are not links, so
+   hover adds no border, glow or lift. */
 .process__item:nth-child(odd) {
   transform: rotate(-0.8deg);
 }
@@ -33,10 +32,12 @@
   transform: rotate(0.8deg) translateY(var(--ds-space-8));
 }
 
-.process__item:hover {
-  transform: rotate(0deg) translateY(-6px);
-  border-color: var(--ds-color-accent);
-  box-shadow: var(--ds-shadow-md);
+.process__item:nth-child(odd):hover {
+  transform: rotate(0deg);
+}
+
+.process__item:nth-child(even):hover {
+  transform: rotate(0deg) translateY(var(--ds-space-8));
 }
 
 /* Dashed arrow from each card to the next, so the steps read as a path. */
@@ -59,16 +60,9 @@
   font-weight: 700;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--ds-color-accent);
-  opacity: 0.35;
+  -webkit-text-stroke: 1px var(--ds-color-accent);
+  opacity: 0.2;
   pointer-events: none;
-  transition: opacity var(--ds-transition-normal) var(--ds-ease-standard),
-    transform var(--ds-transition-normal) var(--ds-ease-standard);
-}
-
-.process__item:hover .process__ghost {
-  opacity: 0.7;
-  transform: scale(1.08) rotate(-4deg);
 }
 
 .process__icon {
@@ -93,23 +87,17 @@
   margin: 0;
 }
 
-.process__mantra {
+.process__quote {
   position: relative;
   color: color-mix(in srgb, var(--ds-color-accent) 55%, white);
+  font-style: italic;
   margin: var(--ds-space-8) 0 0;
-}
-
-.process__subtitle {
-  position: relative;
-  color: var(--ds-color-text-primary);
-  font-weight: 600;
-  margin: var(--ds-space-16) 0 0;
 }
 
 .process__body {
   position: relative;
   color: var(--ds-color-text-secondary);
-  margin: var(--ds-space-8) 0 0;
+  margin: var(--ds-space-16) 0 0;
 }
 
 .process__tags {
@@ -127,15 +115,6 @@
   padding: var(--ds-space-4) var(--ds-space-12);
   border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
   border-radius: 999px;
-  transition: transform var(--ds-transition-fast) var(--ds-ease-standard),
-    color var(--ds-transition-fast) var(--ds-ease-standard),
-    border-color var(--ds-transition-fast) var(--ds-ease-standard);
-}
-
-.process__tag:hover {
-  transform: translateY(-3px) rotate(-2deg);
-  color: var(--ds-color-accent);
-  border-color: var(--ds-color-accent);
 }
 
 @keyframes process-wiggle {
@@ -152,12 +131,10 @@
   }
 
   .process__item:nth-child(odd),
-  .process__item:nth-child(even) {
+  .process__item:nth-child(even),
+  .process__item:nth-child(odd):hover,
+  .process__item:nth-child(even):hover {
     transform: none;
-  }
-
-  .process__item:hover {
-    transform: translateY(-4px);
   }
 
   .process__item:not(:last-child)::after {

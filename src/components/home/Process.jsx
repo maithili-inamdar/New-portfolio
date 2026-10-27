@@ -31,25 +31,22 @@ const STEPS = [
   {
     icon: 'target',
     title: 'Frame the right problem',
-    mantra: "I don't open Figma until I can explain the problem in a sentence or two.",
-    subtitle: 'Understand before designing',
-    body: "Get clear on who needs what, why it matters, and what we're solving.",
+    quote: 'I need to know why before deciding what.',
+    body: 'I get clear on the user, the need, and the problem before exploring solutions.',
     tags: ['User needs', 'Business goals'],
   },
   {
     icon: 'system',
     title: 'Think in systems',
-    mantra: "I check how a change affects the rest of the product, not just the screen I'm on.",
-    subtitle: 'Look beyond the screen',
-    body: 'Connect the dots between workflows, people, and the bigger picture.',
+    quote: 'One screen rarely tells the whole story.',
+    body: 'I look at how workflows, people, and product decisions connect beyond the screen.',
     tags: ['Workflows', 'Dependencies', 'Design systems'],
   },
   {
     icon: 'loop',
     title: 'Iterate with intent',
-    mantra: "I test early, listen to feedback, and change the design when it's wrong.",
-    subtitle: 'Make it better, step by step',
-    body: "Try things, learn from feedback, and refine what isn't working.",
+    quote: "First ideas aren't always the best ones.",
+    body: "I test assumptions, learn from feedback, and adjust when something isn't working.",
     tags: ['Feedback', 'Testing', 'Refinement'],
   },
 ]
@@ -62,7 +59,7 @@ function Process() {
           <SectionHeading
             align="center"
             eyebrow="How I work"
-            heading="Non Negotiables that I follow - With or Without AI"
+            heading="Three principles I stand by - with or without AI"
             className="process__heading"
           />
 
@@ -87,8 +84,7 @@ function Process() {
                 </span>
 
                 <h3 className="ds-text-h4 process__title">{step.title}</h3>
-                <p className="ds-text-body-small process__mantra">{step.mantra}</p>
-                <p className="ds-text-body-small process__subtitle">{step.subtitle}</p>
+                <p className="ds-text-body-small process__quote">&ldquo;{step.quote}&rdquo;</p>
                 <p className="ds-text-body-small process__body">{step.body}</p>
 
                 <ul className="process__tags">
