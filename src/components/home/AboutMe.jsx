@@ -8,8 +8,8 @@ import './AboutMe.css'
 function AboutMe({ embedded = false }) {
   const content = (
     <Reveal>
-      <div className="about-me__inner">
-        <SectionHeading align="center" eyebrow="About" heading="A little about me" />
+      <div className={`about-me__inner${embedded ? ' about-me__inner--start' : ''}`}>
+        <SectionHeading align={embedded ? 'left' : 'center'} heading="Hi, I am Maithili" />
 
         <div className="about-me__text">
           <p className="ds-text-body-large">

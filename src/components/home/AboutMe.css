@@ -22,3 +22,11 @@
 .about-me__button {
   margin-top: var(--ds-space-32);
 }
+
+/* Embedded (footer): left-aligned, fills its column. */
+.about-me__inner--start {
+  align-items: flex-start;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}

@@ -77,41 +77,42 @@ function Footer() {
     <Section as="footer" spacing="lg" background="surface" className="site-footer">
       <Container>
         <div className="site-footer__inner">
-          <div className="site-footer__about">
-            <AboutMe embedded />
-          </div>
+          <div className="site-footer__columns">
+            <div className="site-footer__about">
+              <AboutMe embedded />
+            </div>
 
-          <Divider className="site-footer__section-divider" />
+            <div className="site-footer__connect">
+              <div className="site-footer__hero">
+                <SectionHeading
+                  className="site-footer__heading"
+                  align="left"
+                  heading="Let's talk design."
+                  description="Open to new opportunities, fresh perspectives, and ideas worth exploring."
+                />
+              </div>
 
-          <div className="site-footer__hero">
-            <SectionHeading
-              className="site-footer__heading"
-              align="center"
-              eyebrow="Let's connect"
-              heading="Let's talk design."
-              description="Open to new opportunities, fresh perspectives, and ideas worth exploring."
-            />
-          </div>
+              <div className="site-footer__cards">
+                {CONTACT_LINKS.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    aria-label={link.label}
+                    data-tooltip={link.label}
+                    className="site-footer__icon-link ds-tooltip"
+                  >
+                    {link.icon}
+                  </a>
+                ))}
 
-          <div className="site-footer__cards">
-            {CONTACT_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.external ? '_blank' : undefined}
-                rel={link.external ? 'noopener noreferrer' : undefined}
-                aria-label={link.label}
-                data-tooltip={link.label}
-                className="site-footer__icon-link ds-tooltip"
-              >
-                {link.icon}
-              </a>
-            ))}
-
-            <SpotlightLink href={RESUME_HREF} download className="site-footer__resume-link">
-              Download Resume
-              <span aria-hidden="true">&rarr;</span>
-            </SpotlightLink>
+                <SpotlightLink href={RESUME_HREF} download className="site-footer__resume-link">
+                  Download Resume
+                  <span aria-hidden="true">&rarr;</span>
+                </SpotlightLink>
+              </div>
+            </div>
           </div>
 
           <Divider className="site-footer__divider" />
