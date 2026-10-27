@@ -95,17 +95,15 @@
 
 .process__mantra {
   position: relative;
-  color: var(--ds-color-text-primary);
-  font-weight: 600;
-  margin: var(--ds-space-12) 0 0;
-  padding: var(--ds-space-8) var(--ds-space-12);
-  background-color: color-mix(in srgb, var(--ds-color-accent) 14%, transparent);
-  border-radius: var(--ds-radius-md);
+  color: color-mix(in srgb, var(--ds-color-accent) 55%, white);
+  font-style: italic;
+  margin: var(--ds-space-4) 0 0;
 }
 
 .process__subtitle {
   position: relative;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-primary);
+  font-weight: 600;
   margin: var(--ds-space-16) 0 0;
 }
 
