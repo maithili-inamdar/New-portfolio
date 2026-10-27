@@ -2,21 +2,52 @@ import { Container, Section, SectionHeading } from '../../design-system'
 import Reveal from '../Reveal.jsx'
 import './Process.css'
 
+// Small line icons, one per step. They wiggle on card hover.
+const ICONS = {
+  target: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+    </>
+  ),
+  system: (
+    <>
+      <circle cx="12" cy="5" r="2.5" />
+      <circle cx="5" cy="18" r="2.5" />
+      <circle cx="19" cy="18" r="2.5" />
+      <path d="M11 7.3 6.2 15.8M13 7.3l4.8 8.5M7.6 18h8.8" />
+    </>
+  ),
+  loop: (
+    <>
+      <path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6" />
+      <path d="M18 3v4h-4M6 21v-4h4" />
+    </>
+  ),
+}
+
 const STEPS = [
   {
+    icon: 'target',
     title: 'Frame the right problem',
+    mantra: 'Pixels can wait. Why first.',
     subtitle: 'Understand before designing',
     body: 'Define user needs, business goals, constraints, and the actual problem worth solving.',
     tags: ['Problem statements', 'User stories', 'Success criteria'],
   },
   {
+    icon: 'system',
     title: 'Think in systems',
+    mantra: 'Zoom out, then zoom in.',
     subtitle: 'Design beyond individual screens',
     body: 'Understand workflows, dependencies, edge cases, and how decisions affect the wider product.',
     tags: ['Information architecture', 'Workflows', 'Design systems'],
   },
   {
+    icon: 'loop',
     title: 'Iterate with intent',
+    mantra: 'Test it. Tweak it. Repeat.',
     subtitle: 'Improve through evidence and feedback',
     body: 'Evaluate trade-offs, validate assumptions, incorporate feedback, and refine solutions as requirements evolve.',
     tags: ['Feedback loops', 'Trade-offs', 'Validation', 'Refinement'],
@@ -31,17 +62,35 @@ function Process() {
           <SectionHeading
             align="center"
             eyebrow="How I work"
-            heading="Three non-negotiable steps -- with or without AI that I follow"
+            heading="Non Negotiables that I follow - With or Without AI"
             className="process__heading"
           />
 
           <ol className="process__list">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="process__item">
-                <span className="process__number ds-text-label">{index + 1}</span>
+              <li key={step.title} className="process__item" style={{ '--step': index }}>
+                <span className="process__ghost" aria-hidden="true">{index + 1}</span>
+
+                <span className="process__icon" aria-hidden="true">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {ICONS[step.icon]}
+                  </svg>
+                </span>
+
                 <h3 className="ds-text-h4 process__title">{step.title}</h3>
+                <p className="ds-text-caption process__mantra">&ldquo;{step.mantra}&rdquo;</p>
                 <p className="ds-text-body-small process__subtitle">{step.subtitle}</p>
                 <p className="ds-text-body-small process__body">{step.body}</p>
+
                 <ul className="process__tags">
                   {step.tags.map((tag) => (
                     <li key={tag} className="ds-text-caption process__tag">{tag}</li>
