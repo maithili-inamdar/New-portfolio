@@ -19,84 +19,25 @@ const ASSET_PATH = '/images/projects/CareHaven-%20Senior%20living%20EHR'
 const img = (file) => `${ASSET_PATH}/${encodeURIComponent(file)}`
 
 const SECTIONS = [
-  { id: 'overview', label: 'The Platform' },
-  { id: 'workflow', label: 'The Workflow' },
-  { id: 'med-pass', label: 'Finding the Work' },
-  { id: 'resident', label: 'The Resident' },
-  { id: 'check', label: 'The Check' },
+  { id: 'overview', label: 'The Problem' },
+  { id: 'process', label: 'How I Worked' },
+  { id: 'med-pass', label: 'Med Pass' },
+  { id: 'resident', label: 'Resident View' },
+  { id: 'administration', label: 'Administration' },
   { id: 'prn', label: 'PRN Medication' },
-  { id: 'record', label: 'The Record' },
-  { id: 'outcome', label: 'Closing' },
+  { id: 'followup', label: 'Follow-up' },
+  { id: 'history', label: 'History' },
+  { id: 'outcome', label: 'Handoff' },
 ]
 
-// The six steps every medication task moves through.
+// The six connected tasks the eMAR was organised around.
 const FLOW = [
-  { title: 'Find the task', body: 'What is due, and what is late?' },
-  { title: 'Check the resident', body: 'Who is this, and what should I know?' },
-  { title: 'Record it', body: 'Verify, then document the dose.' },
-  { title: 'Handle exceptions', body: 'Missed, refused or unusual.' },
-  { title: 'Follow up', body: 'How did the resident respond?' },
-  { title: 'Look back', body: 'Review what happened, later.' },
-]
-
-const MED_PASS_CHANGES = [
-  {
-    title: 'Residents first',
-    body: 'Each resident gets a card, so staff start from the person, not from a list of drugs.',
-  },
-  {
-    title: 'The day in four parts',
-    body: 'Morning, Noon, Evening and Bedtime tabs keep staff on the round they are working.',
-  },
-  {
-    title: 'Counts you can scan',
-    body: 'Total, due now and overdue sit on every card, so late items stand out before anyone opens a record.',
-  },
-]
-
-const RESIDENT_CHANGES = [
-  {
-    title: 'Resident stays on top',
-    body: 'Name, room, age, risk factors and allergies stay visible while staff work.',
-  },
-  {
-    title: 'One card per medicine',
-    body: 'Name, instructions, route and last given sit together, so one medicine never blurs into the next.',
-  },
-  {
-    title: 'Warnings sit on the medicine',
-    body: 'A short note like "check BP before giving" shows up on the card it belongs to.',
-  },
-]
-
-const CHECK_STEPS = [
-  {
-    title: 'Verify first',
-    body: 'A five rights checklist: patient, medication, dose, route and time.',
-  },
-  {
-    title: 'Then record',
-    body: 'Time, dose and notes, in their own clear fields.',
-  },
-  {
-    title: 'Exceptions get a path',
-    body: 'One toggle opens a reason field and Missed, Refused or Exception, so a refused dose never looks given.',
-  },
-]
-
-const PRN_SECTIONS = [
-  {
-    title: 'Assess first',
-    body: 'Symptoms, severity, vitals and pain score are grouped in their own sections.',
-  },
-  {
-    title: 'Say why',
-    body: 'Reason, dose, time and expected effectiveness are captured together.',
-  },
-  {
-    title: 'Plan the follow-up',
-    body: 'A checkbox and a date and time make the follow-up a decision, not an afterthought.',
-  },
+  { title: 'Find the task', body: 'Which residents and medications are due, and which are overdue.' },
+  { title: 'Review the context', body: 'Instructions, allergies, risk factors and resident details.' },
+  { title: 'Record the administration', body: 'Verify the medication, then document what happened.' },
+  { title: 'Handle exceptions', body: 'Missed, refused or exceptional administrations.' },
+  { title: 'Complete follow-ups', body: 'The resident’s response to PRN medication, and the next action.' },
+  { title: 'Review the record', body: 'Medication history and follow-up status.' },
 ]
 
 const PLATFORM_MODULES = [
@@ -111,10 +52,12 @@ const PLATFORM_MODULES = [
   'Settings',
 ]
 
-const NEXT_TESTS = [
-  'Can staff find what is due, fast?',
-  'Are exceptions clear under pressure?',
-  'Does PRN follow-up finish without doubt?',
+const DELIVERED = [
+  'Medication task views',
+  'Administration and exception states',
+  'PRN follow-up',
+  'Medication history',
+  'Links to the resident record',
 ]
 
 function Chips({ items }) {
@@ -124,19 +67,6 @@ function Chips({ items }) {
         <li key={item}>{item}</li>
       ))}
     </ul>
-  )
-}
-
-function Beats({ items }) {
-  return (
-    <ol className="ch-beats">
-      {items.map(({ title, body }) => (
-        <li key={title}>
-          <h4>{title}</h4>
-          <p>{body}</p>
-        </li>
-      ))}
-    </ol>
   )
 }
 
@@ -152,18 +82,19 @@ function CareHaven() {
                 Senior Living EHR · Healthcare SaaS · eMAR
               </p>
               <h1 className="ds-text-h1 case-study__title">
-                Bringing medication work into one connected EHR.
+                Bringing medication workflows into a connected senior living EHR.
               </h1>
               <p className="ds-text-body-large case-study__intro">
-                I designed how care staff find what is due, check who they are treating and record
-                what happened, all without leaving the task.
+                CareHaven helps facility staff manage resident information and daily care in one
+                platform. I designed the eMAR, where medication is administered, recorded and
+                followed up.
               </p>
               <MetaRow
                 className="case-study__meta"
                 items={[
                   { label: 'Role', value: 'UX/UI Designer' },
                   { label: 'Scope', value: 'eMAR and resident workflows' },
-                  { label: 'Process', value: 'Requirements to developer handoff' },
+                  { label: 'Process', value: 'Requirements analysis, UX/UI design, handoff' },
                   { label: 'Status', value: 'Handed off to development' },
                 ]}
               />
@@ -193,36 +124,41 @@ function CareHaven() {
 
             <GridItem span={9} className="case-study__content">
               <Reveal as="section" id="overview" className="case-study__section">
-                <h2 className="ds-text-h3">One resident, a lot of tools</h2>
-                <p className="ch-lede">
-                  In a senior living facility, one shift means medication rounds, allergy checks,
-                  notes, incidents and follow-ups, all for the same people.
+                <h2 className="ds-text-h3">The problem</h2>
+                <p className="ds-text-body">
+                  Staff in senior living facilities look after many things for each resident:
+                  medication, allergy checks, care notes, incidents and follow-ups. When that work
+                  is spread across separate applications, staff have to move between systems to
+                  find information and finish related tasks, and records are harder to keep
+                  consistent.
                 </p>
                 <p className="ds-text-body">
-                  When each of those lives in a different tool, staff spend their time moving
-                  between systems instead of caring for residents. CareHaven brings them into one
-                  platform, and eMAR is the part where medication lives.
-                </p>
-                <p className="ds-text-body">
-                  I worked across several modules, but this story follows eMAR, because it is where
-                  the stakes are highest.
+                  CareHaven puts those workflows on one platform, and eMAR is its space for
+                  medication. I worked across several modules. This page covers eMAR.
                 </p>
                 <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">The question I kept asking</h4>
+                  <h4 className="ds-text-label">The design challenge</h4>
                   <p className="ds-text-body">
-                    How do we help staff manage medication and follow-ups in one clear workflow,
-                    while keeping the resident in view?
+                    How might we help staff manage medication administration and follow-ups through
+                    a clear, connected workflow, while keeping essential resident information within
+                    reach?
                   </p>
                 </Card>
               </Reveal>
 
               <Divider />
 
-              <Reveal as="section" id="workflow" className="case-study__section">
-                <h2 className="ds-text-h3">I started with the work, not the screens</h2>
-                <p className="ch-lede">
-                  Using the product requirements and the existing workflows, I mapped medication
-                  work as a chain of six steps.
+              <Reveal as="section" id="process" className="case-study__section">
+                <h2 className="ds-text-h3">How I worked</h2>
+                <p className="ds-text-body">
+                  I started from the BA and product requirements and the existing workflows, to
+                  understand what had to be supported and how medication tasks, resident
+                  information and documentation relate to each other. Then I designed the screens
+                  and handed them to development.
+                </p>
+                <p className="ds-text-body">
+                  Rather than designing each screen on its own, I treated eMAR as six connected
+                  tasks:
                 </p>
                 <ol className="ch-flow">
                   {FLOW.map(({ title, body }) => (
@@ -233,16 +169,21 @@ function CareHaven() {
                   ))}
                 </ol>
                 <p className="ds-text-body">
-                  Every screen you are about to see exists to serve one of these steps.
+                  This chain decided how I organised the views, forms, statuses and history. The
+                  rest of the page follows it.
                 </p>
               </Reveal>
 
               <Divider />
 
               <Reveal as="section" id="med-pass" className="case-study__section">
-                <h2 className="ds-text-h3">Step one: what needs me right now?</h2>
-                <p className="ch-lede">
-                  A nurse starts a round with one question. Who needs something from me, and when?
+                <h2 className="ds-text-h3">Find the task: Med Pass</h2>
+                <p className="ds-text-body">
+                  The Med Pass dashboard shows residents as cards and splits the day into Morning,
+                  Noon, Evening and Bedtime. Each card shows total medications, how many are due
+                  now and how many are overdue, so staff can see where attention is needed without
+                  opening every record. Search and sorting by room number help find a particular
+                  resident.
                 </p>
                 <Reveal>
                   <ImageFrame
@@ -250,27 +191,27 @@ function CareHaven() {
                     fit="contain"
                     src={img('Med Pass.png')}
                     alt="Med Pass dashboard with Morning, Noon, Evening and Bedtime tabs, a search box, room sorting and a card per resident"
-                    caption="Med Pass: every resident at a glance, grouped by time of day"
+                    caption="Med Pass: residents as cards, grouped by time of day"
                   />
                 </Reveal>
                 <p className="ds-text-body">
-                  The hard part was density. Staff need enough to spot the next task without
-                  opening every record, but not so much that the screen turns into a wall of
-                  numbers.
+                  The balance here was density against scanability: enough on each card to spot the
+                  next task, without a wall of numbers.
                 </p>
-                <Beats items={MED_PASS_CHANGES} />
                 <p className="ds-text-body-small case-study__source">
-                  Search and room sorting are there for the other way of looking: &quot;I know
-                  who I am looking for.&quot;
+                  Focus: information hierarchy, task prioritisation, dashboard structure
                 </p>
               </Reveal>
 
               <Divider />
 
               <Reveal as="section" id="resident" className="case-study__section">
-                <h2 className="ds-text-h3">Step two: who am I giving this to?</h2>
-                <p className="ch-lede">
-                  Before giving a medicine, staff need to know exactly who they are working with.
+                <h2 className="ds-text-h3">Review the context: resident view</h2>
+                <p className="ds-text-body">
+                  Opening a resident keeps their details at the top: name, ID, room, age,
+                  responsible person, risk factors and allergies. Below, each medication is its own
+                  card with time, instructions, route, last given and any warning, split into
+                  Routine and PRN tabs.
                 </p>
                 <Reveal>
                   <ImageFrame
@@ -278,58 +219,65 @@ function CareHaven() {
                     fit="contain"
                     src={img('Med Pass-1.png')}
                     alt="Resident view with a header showing name, room, risk factors and allergies above individual medication cards"
-                    caption="The resident header stays put while staff work through the medicines"
+                    caption="Resident header on top, one card per medication below"
                   />
                 </Reveal>
-                <Beats items={RESIDENT_CHANGES} />
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">The trade-off</h4>
-                  <p className="ds-text-body">
-                    Keeping the resident visible costs screen space. I kept it anyway. Hiding it
-                    would send staff away from the task to look up the one thing they need most.
-                  </p>
-                </Card>
+                <p className="ds-text-body">
+                  Keeping this on screen uses space. I accepted that, because hiding it behind
+                  another click would send staff away from the task to find it.
+                </p>
+                <p className="ds-text-body-small case-study__source">
+                  Focus: contextual information architecture, progressive disclosure, information
+                  grouping
+                </p>
               </Reveal>
 
               <Divider />
 
-              <Reveal as="section" id="check" className="case-study__section">
-                <h2 className="ds-text-h3">Step three: a check, not a click</h2>
-                <p className="ch-lede">
-                  Giving a medication is a high-stakes moment. The screen should not pretend it is
-                  a single click.
+              <Reveal as="section" id="administration" className="case-study__section">
+                <h2 className="ds-text-h3">Record it: administration and exceptions</h2>
+                <p className="ds-text-body">
+                  Giving a medication opens a form in three parts: a five rights check (patient,
+                  medication, dose, route and time), the administration details (time, dose and
+                  notes), and a separate toggle for a missed, refused or exceptional dose, which
+                  asks for a reason.
                 </p>
-                <Beats items={CHECK_STEPS} />
                 <Reveal className="case-study__image-pair">
                   <ImageFrame
                     ratio="auto"
                     fit="contain"
                     src={img('View medications (1).png')}
                     alt="Administration form with all five rights checked, time and dose filled in, and the exception toggle off"
-                    caption="Recording a dose: all five rights confirmed"
+                    caption="Recording a dose, with all five rights confirmed"
                   />
                   <ImageFrame
                     ratio="auto"
                     fit="contain"
                     src={img('View medications.png')}
                     alt="Administration form with the exception toggle on, a required reason field and Mark Missed, Mark Refused and Mark Exception buttons"
-                    caption="Recording an exception: a reason is required"
+                    caption="Recording an exception, with a required reason"
                   />
                 </Reveal>
                 <p className="ds-text-body">
-                  It is more steps on purpose. I wanted the check to feel deliberate rather than
-                  fast. How strictly it should block completion is a call for clinical
-                  stakeholders, and it is the first thing I would test.
+                  The checklist adds steps. That is intentional: the goal is to make verification
+                  visible, not to cut clicks. A checked box alone does not prove the check was done
+                  properly, so this flow needs validating with clinical stakeholders, and the
+                  completion rules need to be enforced in the build.
+                </p>
+                <p className="ds-text-body-small case-study__source">
+                  Focus: form structure, error prevention, state handling, exception handling
                 </p>
               </Reveal>
 
               <Divider />
 
               <Reveal as="section" id="prn" className="case-study__section">
-                <h2 className="ds-text-h3">PRN: the dose is only half the story</h2>
-                <p className="ch-lede">
-                  A medicine given as needed comes with questions a routine one does not. Why is it
-                  being given, and how did the resident respond?
+                <h2 className="ds-text-h3">PRN medication gets its own form</h2>
+                <p className="ds-text-body">
+                  Medication given as needed asks for more than a dose and a time, so I gave it a
+                  dedicated form: current symptoms and severity, vital signs and pain score, the
+                  reason, dose, time and expected effectiveness, and a follow-up date and time when
+                  one is needed.
                 </p>
                 <Reveal>
                   <ImageFrame
@@ -337,19 +285,28 @@ function CareHaven() {
                     fit="contain"
                     src={img('View PRN.png')}
                     alt="PRN administration form with pre-administration assessment, vital signs, reason, dose, time and a follow-up checkbox with date and time"
-                    caption="PRN administration: assess, give, and plan the follow-up"
+                    caption="PRN administration, with assessment and follow-up in the same form"
                   />
                 </Reveal>
                 <p className="ds-text-body">
-                  So PRN gets its own form, instead of adding those fields to every routine
-                  medication.
+                  A fuller form takes longer to fill in, so which fields appear should follow the
+                  medication and the facility&apos;s protocol, rather than asking for everything on
+                  every PRN dose.
                 </p>
-                <Beats items={PRN_SECTIONS} />
+                <p className="ds-text-body-small case-study__source">
+                  Focus: translating requirements into a form, conditional workflows, grouping
+                </p>
+              </Reveal>
 
-                <h3 className="ds-text-label ch-subhead">Closing the loop</h3>
+              <Divider />
+
+              <Reveal as="section" id="followup" className="case-study__section">
+                <h2 className="ds-text-h3">Complete the follow-up</h2>
                 <p className="ds-text-body">
-                  Later, staff come back to record how it went: pain after medication,
-                  effectiveness, what happens next, and any notes.
+                  Recording a PRN dose is not the end of the task. The follow-up form picks up from
+                  the original dose and records pain after medication, how effective it was, the
+                  next action and any notes. The PRN history lists each dose with its follow-up
+                  status, Pending or Complete.
                 </p>
                 <Reveal className="case-study__image-pair">
                   <ImageFrame
@@ -357,33 +314,36 @@ function CareHaven() {
                     fit="contain"
                     src={img('PRN- Follow-up (1).png')}
                     alt="PRN follow-up form with pain after medication, effectiveness and next action filled in and a dosing interval reminder"
-                    caption="The follow-up form"
+                    caption="PRN follow-up form"
                   />
                   <ImageFrame
                     ratio="auto"
                     fit="contain"
                     src={img('PRN Medication History.png')}
                     alt="PRN history table showing administration time, caregiver, dose, reason, pain scores, effectiveness and a Pending or Complete follow-up status"
-                    caption="PRN history, with follow-up status"
+                    caption="PRN history with follow-up status"
                   />
                 </Reveal>
-                <Card padding="lg" className="case-study__callout">
-                  <h4 className="ds-text-label">A small detail I like</h4>
-                  <p className="ds-text-body">
-                    If another dose may be needed, the form reminds staff to check the dosing
-                    interval and the resident&apos;s condition first. It shows up right where the
-                    decision is made. It is a reminder, not a guarantee, so the real rules still
-                    have to be clinically validated.
-                  </p>
-                </Card>
+                <p className="ds-text-body">
+                  If the answer is that another dose may be needed, the form shows a reminder to
+                  check the minimum dosing interval and the resident&apos;s condition first. It is
+                  a reminder at the point of decision, not a guarantee against unsafe dosing. How
+                  well it works depends on the rules behind it being clinically validated.
+                </p>
+                <p className="ds-text-body-small case-study__source">
+                  Focus: end-to-end workflow, continuity between tasks, state visibility
+                </p>
               </Reveal>
 
               <Divider />
 
-              <Reveal as="section" id="record" className="case-study__section">
-                <h2 className="ds-text-h3">Looking back should be easy too</h2>
-                <p className="ch-lede">
-                  A record only helps if you can read it later.
+              <Reveal as="section" id="history" className="case-study__section">
+                <h2 className="ds-text-h3">Review the record: history</h2>
+                <p className="ds-text-body">
+                  The History tab lists medication events in a table: scheduled time, administered
+                  time, caregiver, any recorded exception and notes. I used a table because people
+                  compare entries across time, and cards would take more space and make that
+                  harder.
                 </p>
                 <Reveal>
                   <ImageFrame
@@ -391,17 +351,13 @@ function CareHaven() {
                     fit="contain"
                     src={img('History.png')}
                     alt="Medication history table with scheduled and administered times, caregiver, recorded exception, notes and pagination"
-                    caption="Medication history: scheduled vs administered, who gave it, any exception"
+                    caption="Medication history"
                   />
                 </Reveal>
                 <p className="ds-text-body">
-                  I used a table here because people compare rows across time. A card layout would
-                  take more space and make that comparison harder.
-                </p>
-                <p className="ds-text-body">
-                  And eMAR never stands alone. Resident profiles, incidents, schedules and
-                  documents share the same resident context and navigation, so the whole platform
-                  feels like one product.
+                  eMAR sits inside the wider CareHaven platform, next to resident profiles,
+                  incidents, schedules and documents. Shared navigation and patterns were meant to
+                  make it feel like one product.
                 </p>
                 <Chips items={PLATFORM_MODULES} />
               </Reveal>
@@ -409,23 +365,16 @@ function CareHaven() {
               <Divider />
 
               <Reveal as="section" id="outcome" className="case-study__section">
-                <h2 className="ds-text-h3">Where it landed</h2>
-                <p className="ch-lede">
-                  I handed off a connected medication workflow, ready for development.
-                </p>
-                <p className="ds-text-body">
-                  It covers the task views, administration and exception states, PRN follow-up,
-                  medication history and the links to the wider resident record.
-                </p>
-                <h3 className="ds-text-label ch-subhead">What I would test next</h3>
+                <h2 className="ds-text-h3">Handoff and what comes next</h2>
+                <p className="ds-text-body">I handed the designs to development. They cover:</p>
+                <Chips items={DELIVERED} />
                 <p className="ds-text-body">
                   I have not measured results, so I will not claim any. With access to facility
-                  staff, I would start here:
-                </p>
-                <Chips items={NEXT_TESTS} />
-                <p className="ds-text-body-small case-study__source">
-                  Then I would track task time, errors and follow-up completion before saying
-                  anything improved.
+                  staff, I would test whether the dashboard helps them find due medications
+                  quickly, whether the administration and exception flows are clear in real working
+                  conditions, and whether PRN follow-up can be completed without ambiguity. I would
+                  measure task time, errors and follow-up completion before saying anything
+                  improved.
                 </p>
               </Reveal>
             </GridItem>
