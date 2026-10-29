@@ -85,6 +85,16 @@
   margin: 0;
 }
 
+/* Cover art with a white background: tint the frame and multiply the image
+   over it, so the white shows as a soft colour instead. */
+.project-showcase__visual-wrap.is-tinted .ds-image-frame__box {
+  background-color: var(--cover-tint);
+}
+
+.project-showcase__visual-wrap.is-tinted .project-showcase__image img {
+  mix-blend-mode: multiply;
+}
+
 /* The image is the part that visibly moves on hover, kept subtle. A
    slower, gentler easing than the rest of the card's UI motion so the
    zoom itself reads as smooth rather than snappy. */

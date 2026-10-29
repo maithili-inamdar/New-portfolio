@@ -98,7 +98,11 @@ function CareHaven() {
                 ]}
               />
             </GridItem>
-            <GridItem span={6} className="case-study__hero-image case-study__hero-image--natural">
+            <GridItem
+              span={6}
+              className="case-study__hero-image case-study__hero-image--natural case-study__hero-image--tinted"
+              style={{ '--cover-tint': '#E2F0EA' }}
+            >
               <Reveal>
                 <ImageFrame
                   ratio="1672:941"

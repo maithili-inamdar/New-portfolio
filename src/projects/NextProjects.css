@@ -45,6 +45,15 @@
   transition: transform 0.4s ease;
 }
 
+/* White-background cover art: show a soft tint instead. */
+.next-projects__card.is-tinted {
+  background-color: var(--cover-tint);
+}
+
+.next-projects__card.is-tinted .next-projects__bg {
+  mix-blend-mode: multiply;
+}
+
 .next-projects__card::after {
   content: '';
   position: absolute;

@@ -12,10 +12,13 @@ import './ProjectShowcase.css'
  * cards near the pointer can light up together, not just the one
  * directly underneath it.
  */
-function ProjectShowcase({ heading, description, href, image, cardRef }) {
+function ProjectShowcase({ heading, description, href, image, tint, cardRef }) {
   return (
     <Link ref={cardRef} to={href} className="project-showcase">
-      <div className="project-showcase__visual-wrap">
+      <div
+        className={`project-showcase__visual-wrap${tint ? ' is-tinted' : ''}`}
+        style={tint ? { '--cover-tint': tint } : undefined}
+      >
         <ImageFrame
           ratio="16:9"
           radius="lg"

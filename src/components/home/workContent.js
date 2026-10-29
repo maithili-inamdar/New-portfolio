@@ -18,6 +18,8 @@ const allProjects = [
     description:
       'A 0→1 EHR and care platform for individual and couples therapy, spanning admin, provider (Envera), and patient experiences on one connected system.',
     href: '/work/envera',
+    // Soft background that replaces the white of the cover art.
+    tint: '#E9E8FA',
     image: {
       src: '/images/projects/envera-health/Envera%20Health%20Dashboard%20Mockup.png',
       alt: 'Envera Health logo beside the provider dashboard on a laptop and the patient appointments screen on a phone',
@@ -40,6 +42,7 @@ const allProjects = [
     description:
       'A connected senior living EHR, with an eMAR that helps care staff find what is due, verify it, and record medication and PRN follow-ups.',
     href: '/work/carehaven',
+    tint: '#E2F0EA',
     image: {
       src: '/images/projects/CareHaven-%20Senior%20living%20EHR/CareHaven%20Senior%20Living%20Dashboard.png',
       alt: 'CareHaven Senior Living EHR logo beside the eMAR Med Pass dashboard on a laptop',

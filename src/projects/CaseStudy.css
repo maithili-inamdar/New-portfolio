@@ -332,6 +332,16 @@
   aspect-ratio: 1024 / 546 !important;
 }
 
+/* Cover art with a white background: tint the frame (--cover-tint, set on
+   the grid item) and multiply the image over it. */
+.case-study__hero-image--tinted .ds-image-frame__box {
+  background-color: var(--cover-tint);
+}
+
+.case-study__hero-image--tinted .ds-image-frame__img {
+  mix-blend-mode: multiply;
+}
+
 /* 16:9 cover art (e.g. the Envera and CareHaven mockups). */
 .case-study__hero-image--natural.case-study__hero-image--wide .ds-image-frame__box {
   aspect-ratio: 1672 / 941 !important;

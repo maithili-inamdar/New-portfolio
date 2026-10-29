@@ -100,7 +100,11 @@ function ProjectOne() {
                 ]}
               />
             </GridItem>
-            <GridItem span={6} className="case-study__hero-image case-study__hero-image--natural case-study__hero-image--wide">
+            <GridItem
+              span={6}
+              className="case-study__hero-image case-study__hero-image--natural case-study__hero-image--wide case-study__hero-image--tinted"
+              style={{ '--cover-tint': '#E9E8FA' }}
+            >
               <Reveal>
                 <ImageFrame
                   ratio="1672:941"

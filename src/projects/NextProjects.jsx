@@ -22,7 +22,11 @@ function NextProjects({ currentId }) {
         <div className="next-projects__grid">
           {upNext.map((project, index) => (
             <Reveal key={project.id} delay={index * 80}>
-              <Link to={project.href} className="next-projects__card">
+              <Link
+                to={project.href}
+                className={`next-projects__card${project.tint ? ' is-tinted' : ''}`}
+                style={project.tint ? { '--cover-tint': project.tint } : undefined}
+              >
                 <img
                   className="next-projects__bg"
                   src={project.image.src}
