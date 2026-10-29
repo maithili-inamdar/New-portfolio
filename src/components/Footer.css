@@ -134,19 +134,54 @@
 /* ---------- Combined about + connect card ---------- */
 
 .site-footer__about {
-  display: flex;
-  flex-direction: column;
-  max-width: 840px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-32);
+  max-width: 1040px;
   margin: 0 auto;
   padding: var(--ds-space-32);
+  overflow: hidden;
   border-radius: var(--ds-radius-lg);
   border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
   background-color: var(--ds-color-surface-subtle);
 }
 
+.site-footer__intro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The illustration is cut off at the waist, so it sits flush with the
+   bottom edge of the card, like a person leaning into it. */
+.site-footer__illustration {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  margin: 0 auto calc(-1 * var(--ds-space-32));
+  pointer-events: none;
+  user-select: none;
+}
+
 @media (min-width: 640px) {
   .site-footer__about {
     padding: var(--ds-space-48);
+  }
+
+  .site-footer__illustration {
+    margin-bottom: calc(-1 * var(--ds-space-48));
+  }
+}
+
+@media (min-width: 900px) {
+  .site-footer__about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: var(--ds-space-48);
+  }
+
+  .site-footer__illustration {
+    align-self: end;
+    width: 100%;
   }
 }
 

@@ -96,6 +96,7 @@ function Footer() {
       <Container>
         <div className="site-footer__inner">
           <div className="site-footer__about">
+            <div className="site-footer__intro">
             <AboutMe
               embedded
               afterHeading={
@@ -121,6 +122,17 @@ function Footer() {
                   <DownloadIcon />
                 </SpotlightLink>
               }
+            />
+            </div>
+
+            <img
+              className="site-footer__illustration"
+              src="/images/profile/maithili-illustration.png"
+              alt="Illustration of Maithili smiling, holding a stylus and a tablet"
+              width="720"
+              height="882"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
