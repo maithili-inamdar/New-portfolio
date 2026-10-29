@@ -102,11 +102,11 @@ function CareHaven() {
             <GridItem span={6} className="case-study__hero-image">
               <Reveal>
                 <ImageFrame
-                  ratio="2:1"
+                  ratio="16:9"
                   radius="lg"
                   fit="cover"
-                  src={img('Med Pass.png')}
-                  alt="CareHaven eMAR Med Pass dashboard with a card for each resident showing total, due now and overdue medications"
+                  src={img('CareHaven Senior Living Dashboard.png')}
+                  alt="CareHaven Senior Living EHR logo beside the eMAR Med Pass dashboard on a laptop"
                   className="case-study__cover"
                 />
               </Reveal>
