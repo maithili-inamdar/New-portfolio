@@ -19,8 +19,8 @@ const allProjects = [
       'A 0→1 EHR and care platform for individual and couples therapy, spanning admin, provider (Envera), and patient experiences on one connected system.',
     href: '/work/envera',
     image: {
-      src: '/images/projects/envera-health/envera-hero.png',
-      alt: 'Envera provider dashboard on a laptop alongside the patient appointments screen on a phone',
+      src: '/images/projects/envera-health/Envera%20Health%20Dashboard%20Mockup.png',
+      alt: 'Envera Health logo beside the provider dashboard on a laptop and the patient appointments screen on a phone',
     },
   },
   {

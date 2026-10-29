@@ -100,14 +100,14 @@ function ProjectOne() {
                 ]}
               />
             </GridItem>
-            <GridItem span={6} className="case-study__hero-image">
+            <GridItem span={6} className="case-study__hero-image case-study__hero-image--natural case-study__hero-image--wide">
               <Reveal>
                 <ImageFrame
-                  ratio="4:3"
+                  ratio="1672:941"
                   radius="lg"
-                  fit="cover"
-                  src={`${ASSET_PATH}/envera-hero.png`}
-                  alt="Envera provider dashboard on a laptop alongside the patient appointments screen on a phone"
+                  fit="contain"
+                  src={`${ASSET_PATH}/Envera%20Health%20Dashboard%20Mockup.png`}
+                  alt="Envera Health logo beside the provider dashboard on a laptop and the patient appointments screen on a phone"
                   className="case-study__cover"
                 />
               </Reveal>
