@@ -46,17 +46,6 @@ const allProjects = [
     },
   },
   {
-    id: 'virtual-try-on',
-    heading: 'Virtual Try-On',
-    description:
-      'A concept for Nykaa Fashion that brings AR-based 3D virtual fitting to clothing, helping shoppers trust the fit before they buy and reducing returns.',
-    href: '/work/virtual-try-on',
-    image: {
-      src: '/images/projects/virtual-try-on/01-hero.webp',
-      alt: '3D virtual try-on concept cover for the Nykaa Fashion app',
-    },
-  },
-  {
     id: 'clubcore',
     heading: 'Enterprise Golf Management Platform',
     description:
@@ -65,6 +54,17 @@ const allProjects = [
     image: {
       src: '/images/projects/clubcore/00-hero-calendar-showcase.png',
       alt: 'ClubCore event calendar on a laptop beside a golf ball',
+    },
+  },
+  {
+    id: 'virtual-try-on',
+    heading: 'Virtual Try-On',
+    description:
+      'A concept for Nykaa Fashion that brings AR-based 3D virtual fitting to clothing, helping shoppers trust the fit before they buy and reducing returns.',
+    href: '/work/virtual-try-on',
+    image: {
+      src: '/images/projects/virtual-try-on/01-hero.webp',
+      alt: '3D virtual try-on concept cover for the Nykaa Fashion app',
     },
   },
 ]
