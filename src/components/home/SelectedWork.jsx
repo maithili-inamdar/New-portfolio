@@ -105,6 +105,18 @@ function SelectedWork() {
     startLoop()
   }
 
+  // Collapsing removes cards from the page, so bring the section back into
+  // view instead of leaving the reader stranded further down.
+  function toggleExpanded() {
+    if (expanded) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      document
+        .getElementById('work')
+        ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+    }
+    setExpanded(!expanded)
+  }
+
   return (
     <Section spacing="sm" id="work" className="home-selected-work">
       <Container size="wide">
@@ -126,10 +138,10 @@ function SelectedWork() {
             </Reveal>
           ))}
         </div>
-        {hasMore && !expanded && (
+        {hasMore && (
           <div className="home-selected-work__more">
-            <Button variant="secondary" onClick={() => setExpanded(true)}>
-              Show more
+            <Button variant="secondary" onClick={toggleExpanded} aria-expanded={expanded}>
+              {expanded ? 'Show less' : 'Show more'}
             </Button>
           </div>
         )}
