@@ -279,7 +279,7 @@ function CareHaven() {
                   reason, dose, time and expected effectiveness, and a follow-up date and time when
                   one is needed.
                 </p>
-                <Reveal>
+                <Reveal className="ch-modal">
                   <ImageFrame
                     ratio="auto"
                     fit="contain"

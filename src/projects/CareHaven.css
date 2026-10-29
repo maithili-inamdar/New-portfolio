@@ -10,6 +10,14 @@
   margin-block: var(--ds-space-8);
 }
 
+/* Modal screens are narrow in the product, so show them near that width
+   instead of stretching them across the whole column. */
+.ch-modal {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
 .ch-chips {
   display: flex;
   flex-wrap: wrap;
