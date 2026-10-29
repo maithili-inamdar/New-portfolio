@@ -18,6 +18,11 @@
   margin-inline: auto;
 }
 
+/* The cover is 1672x941 with the logo baked in: show it whole at that ratio. */
+.care-haven .case-study__hero-image--natural .ds-image-frame__box {
+  aspect-ratio: 1672 / 941 !important;
+}
+
 .ch-chips {
   display: flex;
   flex-wrap: wrap;

@@ -95,16 +95,15 @@ function CareHaven() {
                   { label: 'Role', value: 'UX/UI Designer' },
                   { label: 'Scope', value: 'eMAR and resident workflows' },
                   { label: 'Process', value: 'Requirements analysis, UX/UI design, handoff' },
-                  { label: 'Status', value: 'Handed off to development' },
                 ]}
               />
             </GridItem>
-            <GridItem span={6} className="case-study__hero-image">
+            <GridItem span={6} className="case-study__hero-image case-study__hero-image--natural">
               <Reveal>
                 <ImageFrame
-                  ratio="16:9"
+                  ratio="1672:941"
                   radius="lg"
-                  fit="cover"
+                  fit="contain"
                   src={img('CareHaven Senior Living Dashboard.png')}
                   alt="CareHaven Senior Living EHR logo beside the eMAR Med Pass dashboard on a laptop"
                   className="case-study__cover"
