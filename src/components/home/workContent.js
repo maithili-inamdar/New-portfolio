@@ -24,6 +24,17 @@ const allProjects = [
     },
   },
   {
+    id: 'carehaven',
+    heading: 'Senior Living EHR',
+    description:
+      'A connected senior living EHR, with an eMAR that helps care staff find what is due, verify it, and record medication and PRN follow-ups.',
+    href: '/work/carehaven',
+    image: {
+      src: '/images/projects/CareHaven-%20Senior%20living%20EHR/Med%20Pass.png',
+      alt: 'CareHaven eMAR Med Pass dashboard with a card for each resident',
+    },
+  },
+  {
     id: 'valet-loop',
     heading: 'Field Service Management',
     description:

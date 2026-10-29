@@ -13,6 +13,7 @@ import Envera from './projects/ProjectOne.jsx'
 import ClubCore from './projects/ProjectTwo.jsx'
 import VirtualTryOn from './projects/ProjectThree.jsx'
 import ValetLoop from './projects/ValetLoop.jsx'
+import CareHaven from './projects/CareHaven.jsx'
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
                     <Route path="/work/clubcore" element={<ClubCore />} />
                     <Route path="/work/virtual-try-on" element={<VirtualTryOn />} />
                     <Route path="/work/valet-loop" element={<ValetLoop />} />
+                    <Route path="/work/carehaven" element={<CareHaven />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/resume" element={<Resume />} />
