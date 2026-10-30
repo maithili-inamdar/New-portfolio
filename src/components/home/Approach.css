@@ -1,10 +1,13 @@
-/* "A little about my approach": an editorial index. Big statements between
-   hairlines, with a highlighter stroke that draws in as each row appears. */
+/* "A little about my approach": three cards on one continuous path, from the
+   first lesson to the last. On desktop the path climbs left to right; on
+   phones it runs down the left edge. */
 .approach__header {
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-12);
-  margin-bottom: var(--ds-space-48, var(--ds-space-32));
+  margin-bottom: var(--ds-space-32);
+  text-align: center;
+  align-items: center;
 }
 
 .approach__eyebrow {
@@ -16,74 +19,104 @@
   color: var(--ds-color-text-primary);
 }
 
+.approach__journey {
+  position: relative;
+}
+
+.approach__path-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* The path draws itself in as the section appears. */
+.approach__path {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1800ms var(--ds-ease-standard) 200ms;
+}
+
+.reveal--visible .approach__path {
+  stroke-dashoffset: 0;
+}
+
 .approach__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
 }
 
 .approach__item {
+  position: relative;
+  padding: 0 0 var(--ds-space-24) 64px;
+}
+
+.approach__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Phone path: a line down the left edge, joining every node. */
+.approach__item::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: -20px;
+  left: 20px;
+  width: 0;
+  border-left: 2px solid color-mix(in srgb, var(--ds-color-accent) 55%, transparent);
+}
+
+.approach__item:last-child::before {
+  display: none;
+}
+
+.approach__node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--ds-space-16);
-  padding: var(--ds-space-32) 0;
-  border-top: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-family: var(--ds-font-mono, monospace);
+  font-size: 0.8125rem;
+  color: var(--ds-color-accent);
+  background-color: var(--ds-color-background);
+  border: 2px solid var(--ds-color-accent);
+  border-radius: 50%;
 }
 
-@media (min-width: 900px) {
-  .approach__item {
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: var(--ds-space-48);
-    padding: var(--ds-space-48) 0;
-  }
-}
-
-.approach__index {
+.approach__card {
   display: flex;
-  align-items: center;
-  gap: var(--ds-space-16);
-}
-
-@media (min-width: 900px) {
-  .approach__index {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--ds-space-8);
-  }
-}
-
-/* Outlined numeral, same personality as before but kept quiet. */
-.approach__number {
-  font-size: clamp(3rem, 7vw, 5rem);
-  font-weight: 700;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--ds-color-accent);
-  opacity: 0.55;
+  flex-direction: column;
+  gap: var(--ds-space-12);
+  height: 100%;
+  padding: var(--ds-space-24);
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  border-radius: var(--ds-radius-xl);
 }
 
 .approach__label {
-  color: var(--ds-color-text-secondary);
-}
-
-.approach__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-24);
+  color: var(--ds-color-accent);
 }
 
 .approach__statement {
   margin: 0;
-  max-width: 22ch;
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--ds-color-text-primary);
 }
 
-/* Highlighter stroke across the lower part of the phrase. */
+/* Highlighter stroke across the lower part of the key phrase. */
 .approach__mark {
   background-image: linear-gradient(
     color-mix(in srgb, var(--ds-color-accent) 45%, transparent),
@@ -94,7 +127,11 @@
   background-size: 0% 38%;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  transition: background-size 900ms var(--ds-ease-standard) 400ms;
+  transition: background-size 900ms var(--ds-ease-standard) calc(900ms + var(--i, 0) * 250ms);
+}
+
+.approach__item .approach__mark {
+  transition-delay: calc(900ms + var(--i, 0) * 250ms);
 }
 
 .reveal--visible .approach__mark {
@@ -104,27 +141,87 @@
 .approach__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ds-space-4) 0;
-  margin: 0;
-  padding: 0;
+  gap: var(--ds-space-8);
+  margin: auto 0 0;
+  padding: var(--ds-space-8) 0 0;
   list-style: none;
 }
 
 .approach__tag {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ds-color-text-muted);
+  padding: var(--ds-space-4) var(--ds-space-12);
+  color: var(--ds-color-text-secondary);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+  border-radius: 999px;
 }
 
-.approach__tag + .approach__tag::before {
-  content: '\00b7';
-  margin: 0 var(--ds-space-12);
-  color: var(--ds-color-accent);
+/* Desktop: three columns climbing along one curve. Each node sits on the
+   curve (centred in its column), and each card hangs just below its node. */
+@media (min-width: 900px) {
+  .approach__list {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    min-height: 180px;
+  }
+
+  .approach__item {
+    padding: 56px 12px 0;
+  }
+
+  .approach__item:nth-child(1) {
+    margin-top: 100px;
+  }
+
+  .approach__item:nth-child(2) {
+    margin-top: 50px;
+  }
+
+  .approach__item:nth-child(3) {
+    margin-top: 0;
+  }
+
+  .approach__item::before {
+    display: none;
+  }
+
+  .approach__node {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* The nodes pop in one after another along the path. */
+  .approach__node,
+  .approach__card {
+    opacity: 0;
+    transition: opacity 600ms var(--ds-ease-standard) calc(500ms + var(--i, 0) * 450ms);
+  }
+
+  .reveal--visible .approach__node,
+  .reveal--visible .approach__card {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 899px) {
+  .approach__path-svg {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .approach__path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
   .approach__mark {
     background-size: 100% 38%;
+    transition: none;
+  }
+
+  .approach__node,
+  .approach__card {
+    opacity: 1;
     transition: none;
   }
 }
