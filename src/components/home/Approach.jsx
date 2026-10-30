@@ -49,10 +49,10 @@ function Approach() {
           >
             <defs>
               <linearGradient id="approach-path-fade" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="var(--ds-color-accent)" stopOpacity="0" />
-                <stop offset="0.14" stopColor="var(--ds-color-accent)" stopOpacity="0.9" />
-                <stop offset="0.9" stopColor="var(--ds-color-accent)" stopOpacity="0.9" />
-                <stop offset="1" stopColor="var(--ds-color-accent)" stopOpacity="0.4" />
+                <stop className="approach__stop" offset="0" stopOpacity="0" />
+                <stop className="approach__stop" offset="0.14" stopOpacity="0.55" />
+                <stop className="approach__stop" offset="0.9" stopOpacity="0.55" />
+                <stop className="approach__stop" offset="1" stopOpacity="0.25" />
               </linearGradient>
             </defs>
             <path
@@ -61,7 +61,7 @@ function Approach() {
               pathLength="1"
               fill="none"
               stroke="url(#approach-path-fade)"
-              strokeWidth="2"
+              strokeWidth="1.25"
               strokeLinecap="round"
               strokeDasharray="1"
             />

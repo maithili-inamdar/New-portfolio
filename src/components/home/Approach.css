@@ -33,6 +33,11 @@
   pointer-events: none;
 }
 
+/* Line colour: the accent, pulled toward grey so it stays in the background. */
+.approach__stop {
+  stop-color: color-mix(in srgb, var(--ds-color-accent) 50%, var(--ds-color-text-muted));
+}
+
 /* The path draws itself in as the section appears. */
 .approach__path {
   stroke-dashoffset: 1;
@@ -69,7 +74,8 @@
   bottom: -20px;
   left: 20px;
   width: 0;
-  border-left: 2px solid color-mix(in srgb, var(--ds-color-accent) 55%, transparent);
+  border-left: 1px solid
+    color-mix(in srgb, color-mix(in srgb, var(--ds-color-accent) 50%, var(--ds-color-text-muted)) 55%, transparent);
 }
 
 .approach__item:last-child::before {
