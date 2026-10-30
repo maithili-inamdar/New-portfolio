@@ -1,0 +1,130 @@
+/* "A little about my approach": an editorial index. Big statements between
+   hairlines, with a highlighter stroke that draws in as each row appears. */
+.approach__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-12);
+  margin-bottom: var(--ds-space-48, var(--ds-space-32));
+}
+
+.approach__eyebrow {
+  color: var(--ds-color-accent);
+}
+
+.approach__title {
+  margin: 0;
+  color: var(--ds-color-text-primary);
+}
+
+.approach__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+}
+
+.approach__item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-space-16);
+  padding: var(--ds-space-32) 0;
+  border-top: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
+}
+
+@media (min-width: 900px) {
+  .approach__item {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: var(--ds-space-48);
+    padding: var(--ds-space-48) 0;
+  }
+}
+
+.approach__index {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-16);
+}
+
+@media (min-width: 900px) {
+  .approach__index {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ds-space-8);
+  }
+}
+
+/* Outlined numeral, same personality as before but kept quiet. */
+.approach__number {
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ds-color-accent);
+  opacity: 0.55;
+}
+
+.approach__label {
+  color: var(--ds-color-text-secondary);
+}
+
+.approach__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-24);
+}
+
+.approach__statement {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ds-color-text-primary);
+}
+
+/* Highlighter stroke across the lower part of the phrase. */
+.approach__mark {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--ds-color-accent) 45%, transparent),
+    color-mix(in srgb, var(--ds-color-accent) 45%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  background-size: 0% 38%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 900ms var(--ds-ease-standard) 400ms;
+}
+
+.reveal--visible .approach__mark {
+  background-size: 100% 38%;
+}
+
+.approach__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.approach__tag {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ds-color-text-muted);
+}
+
+.approach__tag + .approach__tag::before {
+  content: '\00b7';
+  margin: 0 var(--ds-space-12);
+  color: var(--ds-color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .approach__mark {
+    background-size: 100% 38%;
+    transition: none;
+  }
+}
