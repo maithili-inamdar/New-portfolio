@@ -238,11 +238,11 @@
   display: flex;
   align-items: center;
   gap: var(--ds-space-8);
-  padding: var(--ds-space-8) var(--ds-space-12) var(--ds-space-8) var(--ds-space-8);
+  padding: var(--ds-space-8) var(--ds-space-12);
+  /* Reads as a label, not a button: flat, no shadow, squarer corners, no hover. */
   background-color: var(--ds-color-surface);
-  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border);
-  border-radius: var(--ds-radius-full);
-  box-shadow: var(--ds-shadow-md);
+  border: var(--ds-border-width) dashed var(--ds-color-border);
+  border-radius: var(--ds-radius-sm);
   color: var(--ds-color-text-primary);
   font-size: var(--ds-body-small-size);
   font-weight: var(--ds-weight-semibold);
@@ -254,47 +254,23 @@
   /* Parallax + an outward spread while the portrait is hovered. */
   translate: calc(var(--mx) * 16px + var(--push-x) * var(--spread))
     calc(var(--my) * 16px + var(--push-y) * var(--spread));
-  transition: translate 0.6s var(--ease-out-soft), scale 0.35s var(--ease-spring),
-    border-color 0.2s var(--ds-ease-standard);
+  transition: translate 0.6s var(--ease-out-soft);
   cursor: default;
-}
-
-.home-hero__tag:hover {
-  z-index: 2;
-  scale: 1.08;
-  border-color: var(--tag-hue);
-}
-
-.home-hero__tag:hover .home-hero__tag-icon {
-  animation: hero-tag-icon-wiggle 0.5s var(--ds-ease-standard);
-}
-
-@keyframes hero-tag-icon-wiggle {
-  0%,
-  100% {
-    transform: rotate(0deg) scale(1);
-  }
-  25% {
-    transform: rotate(-14deg) scale(1.12);
-  }
-  60% {
-    transform: rotate(10deg) scale(1.12);
-  }
+  pointer-events: none;
+  user-select: none;
 }
 
 .home-hero__tag-icon {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--ds-radius-full);
-  background-color: var(--tag-hue);
-  color: #ffffff;
+  width: 18px;
+  height: 18px;
+  color: var(--tag-hue);
 }
 
 .home-hero__tag-icon svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 
 .home-hero__tag--1 {
@@ -349,8 +325,7 @@
 @media (prefers-reduced-motion: reduce) {
   .home-hero__tag,
   .home-hero__sparkle,
-  .home-hero__stage:hover .home-hero__hello-wave,
-  .home-hero__tag:hover .home-hero__tag-icon {
+  .home-hero__stage:hover .home-hero__hello-wave {
     animation: none;
   }
 
@@ -385,17 +360,17 @@
 
   .home-hero__tag {
     font-size: var(--ds-caption-size);
-    padding: var(--ds-space-4) var(--ds-space-12) var(--ds-space-4) var(--ds-space-4);
+    padding: var(--ds-space-4) var(--ds-space-8);
   }
 
   .home-hero__tag-icon {
-    width: 24px;
-    height: 24px;
+    width: 16px;
+    height: 16px;
   }
 
   .home-hero__tag-icon svg {
-    width: 13px;
-    height: 13px;
+    width: 14px;
+    height: 14px;
   }
 
   /* Top pair */
