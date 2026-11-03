@@ -53,13 +53,6 @@ const CONTACT_LINKS = [
   },
 ]
 
-const FOOTER_NAV_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/work', label: 'Work' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
-]
-
 function DownloadIcon() {
   return (
     <svg
@@ -144,14 +137,6 @@ function Footer() {
                 Product Designer &middot; Building better digital experiences
               </p>
             </div>
-
-            <nav className="site-footer__bottom-links" aria-label="Footer">
-              {FOOTER_NAV_LINKS.map((link) => (
-                <a key={link.to} href={link.to} className="ds-text-body-small">
-                  {link.label}
-                </a>
-              ))}
-            </nav>
 
             <p className="ds-text-caption">© {year} Maithili. All rights reserved.</p>
           </div>
